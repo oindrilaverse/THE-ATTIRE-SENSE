@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dynamic Fashion Recommendation System">
+    <title>The Style Studio | AI Recommendations</title>
+    <!-- Google Fonts for Luxury Aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fafafa;
+            --surface-color: #ffffff;
+            --text-dark: #121212;
+            --text-muted: #666666;
+            --border-color: #e2e2e2;
+            --accent-color: #c9a227; /* Sophisticated Gold */
+            --accent-hover: #a6841c;
+            --error-color: #8b0000;
+            --success-color: #1b4d3e;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.03);
+            --shadow-float: 0 10px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── Header (Hero Parallax) ── */
+        .site-header {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: var(--text-dark);
+        }
+
+        .bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%; /* Extra height to allow parallax scrolling */
+            object-fit: cover;
+            z-index: 0;
+            will-change: transform;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65); /* Dark transparent overlay */
+            z-index: 1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #ffffff;
+            padding: 0 2rem;
+            will-change: transform, opacity;
+        }
+
+        .site-header h1 {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            font-size: 3.5rem;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.75rem;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .site-header h1 i {
+            font-style: italic;
+            color: var(--accent-color);
+        }
+
+        .site-header p {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            max-width: 500px;
+            margin: 0 auto;
+            letter-spacing: 0.02em;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.3);
+        }
+
+        /* ── Layout ── */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 4rem;
+            flex: 1;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── Form Sidebar ── */
+        .sidebar {
+            background: var(--surface-color);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-subtle);
+            border: 1px solid var(--border-color);
+            height: fit-content;
+        }
+
+        .sidebar-title {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        .custom-select {
+            position: relative;
+        }
+
+        .custom-select select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            appearance: none;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .custom-select select:focus {
+            outline: none;
+            border-color: var(--text-dark);
+        }
+
+        .custom-select::after {
+            content: '▼';
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--text-dark);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        /* ── Main Content / Output ── */
+        .output-area {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .message-box {
+            display: none;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 500;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .message-box.error {
+            display: block;
+            background-color: #fff0f0;
+            color: var(--error-color);
+            border-left: 4px solid var(--error-color);
+        }
+
+        .result-container {
+            display: none;
+            background: var(--surface-color);
+            padding: 3rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-float);
+            border: 1px solid var(--border-color);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .result-container.show {
+            display: block;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .result-header {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .result-header h2 {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .personalized-paragraph {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .personalized-paragraph strong {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .result-section {
+            margin-bottom: 3rem;
+        }
+
+        .result-section h3 {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        /* ── Luxury Table ── */
+        .luxury-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .luxury-table th, .luxury-table td {
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .luxury-table tr:last-child th,
+        .luxury-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .luxury-table th {
+            width: 25%;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .luxury-table td {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ── Color Palette ── */
+        .color-palette {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .color-swatch-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            width: 80px;
+        }
+
+        .color-swatch {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .color-swatch-wrapper:hover .color-swatch {
+            transform: scale(1.1);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .color-name {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* ── Floating Chat Widget ── */
+        .chat-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--text-dark);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 1000;
+            transition: transform 0.3s ease, background-color 0.3s;
+        }
+        .chat-button:hover {
+            transform: scale(1.08);
+            background-color: var(--accent-hover);
+        }
+        .chat-button svg {
+            width: 28px;
+            height: 28px;
+            fill: currentColor;
+        }
+        .chat-widget {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 360px;
+            height: 520px;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-float);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .chat-widget.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0);
+        }
+        .chat-header {
+            background: var(--text-dark);
+            color: #fff;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-header h3 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            margin: 0;
+            font-weight: 400;
+        }
+        .chat-header h3 i {
+            color: var(--accent-color);
+            font-style: italic;
+        }
+        .chat-close {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 1.8rem;
+            cursor: pointer;
+            line-height: 1;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        .chat-close:hover {
+            opacity: 1;
+            color: var(--accent-color);
+        }
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: var(--bg-color);
+        }
+        .chat-bubble {
+            max-width: 85%;
+            padding: 0.8rem 1.2rem;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            word-wrap: break-word;
+        }
+        .chat-bubble.bot {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            color: var(--text-dark);
+        }
+        .chat-bubble.user {
+            background: var(--text-dark);
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .chat-input-area {
+            display: flex;
+            border-top: 1px solid var(--border-color);
+            background: #fff;
+            padding: 0.5rem;
+        }
+        .chat-input-area input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            outline: none;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+        }
+        .chat-input-area input:focus {
+            border-color: var(--text-dark);
+        }
+        .chat-input-area button {
+            background: var(--text-dark);
+            border: none;
+            padding: 0 1.2rem;
+            margin-left: 0.5rem;
+            color: #fff;
+            font-weight: 500;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .chat-input-area button:hover {
+            background: var(--accent-hover);
+        }
+
+        /* ── Animations ── */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <video class="bg-video" src="bgvideo.mp4" autoplay loop muted playsinline aria-hidden="true"></video>
+        <div class="video-overlay"></div>
+        <div class="header-content">
+            <h1>Attire<i>Sense</i></h1>
+            <p>The Expert Recommendation Studio</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar Form -->
+        <aside class="sidebar">
+            <h2 class="sidebar-title">Your Profile</h2>
+            <form id="recommendationForm">
+                
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div class="custom-select">
+                        <select id="inpGender" required>
+                            <option value="" disabled selected>Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Non-binary">Non-binary</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Skin Tone</label>
+                    <div class="custom-select">
+                        <select id="inpSkinTone" required>
+                            <option value="" disabled selected>Select skin tone</option>
+                            <option value="Fair">Fair</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Olive">Olive</option>
+                            <option value="Deep">Deep</option>
+                            <option value="Dark">Dark</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Height</label>
+                    <div class="custom-select">
+                        <select id="inpHeight" required>
+                            <option value="" disabled selected>Select height</option>
+                            <option value="Short">Short</option>
+                            <option value="Average">Average</option>
+                            <option value="Tall">Tall</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Body Shape</label>
+                    <div class="custom-select">
+                        <select id="inpBodyShape" required>
+                            <option value="" disabled selected>Select body shape</option>
+                            <option value="Slim">Slim</option>
+                            <option value="Athletic">Athletic</option>
+                            <option value="Average">Average</option>
+                            <option value="Curvy">Curvy</option>
+                            <option value="Plus Size">Plus Size</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Age Group</label>
+                    <div class="custom-select">
+                        <select id="inpAgeGroup" required>
+                            <option value="" disabled selected>Select age group</option>
+                            <option value="Teens">Teens</option>
+                            <option value="20s">20s</option>
+                            <option value="30s">30s</option>
+                            <option value="40s">40s</option>
+                            <option value="50+">50+</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Weather</label>
+                    <div class="custom-select">
+                        <select id="inpWeather" required>
+                            <option value="" disabled selected>Select weather</option>
+                            <option value="Sunny/Hot">Sunny / Hot</option>
+                            <option value="Mild/Breezy">Mild / Breezy</option>
+                            <option value="Cold/Winter">Cold / Winter</option>
+                            <option value="Rainy">Rainy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Environment</label>
+                    <div class="custom-select">
+                        <select id="inpEnvironment" required>
+                            <option value="" disabled selected>Select environment</option>
+                            <option value="Indoor">Indoor</option>
+                            <option value="Outdoor">Outdoor</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Occasion</label>
+                    <div class="custom-select">
+                        <select id="inpOccasion" required>
+                            <option value="" disabled selected>Select occasion</option>
+                            <option value="Casual">Casual</option>
+                            <option value="Office/Work">Office / Work</option>
+                            <option value="Date Night">Date Night</option>
+                            <option value="Formal/Event">Formal / Event</option>
+                            <option value="Party/Club">Party / Club</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Personal Style</label>
+                    <div class="custom-select">
+                        <select id="inpStyle" required>
+                            <option value="" disabled selected>Select personal style</option>
+                            <option value="Minimalist">Minimalist</option>
+                            <option value="Streetwear">Streetwear</option>
+                            <option value="Elegant/Classic">Elegant / Classic</option>
+                            <option value="Grunge/Edgy">Grunge / Edgy</option>
+                            <option value="Bohemian">Bohemian</option>
+                            <option value="Preppy">Preppy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-submit" id="btnRecommend">Get Recommendation</button>
+            </form>
+        </aside>
+
+        <!-- Main Output -->
+        <main class="output-area">
+            <div id="messageBox" class="message-box"></div>
+
+            <div id="recommendationResult" class="result-container">
+                
+                <div class="result-header">
+                    <h2>The Curated Look</h2>
+                    <p class="personalized-paragraph" id="outParagraph">
+                        <!-- Dynamic paragraph injected here -->
+                    </p>
+                </div>
+
+                <div class="result-section">
+                    <h3>Style Breakdown</h3>
+                    <table class="luxury-table">
+                        <tr>
+                            <th>Recommended Outfit</th>
+                            <td id="outOutfitType"></td>
+                        </tr>
+                        <tr>
+                            <th>Suitable Colors</th>
+                            <td id="outColorsText"></td>
+                        </tr>
+                        <tr>
+                            <th>Fabric Suggestions</th>
+                            <td id="outFabric"></td>
+                        </tr>
+                        <tr>
+                            <th>Styling Tips</th>
+                            <td id="outStyling"></td>
+                        </tr>
+                        <tr>
+                            <th>Occasion Advice</th>
+                            <td id="outOccasion"></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="result-section">
+                    <h3>Color Palette</h3>
+                    <div class="color-palette" id="outColorPalette">
+                        <!-- Dynamic color swatches injected here -->
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Parallax Effect for Hero
+            const bgVideo = document.querySelector('.bg-video');
+            const headerContent = document.querySelector('.header-content');
+            
+            window.addEventListener('scroll', () => {
+                const scrolled = window.scrollY;
+                if (scrolled < window.innerHeight) {
+                    // Video scrolls slower than the page (parallax)
+                    if(bgVideo) bgVideo.style.transform = `translateY(${scrolled * 0.4}px)`;
+                    // Content scrolls up slightly and fades out
+                    if(headerContent) {
+                        headerContent.style.transform = `translateY(${scrolled * 0.2}px)`;
+                        headerContent.style.opacity = Math.max(0, 1 - (scrolled / window.innerHeight) * 1.5);
+                    }
+                }
+            }, { passive: true });
+
+            const btnRecommend = document.getElementById('btnRecommend');
+            const messageBox = document.getElementById('messageBox');
+            const resultContainer = document.getElementById('recommendationResult');
+
+            // Form inputs mapping
+            const inputs = {
+                gender: document.getElementById('inpGender'),
+                skinTone: document.getElementById('inpSkinTone'),
+                height: document.getElementById('inpHeight'),
+                bodyShape: document.getElementById('inpBodyShape'),
+                ageGroup: document.getElementById('inpAgeGroup'),
+                weather: document.getElementById('inpWeather'),
+                environment: document.getElementById('inpEnvironment'),
+                occasion: document.getElementById('inpOccasion'),
+                style: document.getElementById('inpStyle')
+            };
+
+            // Recommendation Logic Engine
+            const logic = {
+                outfitType: (occasion, style, weather) => {
+                    let base = '';
+                    if (occasion === 'Office/Work') {
+                        if (style === 'Minimalist') base = 'A sleek, monochromatic tailored suit or a structured midi dress.';
+                        else if (style === 'Streetwear') base = 'A smart-casual blazer paired with relaxed-fit trousers and clean, minimalist sneakers.';
+                        else base = 'Classic tailored trousers paired with a refined collared blouse or crisp shirt.';
+                    } else if (occasion === 'Date Night') {
+                        if (style === 'Elegant/Classic') base = 'Sophisticated evening attire featuring subtle, luxurious details.';
+                        else if (style === 'Grunge/Edgy') base = 'Dark denim or leather bottoms paired with a moody, textured top and a statement jacket.';
+                        else base = 'A chic, effortlessly stylish outfit with a focal statement piece to draw attention.';
+                    } else if (occasion === 'Casual') {
+                        if (style === 'Bohemian') base = 'Flowy, relaxed garments with earthy textures and layered lightweight accessories.';
+                        else if (style === 'Streetwear') base = 'An oversized graphic piece with versatile cargo bottoms and chunky footwear.';
+                        else base = 'A well-fitted premium cotton t-shirt with quality denim and versatile footwear.';
+                    } else if (occasion === 'Formal/Event') {
+                        base = 'A beautifully tailored tuxedo or a stunning evening gown, exuding timeless elegance.';
+                    } else if (occasion === 'Party/Club') {
+                        base = 'A bold, stylish ensemble incorporating dynamic textures—like silk, subtle sequins, or faux leather—that catches the light.';
+                    } else {
+                        base = 'A versatile, balanced outfit that leans into your personal aesthetic.';
+                    }
+
+                    if (weather === 'Cold/Winter') {
+                        return base + ' Layered exquisitely with a structured topcoat or sophisticated trench.';
+                    }
+                    return base;
+                },
+
+                colorData: (skinTone, occasion) => {
+                    const palettes = {
+                        'Fair': { 
+                            names: 'Navy blue, Emerald green, Deep burgundy, Pastel pink, Charcoal', 
+                            hexes: ['#1A2421', '#50C878', '#800020', '#FFD1DC', '#36454F'], 
+                            cnames: ['Navy', 'Emerald', 'Burgundy', 'Pastel Pink', 'Charcoal'] 
+                        },
+                        'Medium': { 
+                            names: 'Earthy tones, Olive green, Warm mustard, Rich mocha, Cream', 
+                            hexes: ['#A0522D', '#556B2F', '#E1AD01', '#5C4033', '#FFFDD0'], 
+                            cnames: ['Terracotta', 'Olive', 'Mustard', 'Mocha', 'Cream'] 
+                        },
+                        'Olive': { 
+                            names: 'Metallic gold, Rust, Deep lavender, Off-white, Forest green', 
+                            hexes: ['#C9A227', '#B7410E', '#7B68EE', '#FAF9F6', '#228B22'], 
+                            cnames: ['Gold', 'Rust', 'Lavender', 'Off-white', 'Forest'] 
+                        },
+                        'Deep': { 
+                            names: 'Jewel tones, Sapphire blue, Ruby red, Crisp white, Bright indigo', 
+                            hexes: ['#0F52BA', '#E0115F', '#FFFFFF', '#FFD700', '#4B0082'], 
+                            cnames: ['Sapphire', 'Ruby', 'White', 'Yellow', 'Indigo'] 
+                        },
+                        'Dark': { 
+                            names: 'Bold primary tones, Cobalt, Pure white, Fuchsia, Gold accents', 
+                            hexes: ['#0000CD', '#FFFFFF', '#AEC6CF', '#FF00FF', '#CFB53B'], 
+                            cnames: ['Cobalt', 'Pure White', 'Pastel Blue', 'Fuchsia', 'Gold'] 
+                        }
+                    };
+                    const base = palettes[skinTone] || { 
+                        names: 'Black, White, Soft grey, Deep navy', 
+                        hexes: ['#000000', '#FFFFFF', '#808080', '#000080'], 
+                        cnames: ['Black', 'White', 'Grey', 'Navy'] 
+                    };
+
+                    if (occasion === 'Formal/Event') {
+                        return { 
+                            names: 'Classic Black and White, muted sophisticated tones with a metallic accent', 
+                            hexes: ['#000000', '#FFFFFF', '#2E2D2B', base.hexes[0], base.hexes[1]], 
+                            cnames: ['Obsidian Black', 'Pure White', 'Charcoal', base.cnames[0], base.cnames[1]] 
+                        };
+                    }
+                    return base;
+                },
+
+                fabric: (weather, environment) => {
+                    if (weather === 'Sunny/Hot') return environment === 'Outdoor' ? 'Lightweight, highly breathable fabrics like Linen, Seersucker, and crisp Cotton to keep you flawlessly cool under the sun.' : 'Breathable cotton and light blends to maintain comfort indoors.';
+                    if (weather === 'Mild/Breezy') return 'Versatile and transitional materials like raw Denim, lightweight Wool, or elegant Silk layers.';
+                    if (weather === 'Cold/Winter') return 'Luxurious insulating layers: heavy Wool, Cashmere blends, structured Tweed, or tasteful down layers.';
+                    if (weather === 'Rainy') return 'High-performance water-resistant synthetics, treated Cotton, and sleek protective layers.';
+                    return 'Comfortable, seasonless blends optimized for elegance.';
+                },
+
+                stylingTips: (bodyShape, height) => {
+                    let tip = '';
+                    switch(bodyShape) {
+                        case 'Slim': tip = 'Incorporate strategic layering to add depth and dimension. Structured jackets can subtly enhance your frame.'; break;
+                        case 'Athletic': tip = 'Opt for tailored fits that gently highlight your physique while avoiding overly rigid or boxy cuts.'; break;
+                        case 'Average': tip = 'Your versatile proportions allow for experimenting with contrasting fits—try pairing a slim top with a relaxed bottom.'; break;
+                        case 'Curvy': tip = 'Highlight your silhouette with elegant belts or tailored garments. Choose fabrics that drape beautifully rather than clinging excessively.'; break;
+                        case 'Plus Size': tip = 'Structured pieces provide a sharp, confident silhouette. Consider monochromatic layers, which naturally elongate your frame.'; break;
+                    }
+
+                    if (height === 'Short') tip += ' Layer with high-waisted bottoms or vertical lines to create an elongating visual effect.';
+                    if (height === 'Tall') tip += ' Embrace longer coats or intelligently break your silhouette with contrasting colors to balance your height effortlessly.';
+                    
+                    return tip;
+                },
+
+                occasionAdvice: (occasion) => {
+                    switch(occasion) {
+                        case 'Casual': return 'Keep your aesthetic effortless but intentional. Focus on the crisp fit of your basics rather than over-accessorizing.';
+                        case 'Office/Work': return 'Prioritize impeccable neatness. Ensure garments are perfectly pressed and footwear is polished for a distinct professional edge.';
+                        case 'Date Night': return 'Showcase your personality through subtle, memorable details—like a signature scent, a luxury watch, or exquisite jewelry.';
+                        case 'Formal/Event': return 'Adhere strictly to event dress codes but perfect the tailoring. A flawless fit is the ultimate hallmark of luxury.';
+                        case 'Party/Club': return 'Blend sharp style with comfort. Ensure your outfit allows freedom of movement so you remain confident throughout the night.';
+                        default: return 'Dress appropriately for the setting while maintaining a touch of your signature style.';
+                    }
+                }
+            };
+
+            btnRecommend.addEventListener('click', () => {
+                // Validation Process
+                let missing = [];
+                for (const [key, el] of Object.entries(inputs)) {
+                    if (!el.value) {
+                        const labelText = el.closest('.form-group').querySelector('label').innerText;
+                        missing.push(labelText);
+                    }
+                }
+
+                if (missing.length > 0) {
+                    messageBox.className = 'message-box error';
+                    messageBox.innerHTML = `<strong>Pardon the interruption:</strong> Please complete the following selections to get your personalized aesthetic: <br><em>${missing.join(', ')}</em>`;
+                    resultContainer.classList.remove('show');
+                    
+                    messageBox.style.display = 'block';
+                    messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+
+                messageBox.style.display = 'none';
+
+                // Extract form values
+                const vals = {
+                    gender: inputs.gender.value,
+                    skinTone: inputs.skinTone.value,
+                    height: inputs.height.value,
+                    bodyShape: inputs.bodyShape.value,
+                    ageGroup: inputs.ageGroup.value,
+                    weather: inputs.weather.value,
+                    environment: inputs.environment.value,
+                    occasion: inputs.occasion.value,
+                    style: inputs.style.value
+                };
+
+                // Paragraph Creation (4 Lines, Personalized Vibe)
+                const isOutdoor = vals.environment === 'Outdoor';
+                const environmentText = isOutdoor ? 'outdoors' : 'indoors';
+                
+                const paragraph = `For your upcoming <strong>${vals.occasion.toLowerCase()}</strong> ${environmentText} in <strong>${vals.weather.toLowerCase()}</strong> weather, we have curated a beautifully styled <strong>${vals.style.toLowerCase()}</strong> aesthetic tailored perfectly to your profile. Embracing your <strong>${vals.bodyShape.toLowerCase()}</strong> frame, this ensemble uses tones that compliment your <strong>${vals.skinTone.toLowerCase()}</strong> complexion, ensuring you exude confidence and effortless elegance around the clock. Note how the deliberate balance of textures provides a premium, refined touch.`;
+
+                // Calculate Color Palette
+                const paletteObj = logic.colorData(vals.skinTone, vals.occasion);
+                
+                // Populate DOM with logic results
+                document.getElementById('outParagraph').innerHTML = paragraph;
+                document.getElementById('outOutfitType').innerText = logic.outfitType(vals.occasion, vals.style, vals.weather);
+                document.getElementById('outColorsText').innerText = paletteObj.names;
+                document.getElementById('outFabric').innerText = logic.fabric(vals.weather, vals.environment);
+                document.getElementById('outStyling').innerText = logic.stylingTips(vals.bodyShape, vals.height);
+                document.getElementById('outOccasion').innerText = logic.occasionAdvice(vals.occasion);
+
+                // Build Visual Color Palette
+                const paletteContainer = document.getElementById('outColorPalette');
+                paletteContainer.innerHTML = '';
+                paletteObj.hexes.forEach((hex, idx) => {
+                    const cname = paletteObj.cnames[idx];
+                    paletteContainer.innerHTML += `
+                        <div class="color-swatch-wrapper">
+                            <div class="color-swatch" style="background-color: ${hex};" title="${cname}"></div>
+                            <span class="color-name">${cname}</span>
+                        </div>
+                    `;
+                });
+
+                // Trigger UI Animation
+                resultContainer.classList.remove('show');
+                // Force a reflow slightly to permit the class removal transition
+                void resultContainer.offsetWidth;
+                resultContainer.classList.add('show');
+                
+                // Scroll specifically to the top of the result container
+                setTimeout(() => {
+                    resultContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 50);
+            });
+            // Chat Widget Logic
+            const chatToggle = document.getElementById('chatToggle');
+            const chatClose = document.getElementById('chatClose');
+            const chatWidget = document.getElementById('chatWidget');
+            const chatInput = document.getElementById('chatInput');
+            const chatSend = document.getElementById('chatSend');
+            const chatMessages = document.getElementById('chatMessages');
+
+            chatToggle.addEventListener('click', () => {
+                chatWidget.classList.toggle('active');
+                if (chatWidget.classList.contains('active')) {
+                    chatInput.focus();
+                }
+            });
+
+            chatClose.addEventListener('click', () => {
+                chatWidget.classList.remove('active');
+            });
+
+            const aiResponses = [
+                { keyword: 'wedding', text: 'For a wedding, tailoring is everything. A dark navy or charcoal suit is a timeless choice. If it is a summer outdoor wedding, a light grey or beige linen ensemble with a crisp white shirt is perfect.' },
+                { keyword: 'date', text: 'Date nights are all about sophisticated confidence. Try a well-fitted dark pair of trousers over a subtle textured top, layered with a tailored jacket. Do not forget a signature scent.' },
+                { keyword: 'interview', text: 'A classic navy or grey two-piece suit with a white shirt and a subtly patterned tie shows professionalism. Keep accessories minimal and shoes polished.' },
+                { keyword: 'color', text: 'If you want to incorporate more color, start with earthy tones like olive, mustard, or burgundy. They are easier to match with neutrals like navy, black, and grey.' },
+                { keyword: 'casual', text: 'For casual wear, focus on elevated basics: a premium cotton unbranded classic shirt, well-fitted trousers without distressing, and clean minimalist sneakers.' },
+                { keyword: 'winter', text: 'Winter styling thrives on layering. A tailored wool peacoat over a cashmere turtleneck paired with heavy texture trousers creates an incredibly elegant silhouette.' },
+                { keyword: 'summer', text: 'In the heat, breathability is key. Opt for seersucker, linen, or unlined cotton jackets. Light colors reflect heat and keep you looking effortlessly cool.' }
+            ];
+
+            const sendChatMessage = () => {
+                const text = chatInput.value.trim();
+                if (!text) return;
+
+                // User message
+                const userBubble = document.createElement('div');
+                userBubble.className = 'chat-bubble user';
+                userBubble.innerText = text;
+                chatMessages.appendChild(userBubble);
+                
+                chatInput.value = '';
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                // Bot response
+                setTimeout(() => {
+                    const lcText = text.toLowerCase();
+                    let response = 'That is an excellent stylistic question. However, my expertise thrives when combining your profile inputs in the main widget. Try selecting your occasion and style on the left or ask about specific occasions like "wedding", "date", or "summer"!';
+                    
+                    for (let rule of aiResponses) {
+                        if (lcText.includes(rule.keyword)) {
+                            response = rule.text;
+                            break;
+                        }
+                    }
+
+                    const botBubble = document.createElement('div');
+                    botBubble.className = 'chat-bubble bot';
+                    botBubble.innerText = response;
+                    chatMessages.appendChild(botBubble);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 600);
+            };
+
+            chatSend.addEventListener('click', sendChatMessage);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendChatMessage();
+            });
+        });
+    </script>
+
+    <!-- AI Chat Assistant -->
+    <div class="chat-button" id="chatToggle" title="Ask Stylist">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    </div>
+
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header">
+            <h3>Style<i>Bot</i></h3>
+            <button class="chat-close" id="chatClose" title="Close Chat">&times;</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-bubble bot">
+                Hello! I am your AI stylist. Tell me about an upcoming event, a specific piece you want to style, or ask for general fashion advice.
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Type your style question..." aria-label="Chat input">
+            <button id="chatSend">Send</button>
+        </div>
+    </div>
+</body>
+</html>
