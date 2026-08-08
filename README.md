@@ -12,9 +12,13 @@ AttireSense is a browser-based AI stylist that gives you personalized outfit rec
 - **Multi-turn Chat** — Context-aware follow-up questions
 - **100% Client-side** — No server, no sign-up, your data stays in your browser
 
+## 📸 Screenshots
+
+![AttireSense App Screenshot](screenshots/Screenshot%202026-04-01%20002513.png)
+
 ## 🚀 Live Demo
 
-> [**Open AttireSense →**](https://YOUR_USERNAME.github.io/AttireSense)
+> [**Open AttireSense →**](https://oindrilaverse.github.io/THE-ATTIRE-SENSE/)
 
 ## 🛠️ How to Use
 
