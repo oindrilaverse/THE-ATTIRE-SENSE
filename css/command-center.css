@@ -894,31 +894,33 @@
 
 .sku-match-float {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 8px;
+  left: 8px;
   z-index: 2;
-  padding: 0.26rem 0.62rem;
+  padding: 0.2rem 0.5rem;
   border-radius: 999px;
   background: rgba(5, 5, 7, 0.82);
   backdrop-filter: blur(10px);
   border: 1px solid var(--gold-hairline-strong);
   color: var(--gold-bright);
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
 }
 
 .sku-stock-float {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 8px;
+  right: 8px;
   z-index: 2;
-  padding: 0.24rem 0.56rem;
+  padding: 0.2rem 0.48rem;
   border-radius: 999px;
   backdrop-filter: blur(10px);
-  font-size: 0.64rem;
+  font-size: 0.6rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .sku-stock-float.in {

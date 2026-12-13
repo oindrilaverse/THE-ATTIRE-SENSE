@@ -746,7 +746,7 @@ function renderAdaptiveSection(adaptiveSection, container, callbacks = {}) {
         stockFloat.className = `sku-stock-float ${isLowStock ? 'low' : 'in'}`;
         stockFloat.textContent = isLowStock
           ? `Low Stock · ${skuObj.stockCount} Left`
-          : 'In Stock · Low Return Risk';
+          : 'In Stock · Low Risk';
 
         // Wishlist Heart Button
         const wishBtn = document.createElement('button');
