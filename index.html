@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --bg-color: #fafafa;
@@ -37,15 +37,15 @@
 
         body {
             font-family: var(--font-sans);
-            background-color: var(--bg-color);
-            color: var(--text-dark);
+            background-color: #050507;
+            color: #f5f0e6;
             line-height: 1.6;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
-        /* ── Header (Hero Parallax) ── */
+        /* ── Header (Hero Parallax — Preserved) ── */
         .site-header {
             position: relative;
             height: 100vh;
@@ -110,112 +110,7 @@
             text-shadow: 0 1px 5px rgba(0,0,0,0.3);
         }
 
-        /* ── Layout ── */
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 3rem 2rem;
-            display: grid;
-            grid-template-columns: 320px 1fr;
-            gap: 4rem;
-            flex: 1;
-        }
-
-        @media (max-width: 900px) {
-            .container {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* ── Form Sidebar ── */
-        .sidebar {
-            background: var(--surface-color);
-            padding: 2rem;
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-subtle);
-            border: 1px solid var(--border-color);
-            height: fit-content;
-        }
-
-        .sidebar-title {
-            font-family: var(--font-serif);
-            font-size: 1.25rem;
-            margin-bottom: 1.5rem;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 0.75rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.25rem;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: var(--text-muted);
-            margin-bottom: 0.4rem;
-            font-weight: 600;
-        }
-
-        .custom-select {
-            position: relative;
-        }
-
-        .custom-select select {
-            width: 100%;
-            padding: 0.8rem 1rem;
-            font-family: var(--font-sans);
-            font-size: 0.9rem;
-            color: var(--text-dark);
-            background-color: transparent;
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            appearance: none;
-            cursor: pointer;
-            transition: border-color 0.3s ease;
-        }
-
-        .custom-select select:focus {
-            outline: none;
-            border-color: var(--text-dark);
-        }
-
-        .custom-select::after {
-            content: '▼';
-            font-size: 0.6rem;
-            color: var(--text-muted);
-            position: absolute;
-            right: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            pointer-events: none;
-        }
-
-        .btn-submit {
-            width: 100%;
-            padding: 1rem;
-            background-color: var(--text-dark);
-            color: #ffffff;
-            border: none;
-            border-radius: var(--radius-sm);
-            font-family: var(--font-sans);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            font-size: 0.8rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 1rem;
-        }
-
-        .btn-submit:hover {
-            background-color: var(--accent-hover);
-            transform: translateY(-1px);
-        }
-
-        /* ── Main Content / Output ── */
+        /* ── Main Content / Output (Preserved Report Card & Palette) ── */
         .output-area {
             display: flex;
             flex-direction: column;
@@ -233,18 +128,23 @@
 
         .message-box.error {
             display: block;
-            background-color: #fff0f0;
-            color: var(--error-color);
-            border-left: 4px solid var(--error-color);
+            background: rgba(18, 10, 12, 0.88);
+            backdrop-filter: blur(16px);
+            color: #fecaca;
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            border-left: 4px solid var(--accent-color);
         }
 
         .result-container {
             display: none;
-            background: var(--surface-color);
-            padding: 3rem;
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-float);
-            border: 1px solid var(--border-color);
+            background: rgba(10, 10, 14, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            color: #f5f0e6;
+            padding: 2.5rem 2.75rem;
+            border-radius: 20px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 38px rgba(201, 162, 39, 0.07);
+            border: 1px solid rgba(201, 162, 39, 0.24);
             opacity: 0;
             transform: translateY(20px);
         }
@@ -255,43 +155,48 @@
         }
 
         .result-header {
-            margin-bottom: 2.5rem;
+            margin-bottom: 2.25rem;
             text-align: center;
         }
 
         .result-header h2 {
             font-family: var(--font-serif);
             font-size: 2rem;
-            margin-bottom: 1rem;
+            margin-bottom: 0.85rem;
             font-weight: 400;
+            color: #f5f0e6;
         }
 
         .personalized-paragraph {
-            font-size: 1.05rem;
-            color: var(--text-muted);
+            font-size: 1.02rem;
+            color: #bfb6a3;
             line-height: 1.8;
-            max-width: 700px;
+            max-width: 720px;
             margin: 0 auto;
         }
 
         .personalized-paragraph strong {
-            color: var(--text-dark);
+            color: #f5f0e6;
             font-weight: 500;
         }
 
         .result-section {
-            margin-bottom: 3rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .result-section:last-child {
+            margin-bottom: 0;
         }
 
         .result-section h3 {
             font-family: var(--font-sans);
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
-            letter-spacing: 0.15em;
+            letter-spacing: 0.16em;
             color: var(--accent-color);
-            margin-bottom: 1.5rem;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 0.5rem;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid rgba(201, 162, 39, 0.2);
+            padding-bottom: 0.55rem;
         }
 
         /* ── Luxury Table ── */
@@ -301,8 +206,8 @@
         }
 
         .luxury-table th, .luxury-table td {
-            padding: 1.25rem 0;
-            border-bottom: 1px solid var(--border-color);
+            padding: 1.1rem 0;
+            border-bottom: 1px solid rgba(201, 162, 39, 0.14);
             text-align: left;
             vertical-align: top;
         }
@@ -313,16 +218,17 @@
         }
 
         .luxury-table th {
-            width: 25%;
-            font-size: 0.85rem;
+            width: 26%;
+            font-size: 0.82rem;
             font-weight: 600;
-            color: var(--text-dark);
+            letter-spacing: 0.04em;
+            color: #f5f0e6;
         }
 
         .luxury-table td {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            line-height: 1.6;
+            font-size: 0.93rem;
+            color: #bfb6a3;
+            line-height: 1.65;
         }
 
         /* ── Color Palette ── */
@@ -338,67 +244,70 @@
             flex-direction: column;
             align-items: center;
             gap: 0.5rem;
-            width: 80px;
+            width: 88px;
         }
 
         .color-swatch {
-            width: 60px;
-            height: 60px;
+            width: 58px;
+            height: 58px;
             border-radius: 50%;
-            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22), 0 6px 18px rgba(0,0,0,0.45);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .color-swatch-wrapper:hover .color-swatch {
             transform: scale(1.1);
-            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 20px rgba(201, 162, 39, 0.25);
         }
 
         .color-name {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
+            letter-spacing: 0.06em;
+            color: #bfb6a3;
             text-align: center;
         }
 
-        /* ── Floating Chat Widget ── */
+        /* ── Floating Chat Widget (Preserved, Obsidian & Gold Styled) ── */
         .chat-button {
             position: fixed;
             bottom: 30px;
             right: 30px;
-            width: 60px;
-            height: 60px;
-            background-color: var(--text-dark);
-            color: #fff;
+            width: 58px;
+            height: 58px;
+            background-color: rgba(10, 10, 14, 0.9);
+            border: 1px solid rgba(201, 162, 39, 0.55);
+            color: var(--accent-color);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.65), 0 0 18px rgba(201, 162, 39, 0.18);
             cursor: pointer;
             z-index: 1000;
-            transition: transform 0.3s ease, background-color 0.3s;
+            transition: transform 0.3s ease, background-color 0.3s, color 0.3s;
         }
         .chat-button:hover {
             transform: scale(1.08);
-            background-color: var(--accent-hover);
+            background-color: var(--accent-color);
+            color: #050507;
         }
         .chat-button svg {
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
             fill: currentColor;
         }
         .chat-widget {
             position: fixed;
-            bottom: 110px;
+            bottom: 104px;
             right: 30px;
             width: 360px;
-            height: 520px;
-            background: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-float);
+            height: 500px;
+            background: rgba(8, 8, 12, 0.96);
+            backdrop-filter: blur(22px);
+            border: 1px solid rgba(201, 162, 39, 0.38);
+            border-radius: 16px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
             z-index: 1000;
             display: flex;
             flex-direction: column;
@@ -414,9 +323,10 @@
             transform: translateY(0);
         }
         .chat-header {
-            background: var(--text-dark);
-            color: #fff;
-            padding: 1.25rem 1.5rem;
+            background: rgba(14, 14, 19, 0.9);
+            border-bottom: 1px solid rgba(201, 162, 39, 0.2);
+            color: #f5f0e6;
+            padding: 1.15rem 1.4rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -434,8 +344,8 @@
         .chat-close {
             background: transparent;
             border: none;
-            color: #fff;
-            font-size: 1.8rem;
+            color: #f5f0e6;
+            font-size: 1.7rem;
             cursor: pointer;
             line-height: 1;
             opacity: 0.8;
@@ -447,67 +357,70 @@
         }
         .chat-messages {
             flex: 1;
-            padding: 1.5rem;
+            padding: 1.25rem;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
-            background: var(--bg-color);
+            gap: 0.9rem;
+            background: #050507;
         }
         .chat-bubble {
             max-width: 85%;
-            padding: 0.8rem 1.2rem;
-            border-radius: var(--radius-md);
-            font-size: 0.9rem;
-            line-height: 1.6;
+            padding: 0.75rem 1.05rem;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            line-height: 1.55;
             word-wrap: break-word;
         }
         .chat-bubble.bot {
-            background: #fff;
-            border: 1px solid var(--border-color);
+            background: rgba(18, 18, 24, 0.9);
+            border: 1px solid rgba(201, 162, 39, 0.22);
             align-self: flex-start;
             border-bottom-left-radius: 4px;
-            color: var(--text-dark);
+            color: #e6dfd1;
         }
         .chat-bubble.user {
-            background: var(--text-dark);
-            color: #fff;
+            background: linear-gradient(135deg, #c9a227 0%, #9b7a16 100%);
+            color: #050507;
+            font-weight: 500;
             align-self: flex-end;
             border-bottom-right-radius: 4px;
         }
         .chat-input-area {
             display: flex;
-            border-top: 1px solid var(--border-color);
-            background: #fff;
-            padding: 0.5rem;
+            border-top: 1px solid rgba(201, 162, 39, 0.18);
+            background: rgba(10, 10, 14, 0.95);
+            padding: 0.55rem;
         }
         .chat-input-area input {
             flex: 1;
-            padding: 0.8rem 1rem;
-            border: 1px solid var(--border-color);
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(201, 162, 39, 0.25);
+            background: #050507;
+            color: #f5f0e6;
             border-radius: 20px;
             outline: none;
             font-family: var(--font-sans);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             transition: border-color 0.3s;
         }
         .chat-input-area input:focus {
-            border-color: var(--text-dark);
+            border-color: var(--accent-color);
         }
         .chat-input-area button {
-            background: var(--text-dark);
+            background: var(--accent-color);
             border: none;
             padding: 0 1.2rem;
             margin-left: 0.5rem;
-            color: #fff;
-            font-weight: 500;
+            color: #050507;
+            font-weight: 700;
             border-radius: 20px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: filter 0.25s;
         }
         .chat-input-area button:hover {
-            background: var(--accent-hover);
+            filter: brightness(1.1);
         }
 
         /* ── Animations ── */
@@ -523,8 +436,12 @@
             }
         }
     </style>
+
+    <link rel="stylesheet" href="css/command-center.css">
 </head>
 <body>
+
+    <canvas id="goldDustCanvas" aria-hidden="true"></canvas>
 
     <header class="site-header">
         <video class="bg-video" src="bgvideo.mp4" autoplay loop muted playsinline aria-hidden="true"></video>
@@ -535,477 +452,314 @@
         </div>
     </header>
 
-    <div class="container">
-        <!-- Sidebar Form -->
-        <aside class="sidebar">
-            <h2 class="sidebar-title">Your Profile</h2>
-            <form id="recommendationForm">
-                
-                <div class="form-group">
-                    <label>Gender</label>
-                    <div class="custom-select">
-                        <select id="inpGender" required>
-                            <option value="" disabled selected>Select gender</option>
-                            <option value="Male">Male</option>
-                            <option value="Female">Female</option>
-                            <option value="Non-binary">Non-binary</option>
-                        </select>
+    <!-- Fashion Intelligence Command Center + Report Output -->
+    <main class="studio-workspace">
+        <div class="studio-inner">
+
+            <section class="command-center" id="commandCenter" aria-label="Fashion Intelligence Command Center">
+                <div class="dropzone-overlay">Drop garment photo or moodboard here for Snap &amp; Style analysis</div>
+
+                <!-- Dual-Persona Mode Switcher + Optional Live Engine Pill -->
+                <div class="command-top-row">
+                    <div class="command-brand-kicker">
+                        <span class="kicker-dot"></span>
+                        <span id="commandKickerText">Personal Styling &amp; Wardrobe Intelligence</span>
                     </div>
-                </div>
 
-                <div class="form-group">
-                    <label>Skin Tone</label>
-                    <div class="custom-select">
-                        <select id="inpSkinTone" required>
-                            <option value="" disabled selected>Select skin tone</option>
-                            <option value="Fair">Fair</option>
-                            <option value="Medium">Medium</option>
-                            <option value="Olive">Olive</option>
-                            <option value="Deep">Deep</option>
-                            <option value="Dark">Dark</option>
-                        </select>
-                    </div>
-                </div>
+                    <div class="command-top-controls">
+                        <div class="engine-picker-wrap">
+                            <button
+                                type="button"
+                                class="engine-pill-btn"
+                                id="btnEngineToggle"
+                                aria-haspopup="dialog"
+                                aria-expanded="false"
+                            >
+                                <span class="engine-dot" id="engineStatusDot"></span>
+                                <span id="engineLabelText">Engine: Edge Heuristic ▾</span>
+                            </button>
 
-                <div class="form-group">
-                    <label>Height</label>
-                    <div class="custom-select">
-                        <select id="inpHeight" required>
-                            <option value="" disabled selected>Select height</option>
-                            <option value="Short">Short</option>
-                            <option value="Average">Average</option>
-                            <option value="Tall">Tall</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Body Shape</label>
-                    <div class="custom-select">
-                        <select id="inpBodyShape" required>
-                            <option value="" disabled selected>Select body shape</option>
-                            <option value="Slim">Slim</option>
-                            <option value="Athletic">Athletic</option>
-                            <option value="Average">Average</option>
-                            <option value="Curvy">Curvy</option>
-                            <option value="Plus Size">Plus Size</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Age Group</label>
-                    <div class="custom-select">
-                        <select id="inpAgeGroup" required>
-                            <option value="" disabled selected>Select age group</option>
-                            <option value="Teens">Teens</option>
-                            <option value="20s">20s</option>
-                            <option value="30s">30s</option>
-                            <option value="40s">40s</option>
-                            <option value="50+">50+</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Weather</label>
-                    <div class="custom-select">
-                        <select id="inpWeather" required>
-                            <option value="" disabled selected>Select weather</option>
-                            <option value="Sunny/Hot">Sunny / Hot</option>
-                            <option value="Mild/Breezy">Mild / Breezy</option>
-                            <option value="Cold/Winter">Cold / Winter</option>
-                            <option value="Rainy">Rainy</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Environment</label>
-                    <div class="custom-select">
-                        <select id="inpEnvironment" required>
-                            <option value="" disabled selected>Select environment</option>
-                            <option value="Indoor">Indoor</option>
-                            <option value="Outdoor">Outdoor</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Occasion</label>
-                    <div class="custom-select">
-                        <select id="inpOccasion" required>
-                            <option value="" disabled selected>Select occasion</option>
-                            <option value="Casual">Casual</option>
-                            <option value="Office/Work">Office / Work</option>
-                            <option value="Date Night">Date Night</option>
-                            <option value="Formal/Event">Formal / Event</option>
-                            <option value="Party/Club">Party / Club</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Personal Style</label>
-                    <div class="custom-select">
-                        <select id="inpStyle" required>
-                            <option value="" disabled selected>Select personal style</option>
-                            <option value="Minimalist">Minimalist</option>
-                            <option value="Streetwear">Streetwear</option>
-                            <option value="Elegant/Classic">Elegant / Classic</option>
-                            <option value="Grunge/Edgy">Grunge / Edgy</option>
-                            <option value="Bohemian">Bohemian</option>
-                            <option value="Preppy">Preppy</option>
-                        </select>
-                    </div>
-                </div>
-
-                <button type="button" class="btn-submit" id="btnRecommend">Get Recommendation</button>
-            </form>
-        </aside>
-
-        <!-- Main Output -->
-        <main class="output-area">
-            <div id="messageBox" class="message-box"></div>
-
-            <div id="recommendationResult" class="result-container">
-                
-                <div class="result-header">
-                    <h2>The Curated Look</h2>
-                    <p class="personalized-paragraph" id="outParagraph">
-                        <!-- Dynamic paragraph injected here -->
-                    </p>
-                </div>
-
-                <div class="result-section">
-                    <h3>Style Breakdown</h3>
-                    <table class="luxury-table">
-                        <tr>
-                            <th>Recommended Outfit</th>
-                            <td id="outOutfitType"></td>
-                        </tr>
-                        <tr>
-                            <th>Suitable Colors</th>
-                            <td id="outColorsText"></td>
-                        </tr>
-                        <tr>
-                            <th>Fabric Suggestions</th>
-                            <td id="outFabric"></td>
-                        </tr>
-                        <tr>
-                            <th>Styling Tips</th>
-                            <td id="outStyling"></td>
-                        </tr>
-                        <tr>
-                            <th>Occasion Advice</th>
-                            <td id="outOccasion"></td>
-                        </tr>
-                    </table>
-                </div>
-
-                <div class="result-section">
-                    <h3>Color Palette</h3>
-                    <div class="color-palette" id="outColorPalette">
-                        <!-- Dynamic color swatches injected here -->
-                    </div>
-                </div>
-
-            </div>
-        </main>
-    </div>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Parallax Effect for Hero
-            const bgVideo = document.querySelector('.bg-video');
-            const headerContent = document.querySelector('.header-content');
-            
-            window.addEventListener('scroll', () => {
-                const scrolled = window.scrollY;
-                if (scrolled < window.innerHeight) {
-                    // Video scrolls slower than the page (parallax)
-                    if(bgVideo) bgVideo.style.transform = `translateY(${scrolled * 0.4}px)`;
-                    // Content scrolls up slightly and fades out
-                    if(headerContent) {
-                        headerContent.style.transform = `translateY(${scrolled * 0.2}px)`;
-                        headerContent.style.opacity = Math.max(0, 1 - (scrolled / window.innerHeight) * 1.5);
-                    }
-                }
-            }, { passive: true });
-
-            const btnRecommend = document.getElementById('btnRecommend');
-            const messageBox = document.getElementById('messageBox');
-            const resultContainer = document.getElementById('recommendationResult');
-
-            // Form inputs mapping
-            const inputs = {
-                gender: document.getElementById('inpGender'),
-                skinTone: document.getElementById('inpSkinTone'),
-                height: document.getElementById('inpHeight'),
-                bodyShape: document.getElementById('inpBodyShape'),
-                ageGroup: document.getElementById('inpAgeGroup'),
-                weather: document.getElementById('inpWeather'),
-                environment: document.getElementById('inpEnvironment'),
-                occasion: document.getElementById('inpOccasion'),
-                style: document.getElementById('inpStyle')
-            };
-
-            // Recommendation Logic Engine
-            const logic = {
-                outfitType: (occasion, style, weather) => {
-                    let base = '';
-                    if (occasion === 'Office/Work') {
-                        if (style === 'Minimalist') base = 'A sleek, monochromatic tailored suit or a structured midi dress.';
-                        else if (style === 'Streetwear') base = 'A smart-casual blazer paired with relaxed-fit trousers and clean, minimalist sneakers.';
-                        else base = 'Classic tailored trousers paired with a refined collared blouse or crisp shirt.';
-                    } else if (occasion === 'Date Night') {
-                        if (style === 'Elegant/Classic') base = 'Sophisticated evening attire featuring subtle, luxurious details.';
-                        else if (style === 'Grunge/Edgy') base = 'Dark denim or leather bottoms paired with a moody, textured top and a statement jacket.';
-                        else base = 'A chic, effortlessly stylish outfit with a focal statement piece to draw attention.';
-                    } else if (occasion === 'Casual') {
-                        if (style === 'Bohemian') base = 'Flowy, relaxed garments with earthy textures and layered lightweight accessories.';
-                        else if (style === 'Streetwear') base = 'An oversized graphic piece with versatile cargo bottoms and chunky footwear.';
-                        else base = 'A well-fitted premium cotton t-shirt with quality denim and versatile footwear.';
-                    } else if (occasion === 'Formal/Event') {
-                        base = 'A beautifully tailored tuxedo or a stunning evening gown, exuding timeless elegance.';
-                    } else if (occasion === 'Party/Club') {
-                        base = 'A bold, stylish ensemble incorporating dynamic textures—like silk, subtle sequins, or faux leather—that catches the light.';
-                    } else {
-                        base = 'A versatile, balanced outfit that leans into your personal aesthetic.';
-                    }
-
-                    if (weather === 'Cold/Winter') {
-                        return base + ' Layered exquisitely with a structured topcoat or sophisticated trench.';
-                    }
-                    return base;
-                },
-
-                colorData: (skinTone, occasion) => {
-                    const palettes = {
-                        'Fair': { 
-                            names: 'Navy blue, Emerald green, Deep burgundy, Pastel pink, Charcoal', 
-                            hexes: ['#1A2421', '#50C878', '#800020', '#FFD1DC', '#36454F'], 
-                            cnames: ['Navy', 'Emerald', 'Burgundy', 'Pastel Pink', 'Charcoal'] 
-                        },
-                        'Medium': { 
-                            names: 'Earthy tones, Olive green, Warm mustard, Rich mocha, Cream', 
-                            hexes: ['#A0522D', '#556B2F', '#E1AD01', '#5C4033', '#FFFDD0'], 
-                            cnames: ['Terracotta', 'Olive', 'Mustard', 'Mocha', 'Cream'] 
-                        },
-                        'Olive': { 
-                            names: 'Metallic gold, Rust, Deep lavender, Off-white, Forest green', 
-                            hexes: ['#C9A227', '#B7410E', '#7B68EE', '#FAF9F6', '#228B22'], 
-                            cnames: ['Gold', 'Rust', 'Lavender', 'Off-white', 'Forest'] 
-                        },
-                        'Deep': { 
-                            names: 'Jewel tones, Sapphire blue, Ruby red, Crisp white, Bright indigo', 
-                            hexes: ['#0F52BA', '#E0115F', '#FFFFFF', '#FFD700', '#4B0082'], 
-                            cnames: ['Sapphire', 'Ruby', 'White', 'Yellow', 'Indigo'] 
-                        },
-                        'Dark': { 
-                            names: 'Bold primary tones, Cobalt, Pure white, Fuchsia, Gold accents', 
-                            hexes: ['#0000CD', '#FFFFFF', '#AEC6CF', '#FF00FF', '#CFB53B'], 
-                            cnames: ['Cobalt', 'Pure White', 'Pastel Blue', 'Fuchsia', 'Gold'] 
-                        }
-                    };
-                    const base = palettes[skinTone] || { 
-                        names: 'Black, White, Soft grey, Deep navy', 
-                        hexes: ['#000000', '#FFFFFF', '#808080', '#000080'], 
-                        cnames: ['Black', 'White', 'Grey', 'Navy'] 
-                    };
-
-                    if (occasion === 'Formal/Event') {
-                        return { 
-                            names: 'Classic Black and White, muted sophisticated tones with a metallic accent', 
-                            hexes: ['#000000', '#FFFFFF', '#2E2D2B', base.hexes[0], base.hexes[1]], 
-                            cnames: ['Obsidian Black', 'Pure White', 'Charcoal', base.cnames[0], base.cnames[1]] 
-                        };
-                    }
-                    return base;
-                },
-
-                fabric: (weather, environment) => {
-                    if (weather === 'Sunny/Hot') return environment === 'Outdoor' ? 'Lightweight, highly breathable fabrics like Linen, Seersucker, and crisp Cotton to keep you flawlessly cool under the sun.' : 'Breathable cotton and light blends to maintain comfort indoors.';
-                    if (weather === 'Mild/Breezy') return 'Versatile and transitional materials like raw Denim, lightweight Wool, or elegant Silk layers.';
-                    if (weather === 'Cold/Winter') return 'Luxurious insulating layers: heavy Wool, Cashmere blends, structured Tweed, or tasteful down layers.';
-                    if (weather === 'Rainy') return 'High-performance water-resistant synthetics, treated Cotton, and sleek protective layers.';
-                    return 'Comfortable, seasonless blends optimized for elegance.';
-                },
-
-                stylingTips: (bodyShape, height) => {
-                    let tip = '';
-                    switch(bodyShape) {
-                        case 'Slim': tip = 'Incorporate strategic layering to add depth and dimension. Structured jackets can subtly enhance your frame.'; break;
-                        case 'Athletic': tip = 'Opt for tailored fits that gently highlight your physique while avoiding overly rigid or boxy cuts.'; break;
-                        case 'Average': tip = 'Your versatile proportions allow for experimenting with contrasting fits—try pairing a slim top with a relaxed bottom.'; break;
-                        case 'Curvy': tip = 'Highlight your silhouette with elegant belts or tailored garments. Choose fabrics that drape beautifully rather than clinging excessively.'; break;
-                        case 'Plus Size': tip = 'Structured pieces provide a sharp, confident silhouette. Consider monochromatic layers, which naturally elongate your frame.'; break;
-                    }
-
-                    if (height === 'Short') tip += ' Layer with high-waisted bottoms or vertical lines to create an elongating visual effect.';
-                    if (height === 'Tall') tip += ' Embrace longer coats or intelligently break your silhouette with contrasting colors to balance your height effortlessly.';
-                    
-                    return tip;
-                },
-
-                occasionAdvice: (occasion) => {
-                    switch(occasion) {
-                        case 'Casual': return 'Keep your aesthetic effortless but intentional. Focus on the crisp fit of your basics rather than over-accessorizing.';
-                        case 'Office/Work': return 'Prioritize impeccable neatness. Ensure garments are perfectly pressed and footwear is polished for a distinct professional edge.';
-                        case 'Date Night': return 'Showcase your personality through subtle, memorable details—like a signature scent, a luxury watch, or exquisite jewelry.';
-                        case 'Formal/Event': return 'Adhere strictly to event dress codes but perfect the tailoring. A flawless fit is the ultimate hallmark of luxury.';
-                        case 'Party/Club': return 'Blend sharp style with comfort. Ensure your outfit allows freedom of movement so you remain confident throughout the night.';
-                        default: return 'Dress appropriately for the setting while maintaining a touch of your signature style.';
-                    }
-                }
-            };
-
-            btnRecommend.addEventListener('click', () => {
-                // Validation Process
-                let missing = [];
-                for (const [key, el] of Object.entries(inputs)) {
-                    if (!el.value) {
-                        const labelText = el.closest('.form-group').querySelector('label').innerText;
-                        missing.push(labelText);
-                    }
-                }
-
-                if (missing.length > 0) {
-                    messageBox.className = 'message-box error';
-                    messageBox.innerHTML = `<strong>Pardon the interruption:</strong> Please complete the following selections to get your personalized aesthetic: <br><em>${missing.join(', ')}</em>`;
-                    resultContainer.classList.remove('show');
-                    
-                    messageBox.style.display = 'block';
-                    messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    return;
-                }
-
-                messageBox.style.display = 'none';
-
-                // Extract form values
-                const vals = {
-                    gender: inputs.gender.value,
-                    skinTone: inputs.skinTone.value,
-                    height: inputs.height.value,
-                    bodyShape: inputs.bodyShape.value,
-                    ageGroup: inputs.ageGroup.value,
-                    weather: inputs.weather.value,
-                    environment: inputs.environment.value,
-                    occasion: inputs.occasion.value,
-                    style: inputs.style.value
-                };
-
-                // Paragraph Creation (4 Lines, Personalized Vibe)
-                const isOutdoor = vals.environment === 'Outdoor';
-                const environmentText = isOutdoor ? 'outdoors' : 'indoors';
-                
-                const paragraph = `For your upcoming <strong>${vals.occasion.toLowerCase()}</strong> ${environmentText} in <strong>${vals.weather.toLowerCase()}</strong> weather, we have curated a beautifully styled <strong>${vals.style.toLowerCase()}</strong> aesthetic tailored perfectly to your profile. Embracing your <strong>${vals.bodyShape.toLowerCase()}</strong> frame, this ensemble uses tones that compliment your <strong>${vals.skinTone.toLowerCase()}</strong> complexion, ensuring you exude confidence and effortless elegance around the clock. Note how the deliberate balance of textures provides a premium, refined touch.`;
-
-                // Calculate Color Palette
-                const paletteObj = logic.colorData(vals.skinTone, vals.occasion);
-                
-                // Populate DOM with logic results
-                document.getElementById('outParagraph').innerHTML = paragraph;
-                document.getElementById('outOutfitType').innerText = logic.outfitType(vals.occasion, vals.style, vals.weather);
-                document.getElementById('outColorsText').innerText = paletteObj.names;
-                document.getElementById('outFabric').innerText = logic.fabric(vals.weather, vals.environment);
-                document.getElementById('outStyling').innerText = logic.stylingTips(vals.bodyShape, vals.height);
-                document.getElementById('outOccasion').innerText = logic.occasionAdvice(vals.occasion);
-
-                // Build Visual Color Palette
-                const paletteContainer = document.getElementById('outColorPalette');
-                paletteContainer.innerHTML = '';
-                paletteObj.hexes.forEach((hex, idx) => {
-                    const cname = paletteObj.cnames[idx];
-                    paletteContainer.innerHTML += `
-                        <div class="color-swatch-wrapper">
-                            <div class="color-swatch" style="background-color: ${hex};" title="${cname}"></div>
-                            <span class="color-name">${cname}</span>
+                            <div class="engine-popover" id="enginePopover" role="dialog" aria-label="Inference Engine Settings">
+                                <div class="engine-popover-title">Inference Engine</div>
+                                <p class="engine-popover-desc">
+                                    Runs instantaneously client-side via Edge Heuristic by default. Optionally supply a Gemini API key (stored in <code>sessionStorage</code> only) for live LLM synthesis.
+                                </p>
+                                <input
+                                    type="password"
+                                    id="geminiSessionKeyInput"
+                                    class="engine-key-input"
+                                    placeholder="AIza... (optional session key)"
+                                    autocomplete="off"
+                                />
+                                <div class="engine-popover-actions">
+                                    <button type="button" class="engine-save-btn" id="btnSaveGeminiKey">Activate Gemini Live</button>
+                                    <button type="button" class="engine-reset-btn" id="btnClearGeminiKey">Use Edge Heuristic</button>
+                                </div>
+                            </div>
                         </div>
-                    `;
-                });
 
-                // Trigger UI Animation
-                resultContainer.classList.remove('show');
-                // Force a reflow slightly to permit the class removal transition
-                void resultContainer.offsetWidth;
-                resultContainer.classList.add('show');
-                
-                // Scroll specifically to the top of the result container
-                setTimeout(() => {
-                    resultContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }, 50);
-            });
-            // Chat Widget Logic
-            const chatToggle = document.getElementById('chatToggle');
-            const chatClose = document.getElementById('chatClose');
-            const chatWidget = document.getElementById('chatWidget');
-            const chatInput = document.getElementById('chatInput');
-            const chatSend = document.getElementById('chatSend');
-            const chatMessages = document.getElementById('chatMessages');
+                        <div class="persona-toggle" role="tablist" aria-label="Persona Mode Switcher">
+                            <button
+                                type="button"
+                                class="persona-btn active"
+                                role="tab"
+                                aria-selected="true"
+                                data-persona="shopper"
+                            >
+                                Shopper Copilot <span class="persona-tag">B2C</span>
+                            </button>
+                            <button
+                                type="button"
+                                class="persona-btn"
+                                role="tab"
+                                aria-selected="false"
+                                data-persona="merchant"
+                            >
+                                Merchant Intelligence <span class="persona-tag">B2B</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
-            chatToggle.addEventListener('click', () => {
-                chatWidget.classList.toggle('active');
-                if (chatWidget.classList.contains('active')) {
-                    chatInput.focus();
-                }
-            });
+                <!-- Smart Multimodal Command Bar -->
+                <div class="command-bar">
+                    <div class="visual-preview-strip" id="visualPreviewStrip">
+                        <img class="visual-thumb" id="visualThumb" alt="Uploaded garment preview">
+                        <div class="visual-meta">
+                            <span class="visual-filename" id="visualFilename">garment.jpg</span>
+                            <span class="visual-submeta">
+                                <span class="visual-color-dot" id="visualColorDot"></span>
+                                <span id="visualToneMeta">#000000 · Neutral</span>
+                            </span>
+                        </div>
+                        <button type="button" class="visual-remove-btn" id="btnRemoveVisual" title="Remove image" aria-label="Remove uploaded image">&times;</button>
+                    </div>
 
-            chatClose.addEventListener('click', () => {
-                chatWidget.classList.remove('active');
-            });
+                    <div class="command-input-row">
+                        <textarea
+                            id="commandInput"
+                            class="command-textarea"
+                            rows="1"
+                            aria-label="Fashion intelligence prompt"
+                        ></textarea>
 
-            const aiResponses = [
-                { keyword: 'wedding', text: 'For a wedding, tailoring is everything. A dark navy or charcoal suit is a timeless choice. If it is a summer outdoor wedding, a light grey or beige linen ensemble with a crisp white shirt is perfect.' },
-                { keyword: 'date', text: 'Date nights are all about sophisticated confidence. Try a well-fitted dark pair of trousers over a subtle textured top, layered with a tailored jacket. Do not forget a signature scent.' },
-                { keyword: 'interview', text: 'A classic navy or grey two-piece suit with a white shirt and a subtly patterned tie shows professionalism. Keep accessories minimal and shoes polished.' },
-                { keyword: 'color', text: 'If you want to incorporate more color, start with earthy tones like olive, mustard, or burgundy. They are easier to match with neutrals like navy, black, and grey.' },
-                { keyword: 'casual', text: 'For casual wear, focus on elevated basics: a premium cotton unbranded classic shirt, well-fitted trousers without distressing, and clean minimalist sneakers.' },
-                { keyword: 'winter', text: 'Winter styling thrives on layering. A tailored wool peacoat over a cashmere turtleneck paired with heavy texture trousers creates an incredibly elegant silhouette.' },
-                { keyword: 'summer', text: 'In the heat, breathability is key. Opt for seersucker, linen, or unlined cotton jackets. Light colors reflect heat and keep you looking effortlessly cool.' }
-            ];
+                        <input type="file" id="visualFileInput" accept="image/*" hidden>
 
-            const sendChatMessage = () => {
-                const text = chatInput.value.trim();
-                if (!text) return;
+                        <div class="command-actions">
+                            <button
+                                type="button"
+                                class="icon-action-btn"
+                                id="btnUploadVisual"
+                                title="Snap & Style — upload garment or moodboard photo"
+                                aria-label="Upload garment or moodboard image"
+                            >
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                    <polyline points="21 15 16 10 5 21"></polyline>
+                                </svg>
+                            </button>
 
-                // User message
-                const userBubble = document.createElement('div');
-                userBubble.className = 'chat-bubble user';
-                userBubble.innerText = text;
-                chatMessages.appendChild(userBubble);
-                
-                chatInput.value = '';
-                chatMessages.scrollTop = chatMessages.scrollHeight;
+                            <button
+                                type="button"
+                                class="icon-action-btn"
+                                id="btnVoiceInput"
+                                title="Voice-to-Intent (Web Speech API)"
+                                aria-label="Speak your styling or merchandising query"
+                            >
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                                </svg>
+                            </button>
 
-                // Bot response
-                setTimeout(() => {
-                    const lcText = text.toLowerCase();
-                    let response = 'That is an excellent stylistic question. However, my expertise thrives when combining your profile inputs in the main widget. Try selecting your occasion and style on the left or ask about specific occasions like "wedding", "date", or "summer"!';
-                    
-                    for (let rule of aiResponses) {
-                        if (lcText.includes(rule.keyword)) {
-                            response = rule.text;
-                            break;
-                        }
-                    }
+                            <button type="button" class="command-submit-btn" id="btnSubmitCommand">
+                                <span id="submitBtnLabel">Curate Look</span>
+                                <span aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </div>
 
-                    const botBubble = document.createElement('div');
-                    botBubble.className = 'chat-bubble bot';
-                    botBubble.innerText = response;
-                    chatMessages.appendChild(botBubble);
-                    chatMessages.scrollTop = chatMessages.scrollHeight;
-                }, 600);
-            };
+                    <div class="command-bar-hint">
+                        <span>Drag &amp; drop an image for Snap &amp; Style or use the mic</span>
+                        <span><kbd>Enter</kbd> to run · <kbd>Shift</kbd>+<kbd>Enter</kbd> for new line</span>
+                    </div>
+                </div>
 
-            chatSend.addEventListener('click', sendChatMessage);
-            chatInput.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') sendChatMessage();
-            });
-        });
-    </script>
+                <!-- Tactile Constraint Chips & Smart Prompt Presets -->
+                <div class="chips-section">
+                    <div class="chips-row" id="chipsRow"></div>
+                    <div class="presets-row" id="presetsRow"></div>
+                </div>
 
-    <!-- AI Chat Assistant -->
+                <!-- Interactive "My Fit & Vibe Studio" (Classic Inputs Reimagined for 2026-2030) -->
+                <details class="fit-studio-panel" id="fitStudioPanel">
+                    <summary class="fit-studio-summary">
+                        <div class="fit-studio-summary-left">
+                            <span class="fit-studio-title">Fit &amp; Vibe Profile</span>
+                            <span class="fit-summary-pill" id="fitProfileSummaryBadge">170cm · 62kg · Average · Predicted: M · Olive</span>
+                        </div>
+                        <span class="fit-studio-caret" aria-hidden="true">Customize ▾</span>
+                    </summary>
+
+                    <div class="fit-studio-grid">
+                        <!-- Range Sliders: Height & Weight -->
+                        <div class="fit-sliders-col">
+                            <div class="fit-control-group">
+                                <div class="fit-label-row">
+                                    <label for="inpHeightRange">Height</label>
+                                    <span class="fit-readout" id="valHeightReadout">170 cm · 5'7"</span>
+                                </div>
+                                <input type="range" id="inpHeightRange" class="gold-slider" min="145" max="205" value="170" step="1">
+                            </div>
+
+                            <div class="fit-control-group">
+                                <div class="fit-label-row">
+                                    <label for="inpWeightRange">Weight</label>
+                                    <span class="fit-readout" id="valWeightReadout">62 kg · 137 lbs</span>
+                                </div>
+                                <input type="range" id="inpWeightRange" class="gold-slider" min="40" max="130" value="62" step="1">
+                            </div>
+
+                            <div class="fit-predicted-banner" id="fitPredictedSizeBadge">
+                                AI Size Auto-Predictor: <strong>Size M</strong>
+                            </div>
+                        </div>
+
+                        <!-- Tactile Pills & Undertone Swatch Dots -->
+                        <div class="fit-pills-col">
+                            <div class="fit-pill-group">
+                                <span class="fit-group-label">Body Type / Silhouette</span>
+                                <div class="fit-pill-row" id="fitBodyTypePills"></div>
+                            </div>
+
+                            <div class="fit-pill-group">
+                                <span class="fit-group-label">Department Cut</span>
+                                <div class="fit-pill-row" id="fitDepartmentPills"></div>
+                            </div>
+
+                            <div class="fit-pill-group">
+                                <span class="fit-group-label">Season</span>
+                                <div class="fit-pill-row" id="fitSeasonPills"></div>
+                            </div>
+
+                            <div class="fit-pill-group">
+                                <span class="fit-group-label">Occasion</span>
+                                <div class="fit-pill-row" id="fitOccasionPills"></div>
+                            </div>
+
+                            <div class="fit-pill-group">
+                                <span class="fit-group-label">Style Aesthetic</span>
+                                <div class="fit-pill-row" id="fitStylePills"></div>
+                            </div>
+
+                            <div class="fit-pill-group">
+                                <span class="fit-group-label">Skin Undertone</span>
+                                <div class="fit-swatch-row" id="fitUndertoneSwatches"></div>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- Output & Intelligence Trace -->
+            <section class="output-area">
+                <div id="messageBox" class="message-box" role="alert"></div>
+
+                <!-- Collapsible 3-Step Agent Reasoning Trace -->
+                <details id="agentTrace" class="agent-trace-card">
+                    <summary class="agent-trace-summary">
+                        <div class="trace-title-group">
+                            <span>Agent Trace</span>
+                            <div class="trace-inline-pills">
+                                <span class="trace-mini-pill" id="traceMini1">1. Context</span>
+                                <span class="trace-mini-pill" id="traceMini2">2. Signals</span>
+                                <span class="trace-mini-pill" id="traceMini3">3. Synthesis</span>
+                            </div>
+                            <span class="trace-status-badge" id="traceStatusBadge">Idle</span>
+                        </div>
+                        <span class="trace-chevron" aria-hidden="true">▼</span>
+                    </summary>
+
+                    <div class="agent-trace-body">
+                        <div class="trace-step" id="traceStep1">
+                            <span class="trace-step-icon">1</span>
+                            <div>
+                                <div class="trace-step-title">1. Parsing Multimodal Context</div>
+                                <div class="trace-step-detail" id="traceStep1Detail">Waiting for prompt...</div>
+                            </div>
+                        </div>
+                        <div class="trace-step" id="traceStep2">
+                            <span class="trace-step-icon">2</span>
+                            <div>
+                                <div class="trace-step-title">2. Mapping Trend &amp; Catalog Signals</div>
+                                <div class="trace-step-detail" id="traceStep2Detail">Pending context...</div>
+                            </div>
+                        </div>
+                        <div class="trace-step" id="traceStep3">
+                            <span class="trace-step-icon">3</span>
+                            <div>
+                                <div class="trace-step-title">3. Synthesizing Intelligence Report</div>
+                                <div class="trace-step-detail" id="traceStep3Detail">Pending synthesis...</div>
+                            </div>
+                        </div>
+
+                        <details class="json-inspector">
+                            <summary>Inspect Extracted Structured Intent JSON</summary>
+                            <pre id="parsedJsonPreview">{}</pre>
+                        </details>
+                    </div>
+                </details>
+
+                <!-- Preserved Color-Coded Report Output Card -->
+                <div id="recommendationResult" class="result-container">
+                    <div class="result-header">
+                        <h2 id="outReportTitle">The Curated Look</h2>
+                        <p class="personalized-paragraph" id="outParagraph"></p>
+                    </div>
+
+                    <div class="result-section">
+                        <h3 id="outBreakdownTitle">Style Breakdown</h3>
+                        <table class="luxury-table">
+                            <tr>
+                                <th id="row1Label">Recommended Outfit</th>
+                                <td id="outOutfitType"></td>
+                            </tr>
+                            <tr>
+                                <th id="row2Label">Suitable Colors</th>
+                                <td id="outColorsText"></td>
+                            </tr>
+                            <tr>
+                                <th id="row3Label">Fabric Suggestions</th>
+                                <td id="outFabric"></td>
+                            </tr>
+                            <tr>
+                                <th id="row4Label">Styling Tips</th>
+                                <td id="outStyling"></td>
+                            </tr>
+                            <tr>
+                                <th id="row5Label">Occasion Advice</th>
+                                <td id="outOccasion"></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="result-section">
+                        <h3 id="outPaletteTitle">Color Palette</h3>
+                        <div class="color-palette" id="outColorPalette"></div>
+                    </div>
+                </div>
+
+                <!-- Adaptive Dual-Mode Intelligence Section (Shop the Look / Gap Matrix) -->
+                <section id="adaptiveIntelligenceSection" class="adaptive-intelligence-card" aria-live="polite"></section>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Preserved AI Chat Assistant -->
     <div class="chat-button" id="chatToggle" title="Ask Stylist">
         <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
     </div>
@@ -1017,7 +771,7 @@
         </div>
         <div class="chat-messages" id="chatMessages">
             <div class="chat-bubble bot">
-                Hello! I am your AI stylist. Tell me about an upcoming event, a specific piece you want to style, or ask for general fashion advice.
+                Hello! I am your AI stylist. Tell me about an upcoming event, a specific piece you want to style, or ask for styling &amp; margin advice.
             </div>
         </div>
         <div class="chat-input-area">
@@ -1025,5 +779,101 @@
             <button id="chatSend">Send</button>
         </div>
     </div>
+
+    <!-- Phase 2: Dark-Glass Shopping Bag Trigger & Slide-Out Checkout Drawer -->
+    <button type="button" class="cart-trigger-pill" id="cartTriggerPill" aria-label="Open styling bag">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span id="cartTriggerSubtotal">Bag</span>
+        <span class="cart-count-badge" id="cartCountBadge">0</span>
+    </button>
+
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping Bag and Express Checkout">
+        <div class="cart-drawer-header">
+            <h3>Your Styling <i>Bag</i></h3>
+            <button type="button" class="cart-close-btn" id="cartCloseBtn" aria-label="Close bag">&times;</button>
+        </div>
+
+        <div class="cart-aov-banner">
+            <div class="cart-aov-text" id="aovProgressText">Add $250 for complimentary priority styling delivery</div>
+            <div class="cart-aov-track">
+                <div class="cart-aov-fill" id="aovProgressFill"></div>
+            </div>
+            <div class="bundle-status-pill" id="bundleStatusPill">Add 3 more capsule items to unlock 15% Bundle Savings</div>
+        </div>
+
+        <div class="cart-items-scroll" id="cartItemsList"></div>
+
+        <div class="checkout-receipt-panel" id="checkoutReceiptPanel">
+            <div class="receipt-header">Order Confirmed · Receipt <span id="receiptOrderId">AS-2026-0000</span></div>
+            <ul class="receipt-list" id="receiptSummaryList"></ul>
+            <button type="button" class="receipt-continue-btn" id="btnContinueStyling">Continue Styling</button>
+        </div>
+
+        <div class="cart-drawer-footer">
+            <div class="cart-summary-row">
+                <span>Subtotal</span>
+                <span id="cartSubtotalVal">$0</span>
+            </div>
+            <div class="cart-summary-row discount" id="cartDiscountRow" style="display:none;">
+                <span>15% Complete-Capsule Bundle</span>
+                <span id="cartDiscountVal">-$0</span>
+            </div>
+            <div class="cart-summary-row">
+                <span>Priority Styling Delivery</span>
+                <span id="cartShippingVal">$0</span>
+            </div>
+            <div class="cart-summary-row total">
+                <span>Estimated Total</span>
+                <span id="cartTotalVal">$0</span>
+            </div>
+            <button type="button" class="cart-checkout-btn" id="btnExpressCheckout">Proceed to Express Checkout</button>
+        </div>
+    </aside>
+
+    <!-- Phase 4: Product Quick-View Modal (Inspect Garment & Fit Telemetry) -->
+    <div class="quickview-backdrop" id="quickViewBackdrop"></div>
+    <div class="quickview-modal" id="productQuickViewModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="qvTitle">
+        <button type="button" class="quickview-close" id="qvCloseBtn" aria-label="Close Quick View">&times;</button>
+        <div class="quickview-grid">
+            <div class="quickview-media">
+                <img id="qvImage" alt="Garment studio view">
+                <span class="sku-match-float" id="qvMatchPill">96% Match</span>
+            </div>
+            <div class="quickview-details">
+                <div class="sku-brand-row">
+                    <span class="sku-brand-tag" id="qvBrand">ATELIER SOL</span>
+                    <span class="sku-code-tag" id="qvSku">AT-MW-101</span>
+                </div>
+                <h3 class="quickview-title" id="qvTitle">Garment Title</h3>
+                <div class="quickview-price-row">
+                    <span class="quickview-price" id="qvPrice">$118</span>
+                    <span class="quickview-orig" id="qvOrigPrice">$145</span>
+                    <span class="quickview-stock" id="qvStockBadge">In Stock</span>
+                </div>
+                <div class="quickview-telemetry-card">
+                    <div class="qv-section-label">Fabric &amp; Fit Telemetry</div>
+                    <p id="qvFitNote"></p>
+                    <p class="qv-fabrics" id="qvFabrics"></p>
+                    <p class="qv-fit-match" id="qvPersonalizedFit"></p>
+                </div>
+                <div class="quickview-size-wrap">
+                    <span class="fit-group-label">Select Size</span>
+                    <div class="sku-size-pills" id="qvSizePills"></div>
+                </div>
+                <div class="quickview-actions">
+                    <button type="button" class="qv-wish-btn" id="qvWishBtn" aria-label="Save to lookbook">♡ Save</button>
+                    <button type="button" class="bundle-cta-btn qv-add-btn" id="qvAddBtn">Add to Bag</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/commandCenter.js"></script>
 </body>
 </html>
