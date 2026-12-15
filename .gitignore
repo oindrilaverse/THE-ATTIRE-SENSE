@@ -20,3 +20,5 @@ desktop.ini
 npm-debug.log*
 
 *.code-profile
+.vercel
+.env*

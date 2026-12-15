@@ -1,0 +1,12 @@
+attire-sense-app/
+_legacy/
+node_modules/
+.git/
+.env
+.env.local
+*.code-profile
+screenshots/
+Screenshot*.png
+brand_guidelines.md
+system_instruction.md
+README.md

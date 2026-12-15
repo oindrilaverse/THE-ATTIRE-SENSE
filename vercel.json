@@ -3,7 +3,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/studio", "destination": "/index.html" },
-    { "source": "/store", "destination": "/index.html" }
+    { "source": "/studio", "destination": "/" },
+    { "source": "/store", "destination": "/" }
   ]
 }
