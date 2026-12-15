@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AttireSense Gen-Z Indian Royal &amp; Saree Store in INR (₹) — Off-white, champagne gold, and royal obsidian drapes.">
+    <title>Royal Couture &amp; Saree Store (₹) | AttireSense</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fafafa;
+            --surface-color: #ffffff;
+            --text-dark: #121212;
+            --text-muted: #666666;
+            --border-color: #e2e2e2;
+            --accent-color: #c9a227;
+            --accent-hover: #a6841c;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            --radius-sm: 4px;
+            --radius-md: 8px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--font-sans);
+            background-color: #050507;
+            color: #f5f0e6;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+    <link rel="stylesheet" href="css/command-center.css">
+</head>
+<body class="page-store">
+    <canvas id="goldDustCanvas" aria-hidden="true"></canvas>
+
+    <main class="store-page-main">
+        <div class="store-container">
+            <!-- Store Hero Banner -->
+            <section class="store-hero-card">
+                <div class="store-hero-copy">
+                    <span class="editorial-kicker">GEN-Z INDIAN ROYAL &amp; FUSION VAULT · INR (₹)</span>
+                    <h1>The Royal Couture <i>Store</i></h1>
+                    <p>Pre-draped tissue silk sarees, antique zari organzas, ivory chikankari sets, and royal obsidian evening silhouettes—scored against your live Fit Profile with automatic size pre-selection.</p>
+                </div>
+                <div class="store-hero-sync-panel">
+                    <div class="store-fit-badge" id="storeFitSyncBadge">Recommended for your 168 cm / 60 kg profile · Size M</div>
+                    <div class="store-weather-sub" id="storeWeatherSyncSub">Climate Match: Warm Humid · India Couture Dispatch</div>
+                    <div class="store-hero-actions">
+                        <a href="studio.html" class="store-adjust-link">Adjust Fit &amp; Weather in Studio &rarr;</a>
+                        <button type="button" id="btnCompleteFestiveLook" class="bundle-cta-btn">
+                            ✦ 1-Click Complete Festive Look (15% Bundle Savings)
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Store Filter & Sort Toolbar -->
+            <section class="store-toolbar" aria-label="Catalog Filters and Sorting">
+                <div class="store-filter-pills" id="storeFilterPills">
+                    <button type="button" class="store-filter-pill active" data-filter="all">All Couture</button>
+                    <button type="button" class="store-filter-pill" data-filter="Sarees &amp; Drapes">Sarees &amp; Drapes</button>
+                    <button type="button" class="store-filter-pill" data-filter="Indo-Western">Indo-Western</button>
+                    <button type="button" class="store-filter-pill" data-filter="Royal Tailoring">Royal Tailoring</button>
+                    <button type="button" class="store-filter-pill" data-filter="Footwear &amp; Accessories">Footwear &amp; Accessories</button>
+                    <button type="button" class="store-filter-pill" data-filter="under7500">Under ₹7,500</button>
+                    <button type="button" class="store-filter-pill" data-filter="saved" id="storeSavedFilterPill">♥ Saved (<span id="storeSavedCountInline">0</span>)</button>
+                </div>
+
+                <div class="store-sort-wrap">
+                    <label for="storeSortSelect">Sort</label>
+                    <select id="storeSortSelect">
+                        <option value="match">AI Fit &amp; Occasion Match</option>
+                        <option value="price-asc">Price: Low to High (₹)</option>
+                        <option value="price-desc">Price: High to Low (₹)</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Product Count & Status -->
+            <div class="store-results-meta">
+                <span id="storeResultCount">Showing 18 Royal Couture Pieces</span>
+                <span class="store-shipping-note">Complimentary royal white-glove delivery on orders above ₹15,000 · Add 3+ pieces for 15% off</span>
+            </div>
+
+            <!-- E-Commerce Grid -->
+            <section class="sku-grid store-sku-grid" id="storeGrid" aria-live="polite"></section>
+        </div>
+    </main>
+
+    <!-- Product Quick-View Modal -->
+    <div class="quickview-backdrop" id="quickViewBackdrop"></div>
+    <div class="quickview-modal" id="productQuickViewModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="qvTitle">
+        <button type="button" class="quickview-close" id="qvCloseBtn" aria-label="Close Quick View">&times;</button>
+        <div class="quickview-grid">
+            <div class="quickview-media">
+                <img id="qvImage" alt="Garment studio view">
+                <span class="sku-match-float" id="qvMatchPill">96% Match</span>
+            </div>
+            <div class="quickview-details">
+                <div class="sku-brand-row">
+                    <span class="sku-brand-tag" id="qvBrand">KALA &amp; LOOM</span>
+                    <span class="sku-code-tag" id="qvSku">AS-SR-101</span>
+                </div>
+                <h3 class="quickview-title" id="qvTitle">Garment Title</h3>
+                <div class="quickview-price-row">
+                    <span class="quickview-price" id="qvPrice">₹8,490</span>
+                    <span class="quickview-orig" id="qvOrigPrice">₹10,500</span>
+                    <span class="quickview-stock" id="qvStockBadge">In Stock</span>
+                </div>
+                <div class="quickview-telemetry-card">
+                    <div class="qv-section-label">Fabric &amp; Fit Telemetry</div>
+                    <p id="qvFitNote"></p>
+                    <p class="qv-fabrics" id="qvFabrics"></p>
+                    <p class="qv-fit-match" id="qvPersonalizedFit"></p>
+                </div>
+                <div class="quickview-size-wrap">
+                    <span class="fit-group-label">Select Size</span>
+                    <div class="sku-size-pills" id="qvSizePills"></div>
+                </div>
+                <div class="quickview-actions">
+                    <button type="button" class="qv-wish-btn" id="qvWishBtn" aria-label="Save to lookbook">♡ Save</button>
+                    <button type="button" class="bundle-cta-btn qv-add-btn" id="qvAddBtn">Add to Bag</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/storePage.js"></script>
+</body>
+</html>

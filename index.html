@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Dynamic Fashion Recommendation System">
-    <title>The Style Studio | AI Recommendations</title>
+    <title>AttireSense | Luxury Fashion Intelligence &amp; Royal Couture</title>
     <!-- Google Fonts for Luxury Aesthetic -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -452,428 +452,113 @@
         </div>
     </header>
 
-    <!-- Fashion Intelligence Command Center + Report Output -->
-    <main class="studio-workspace">
-        <div class="studio-inner">
+    <!-- Page 1: Flagship Obsidian & Champagne Gold Editorial Showcase -->
+    <main class="home-showcase" id="homeShowcase">
+        <!-- Live Fashion Intelligence Ticker -->
+        <section class="home-ticker-bar" aria-label="Live Fashion Intelligence Highlights">
+            <div class="home-ticker-track">
+                <span class="ticker-chip"><span class="ticker-dot"></span><span id="homeFitSyncPill">Biometric Fit Ready · Size M</span></span>
+                <span class="ticker-chip"><span class="ticker-dot"></span><span>Live Open-Meteo Microclimate Styling</span></span>
+                <span class="ticker-chip"><span class="ticker-dot"></span><span id="homeCatalogCount">18 Royal &amp; Fusion Drops</span></span>
+                <span class="ticker-chip"><span class="ticker-dot"></span><span id="homeStartingPrice">From ₹3,800</span></span>
+                <span class="ticker-chip"><span class="ticker-dot"></span><span>Off-White · Champagne Gold · Royal Obsidian</span></span>
+                <span class="ticker-chip"><span class="ticker-dot"></span><span>15% Complete Royal Capsule Bundle</span></span>
+            </div>
+        </section>
 
-            <section class="command-center" id="commandCenter" aria-label="Fashion Intelligence Command Center">
-                <div class="dropzone-overlay">Drop garment photo or moodboard here for Snap &amp; Style analysis</div>
-
-                <!-- Dual-Persona Mode Switcher + Optional Live Engine Pill -->
-                <div class="command-top-row">
-                    <div class="command-brand-kicker">
-                        <span class="kicker-dot"></span>
-                        <span id="commandKickerText">Personal Styling &amp; Wardrobe Intelligence</span>
-                    </div>
-
-                    <div class="command-top-controls">
-                        <div class="engine-picker-wrap">
-                            <button
-                                type="button"
-                                class="engine-pill-btn"
-                                id="btnEngineToggle"
-                                aria-haspopup="dialog"
-                                aria-expanded="false"
-                            >
-                                <span class="engine-dot" id="engineStatusDot"></span>
-                                <span id="engineLabelText">Engine: Edge Heuristic ▾</span>
-                            </button>
-
-                            <div class="engine-popover" id="enginePopover" role="dialog" aria-label="Inference Engine Settings">
-                                <div class="engine-popover-title">Inference Engine</div>
-                                <p class="engine-popover-desc">
-                                    Runs instantaneously client-side via Edge Heuristic by default. Optionally supply a Gemini API key (stored in <code>sessionStorage</code> only) for live LLM synthesis.
-                                </p>
-                                <input
-                                    type="password"
-                                    id="geminiSessionKeyInput"
-                                    class="engine-key-input"
-                                    placeholder="AIza... (optional session key)"
-                                    autocomplete="off"
-                                />
-                                <div class="engine-popover-actions">
-                                    <button type="button" class="engine-save-btn" id="btnSaveGeminiKey">Activate Gemini Live</button>
-                                    <button type="button" class="engine-reset-btn" id="btnClearGeminiKey">Use Edge Heuristic</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="persona-toggle" role="tablist" aria-label="Persona Mode Switcher">
-                            <button
-                                type="button"
-                                class="persona-btn active"
-                                role="tab"
-                                aria-selected="true"
-                                data-persona="shopper"
-                            >
-                                Shopper Copilot <span class="persona-tag">B2C</span>
-                            </button>
-                            <button
-                                type="button"
-                                class="persona-btn"
-                                role="tab"
-                                aria-selected="false"
-                                data-persona="merchant"
-                            >
-                                Merchant Intelligence <span class="persona-tag">B2B</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Smart Multimodal Command Bar -->
-                <div class="command-bar">
-                    <div class="visual-preview-strip" id="visualPreviewStrip">
-                        <img class="visual-thumb" id="visualThumb" alt="Uploaded garment preview">
-                        <div class="visual-meta">
-                            <span class="visual-filename" id="visualFilename">garment.jpg</span>
-                            <span class="visual-submeta">
-                                <span class="visual-color-dot" id="visualColorDot"></span>
-                                <span id="visualToneMeta">#000000 · Neutral</span>
-                            </span>
-                        </div>
-                        <button type="button" class="visual-remove-btn" id="btnRemoveVisual" title="Remove image" aria-label="Remove uploaded image">&times;</button>
-                    </div>
-
-                    <div class="command-input-row">
-                        <textarea
-                            id="commandInput"
-                            class="command-textarea"
-                            rows="1"
-                            aria-label="Fashion intelligence prompt"
-                        ></textarea>
-
-                        <input type="file" id="visualFileInput" accept="image/*" hidden>
-
-                        <div class="command-actions">
-                            <button
-                                type="button"
-                                class="icon-action-btn"
-                                id="btnUploadVisual"
-                                title="Snap & Style — upload garment or moodboard photo"
-                                aria-label="Upload garment or moodboard image"
-                            >
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
-                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                                    <polyline points="21 15 16 10 5 21"></polyline>
-                                </svg>
-                            </button>
-
-                            <button
-                                type="button"
-                                class="icon-action-btn"
-                                id="btnVoiceInput"
-                                title="Voice-to-Intent (Web Speech API)"
-                                aria-label="Speak your styling or merchandising query"
-                            >
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                                    <line x1="12" y1="19" x2="12" y2="23"></line>
-                                    <line x1="8" y1="23" x2="16" y2="23"></line>
-                                </svg>
-                            </button>
-
-                            <button type="button" class="command-submit-btn" id="btnSubmitCommand">
-                                <span id="submitBtnLabel">Curate Look</span>
-                                <span aria-hidden="true">→</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="command-bar-hint">
-                        <span>Drag &amp; drop an image for Snap &amp; Style or use the mic</span>
-                        <span><kbd>Enter</kbd> to run · <kbd>Shift</kbd>+<kbd>Enter</kbd> for new line</span>
-                    </div>
-                </div>
-
-                <!-- Tactile Constraint Chips & Smart Prompt Presets -->
-                <div class="chips-section">
-                    <div class="chips-row" id="chipsRow"></div>
-                    <div class="presets-row" id="presetsRow"></div>
-                </div>
-
-                <!-- Interactive "My Fit & Vibe Studio" (Classic Inputs Reimagined for 2026-2030) -->
-                <details class="fit-studio-panel" id="fitStudioPanel">
-                    <summary class="fit-studio-summary">
-                        <div class="fit-studio-summary-left">
-                            <span class="fit-studio-title">Fit &amp; Vibe Profile</span>
-                            <span class="fit-summary-pill" id="fitProfileSummaryBadge">170cm · 62kg · Average · Predicted: M · Olive</span>
-                        </div>
-                        <span class="fit-studio-caret" aria-hidden="true">Customize ▾</span>
-                    </summary>
-
-                    <div class="fit-studio-grid">
-                        <!-- Range Sliders: Height & Weight -->
-                        <div class="fit-sliders-col">
-                            <div class="fit-control-group">
-                                <div class="fit-label-row">
-                                    <label for="inpHeightRange">Height</label>
-                                    <span class="fit-readout" id="valHeightReadout">170 cm · 5'7"</span>
-                                </div>
-                                <input type="range" id="inpHeightRange" class="gold-slider" min="145" max="205" value="170" step="1">
-                            </div>
-
-                            <div class="fit-control-group">
-                                <div class="fit-label-row">
-                                    <label for="inpWeightRange">Weight</label>
-                                    <span class="fit-readout" id="valWeightReadout">62 kg · 137 lbs</span>
-                                </div>
-                                <input type="range" id="inpWeightRange" class="gold-slider" min="40" max="130" value="62" step="1">
-                            </div>
-
-                            <div class="fit-predicted-banner" id="fitPredictedSizeBadge">
-                                AI Size Auto-Predictor: <strong>Size M</strong>
-                            </div>
-                        </div>
-
-                        <!-- Tactile Pills & Undertone Swatch Dots -->
-                        <div class="fit-pills-col">
-                            <div class="fit-pill-group">
-                                <span class="fit-group-label">Body Type / Silhouette</span>
-                                <div class="fit-pill-row" id="fitBodyTypePills"></div>
-                            </div>
-
-                            <div class="fit-pill-group">
-                                <span class="fit-group-label">Department Cut</span>
-                                <div class="fit-pill-row" id="fitDepartmentPills"></div>
-                            </div>
-
-                            <div class="fit-pill-group">
-                                <span class="fit-group-label">Season</span>
-                                <div class="fit-pill-row" id="fitSeasonPills"></div>
-                            </div>
-
-                            <div class="fit-pill-group">
-                                <span class="fit-group-label">Occasion</span>
-                                <div class="fit-pill-row" id="fitOccasionPills"></div>
-                            </div>
-
-                            <div class="fit-pill-group">
-                                <span class="fit-group-label">Style Aesthetic</span>
-                                <div class="fit-pill-row" id="fitStylePills"></div>
-                            </div>
-
-                            <div class="fit-pill-group">
-                                <span class="fit-group-label">Skin Undertone</span>
-                                <div class="fit-swatch-row" id="fitUndertoneSwatches"></div>
-                            </div>
-                        </div>
-                    </div>
-                </details>
+        <div class="home-container">
+            <section class="home-section-intro">
+                <div class="editorial-kicker">FLAGSHIP ATELIER · B2C LUXURY INTELLIGENCE</div>
+                <h2>Two Portals. <i>One Biometric Wardrobe.</i></h2>
+                <p>Experience climate-calibrated garment intelligence in our crisp White &amp; Ivory Styling Studio, or step directly into our Gen-Z Indian Royal &amp; Pre-Draped Saree Vault curated in INR (₹).</p>
             </section>
 
-            <!-- Output & Intelligence Trace -->
-            <section class="output-area">
-                <div id="messageBox" class="message-box" role="alert"></div>
-
-                <!-- Collapsible 3-Step Agent Reasoning Trace -->
-                <details id="agentTrace" class="agent-trace-card">
-                    <summary class="agent-trace-summary">
-                        <div class="trace-title-group">
-                            <span>Agent Trace</span>
-                            <div class="trace-inline-pills">
-                                <span class="trace-mini-pill" id="traceMini1">1. Context</span>
-                                <span class="trace-mini-pill" id="traceMini2">2. Signals</span>
-                                <span class="trace-mini-pill" id="traceMini3">3. Synthesis</span>
-                            </div>
-                            <span class="trace-status-badge" id="traceStatusBadge">Idle</span>
-                        </div>
-                        <span class="trace-chevron" aria-hidden="true">▼</span>
-                    </summary>
-
-                    <div class="agent-trace-body">
-                        <div class="trace-step" id="traceStep1">
-                            <span class="trace-step-icon">1</span>
-                            <div>
-                                <div class="trace-step-title">1. Parsing Multimodal Context</div>
-                                <div class="trace-step-detail" id="traceStep1Detail">Waiting for prompt...</div>
-                            </div>
-                        </div>
-                        <div class="trace-step" id="traceStep2">
-                            <span class="trace-step-icon">2</span>
-                            <div>
-                                <div class="trace-step-title">2. Mapping Trend &amp; Catalog Signals</div>
-                                <div class="trace-step-detail" id="traceStep2Detail">Pending context...</div>
-                            </div>
-                        </div>
-                        <div class="trace-step" id="traceStep3">
-                            <span class="trace-step-icon">3</span>
-                            <div>
-                                <div class="trace-step-title">3. Synthesizing Intelligence Report</div>
-                                <div class="trace-step-detail" id="traceStep3Detail">Pending synthesis...</div>
-                            </div>
-                        </div>
-
-                        <details class="json-inspector">
-                            <summary>Inspect Extracted Structured Intent JSON</summary>
-                            <pre id="parsedJsonPreview">{}</pre>
-                        </details>
+            <!-- Two Editorial Portal Cards -->
+            <section class="home-portals-grid" aria-label="AttireSense Experience Portals">
+                <a href="studio.html" class="portal-card portal-card-ivory" id="portalStudioCard">
+                    <div class="portal-media-wrap">
+                        <img src="assets/products/ivory-saree.png" alt="AI Curated Look and Wellness Studio Preview" loading="lazy">
+                        <span class="portal-badge">White &amp; Ivory Editorial Studio</span>
                     </div>
-                </details>
-
-                <!-- Preserved Color-Coded Report Output Card -->
-                <div id="recommendationResult" class="result-container">
-                    <div class="result-header">
-                        <h2 id="outReportTitle">The Curated Look</h2>
-                        <p class="personalized-paragraph" id="outParagraph"></p>
+                    <div class="portal-body">
+                        <div class="portal-eyebrow">PORTAL 01 · DIAGNOSTIC &amp; LOOKBOOK</div>
+                        <h3>AI Curated Look &amp; Wellness Studio</h3>
+                        <p>Biometric fit profiling, live Open-Meteo city weather sync, fabric breathability scoring &amp; 1-click downloadable lookbook + wellness chart.</p>
+                        <div class="portal-tags">
+                            <span>Live City Weather</span>
+                            <span>Height &amp; Weight Size AI</span>
+                            <span>Downloadable PNG Chart</span>
+                        </div>
+                        <span class="portal-cta">Enter Curated Studio &rarr;</span>
                     </div>
+                </a>
 
-                    <div class="result-section">
-                        <h3 id="outBreakdownTitle">Style Breakdown</h3>
-                        <table class="luxury-table">
-                            <tr>
-                                <th id="row1Label">Recommended Outfit</th>
-                                <td id="outOutfitType"></td>
-                            </tr>
-                            <tr>
-                                <th id="row2Label">Suitable Colors</th>
-                                <td id="outColorsText"></td>
-                            </tr>
-                            <tr>
-                                <th id="row3Label">Fabric Suggestions</th>
-                                <td id="outFabric"></td>
-                            </tr>
-                            <tr>
-                                <th id="row4Label">Styling Tips</th>
-                                <td id="outStyling"></td>
-                            </tr>
-                            <tr>
-                                <th id="row5Label">Occasion Advice</th>
-                                <td id="outOccasion"></td>
-                            </tr>
-                        </table>
+                <a href="store.html" class="portal-card portal-card-royal" id="portalStoreCard">
+                    <div class="portal-media-wrap">
+                        <img src="assets/products/royal-gold-saree.png" alt="Gen-Z Royal Couture and Saree Store Preview" loading="lazy">
+                        <span class="portal-badge">Priced in INR (₹) · Auto Size Sync</span>
                     </div>
-
-                    <div class="result-section">
-                        <h3 id="outPaletteTitle">Color Palette</h3>
-                        <div class="color-palette" id="outColorPalette"></div>
+                    <div class="portal-body">
+                        <div class="portal-eyebrow">PORTAL 02 · GEN-Z COUTURE VAULT</div>
+                        <h3>Gen-Z Royal Couture &amp; Saree Store (₹)</h3>
+                        <p>Off-white tissue sarees, hand-zari organza drapes, ivory chikankari sets &amp; royal obsidian cocktail silhouettes with 15% capsule bundle savings.</p>
+                        <div class="portal-tags">
+                            <span>Pre-Draped Sarees</span>
+                            <span>Indo-Western Sets</span>
+                            <span>Complimentary Royal Shipping</span>
+                        </div>
+                        <span class="portal-cta">Explore Royal Store (₹) &rarr;</span>
                     </div>
-                </div>
-
-                <!-- Adaptive Dual-Mode Intelligence Section (Shop the Look / Gap Matrix) -->
-                <section id="adaptiveIntelligenceSection" class="adaptive-intelligence-card" aria-live="polite"></section>
+                </a>
             </section>
 
+            <!-- Mini Runway Signature Preview -->
+            <section class="home-runway-strip" aria-label="Signature Royal Silhouettes">
+                <div class="runway-head">
+                    <div>
+                        <span class="editorial-kicker">CURATED ATELIER HIGHLIGHTS</span>
+                        <h3>Signature Indian Royal &amp; Contemporary Drops</h3>
+                    </div>
+                    <a href="store.html" class="runway-view-all">View Full 18-Piece Store &rarr;</a>
+                </div>
+                <div class="runway-grid">
+                    <a href="store.html" class="runway-mini-card">
+                        <img src="assets/products/ivory-saree.png" alt="Chandni Off-White Tissue Silk Saree" loading="lazy">
+                        <div class="runway-mini-meta">
+                            <span class="runway-mini-label">Sarees &amp; Drapes</span>
+                            <strong>Chandni Tissue Silk Saree</strong>
+                            <span class="runway-mini-price">₹8,499</span>
+                        </div>
+                    </a>
+                    <a href="store.html" class="runway-mini-card">
+                        <img src="assets/products/royal-gold-saree.png" alt="Noor Champagne Gold Organza Saree" loading="lazy">
+                        <div class="runway-mini-meta">
+                            <span class="runway-mini-label">Sarees &amp; Drapes</span>
+                            <strong>Noor Zari Organza Saree</strong>
+                            <span class="runway-mini-price">₹14,999</span>
+                        </div>
+                    </a>
+                    <a href="store.html" class="runway-mini-card">
+                        <img src="assets/products/pearl-anarkali.png" alt="Meher Ivory Chikankari Corset Set" loading="lazy">
+                        <div class="runway-mini-meta">
+                            <span class="runway-mini-label">Indo-Western</span>
+                            <strong>Meher Chikankari Corset Set</strong>
+                            <span class="runway-mini-price">₹9,250</span>
+                        </div>
+                    </a>
+                    <a href="store.html" class="runway-mini-card">
+                        <img src="assets/products/black-cocktail-saree.png" alt="Shabnam Obsidian Sequined Saree" loading="lazy">
+                        <div class="runway-mini-meta">
+                            <span class="runway-mini-label">Sarees &amp; Drapes</span>
+                            <strong>Shabnam Sequined Cocktail Saree</strong>
+                            <span class="runway-mini-price">₹12,499</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
         </div>
     </main>
 
-    <!-- Preserved AI Chat Assistant -->
-    <div class="chat-button" id="chatToggle" title="Ask Stylist">
-        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-    </div>
-
-    <div class="chat-widget" id="chatWidget">
-        <div class="chat-header">
-            <h3>Style<i>Bot</i></h3>
-            <button class="chat-close" id="chatClose" title="Close Chat">&times;</button>
-        </div>
-        <div class="chat-messages" id="chatMessages">
-            <div class="chat-bubble bot">
-                Hello! I am your AI stylist. Tell me about an upcoming event, a specific piece you want to style, or ask for styling &amp; margin advice.
-            </div>
-        </div>
-        <div class="chat-input-area">
-            <input type="text" id="chatInput" placeholder="Type your style question..." aria-label="Chat input">
-            <button id="chatSend">Send</button>
-        </div>
-    </div>
-
-    <!-- Phase 2: Dark-Glass Shopping Bag Trigger & Slide-Out Checkout Drawer -->
-    <button type="button" class="cart-trigger-pill" id="cartTriggerPill" aria-label="Open styling bag">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-        </svg>
-        <span id="cartTriggerSubtotal">Bag</span>
-        <span class="cart-count-badge" id="cartCountBadge">0</span>
-    </button>
-
-    <div class="cart-backdrop" id="cartBackdrop"></div>
-
-    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping Bag and Express Checkout">
-        <div class="cart-drawer-header">
-            <h3>Your Styling <i>Bag</i></h3>
-            <button type="button" class="cart-close-btn" id="cartCloseBtn" aria-label="Close bag">&times;</button>
-        </div>
-
-        <div class="cart-aov-banner">
-            <div class="cart-aov-text" id="aovProgressText">Add $250 for complimentary priority styling delivery</div>
-            <div class="cart-aov-track">
-                <div class="cart-aov-fill" id="aovProgressFill"></div>
-            </div>
-            <div class="bundle-status-pill" id="bundleStatusPill">Add 3 more capsule items to unlock 15% Bundle Savings</div>
-        </div>
-
-        <div class="cart-items-scroll" id="cartItemsList"></div>
-
-        <div class="checkout-receipt-panel" id="checkoutReceiptPanel">
-            <div class="receipt-header">Order Confirmed · Receipt <span id="receiptOrderId">AS-2026-0000</span></div>
-            <ul class="receipt-list" id="receiptSummaryList"></ul>
-            <button type="button" class="receipt-continue-btn" id="btnContinueStyling">Continue Styling</button>
-        </div>
-
-        <div class="cart-drawer-footer">
-            <div class="cart-summary-row">
-                <span>Subtotal</span>
-                <span id="cartSubtotalVal">$0</span>
-            </div>
-            <div class="cart-summary-row discount" id="cartDiscountRow" style="display:none;">
-                <span>15% Complete-Capsule Bundle</span>
-                <span id="cartDiscountVal">-$0</span>
-            </div>
-            <div class="cart-summary-row">
-                <span>Priority Styling Delivery</span>
-                <span id="cartShippingVal">$0</span>
-            </div>
-            <div class="cart-summary-row total">
-                <span>Estimated Total</span>
-                <span id="cartTotalVal">$0</span>
-            </div>
-            <button type="button" class="cart-checkout-btn" id="btnExpressCheckout">Proceed to Express Checkout</button>
-        </div>
-    </aside>
-
-    <!-- Phase 4: Product Quick-View Modal (Inspect Garment & Fit Telemetry) -->
-    <div class="quickview-backdrop" id="quickViewBackdrop"></div>
-    <div class="quickview-modal" id="productQuickViewModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="qvTitle">
-        <button type="button" class="quickview-close" id="qvCloseBtn" aria-label="Close Quick View">&times;</button>
-        <div class="quickview-grid">
-            <div class="quickview-media">
-                <img id="qvImage" alt="Garment studio view">
-                <span class="sku-match-float" id="qvMatchPill">96% Match</span>
-            </div>
-            <div class="quickview-details">
-                <div class="sku-brand-row">
-                    <span class="sku-brand-tag" id="qvBrand">ATELIER SOL</span>
-                    <span class="sku-code-tag" id="qvSku">AT-MW-101</span>
-                </div>
-                <h3 class="quickview-title" id="qvTitle">Garment Title</h3>
-                <div class="quickview-price-row">
-                    <span class="quickview-price" id="qvPrice">$118</span>
-                    <span class="quickview-orig" id="qvOrigPrice">$145</span>
-                    <span class="quickview-stock" id="qvStockBadge">In Stock</span>
-                </div>
-                <div class="quickview-telemetry-card">
-                    <div class="qv-section-label">Fabric &amp; Fit Telemetry</div>
-                    <p id="qvFitNote"></p>
-                    <p class="qv-fabrics" id="qvFabrics"></p>
-                    <p class="qv-fit-match" id="qvPersonalizedFit"></p>
-                </div>
-                <div class="quickview-size-wrap">
-                    <span class="fit-group-label">Select Size</span>
-                    <div class="sku-size-pills" id="qvSizePills"></div>
-                </div>
-                <div class="quickview-actions">
-                    <button type="button" class="qv-wish-btn" id="qvWishBtn" aria-label="Save to lookbook">♡ Save</button>
-                    <button type="button" class="bundle-cta-btn qv-add-btn" id="qvAddBtn">Add to Bag</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script type="module" src="js/commandCenter.js"></script>
+    <script type="module" src="js/homePage.js"></script>
 </body>
 </html>

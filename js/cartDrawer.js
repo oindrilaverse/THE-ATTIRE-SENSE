@@ -1,12 +1,13 @@
 /**
- * AttireSense – Dark-Glass Shopping Bag & Express Checkout Drawer
- * Manages cart state, AOV free-shipping progress, 15% 3+ item bundle discount, and simulated checkout.
+ * AttireSense – Shared Dark-Glass INR (₹) Shopping Bag & Express Checkout Drawer
+ * Persisted across index.html, studio.html, and store.html via localStorage.
  */
 
-import { PRODUCT_FALLBACK_IMAGE } from './catalog.js';
+import { PRODUCT_FALLBACK_IMAGE, formatINR } from './catalog.js';
 
-const STORAGE_KEY = 'attiresense_bag_v2';
-const FREE_SHIPPING_THRESHOLD = 250;
+const STORAGE_KEY = 'attiresense_bag_inr_v1';
+const FREE_SHIPPING_THRESHOLD = 15000;
+const SHIPPING_FEE = 350;
 const BUNDLE_MIN_ITEMS = 3;
 const BUNDLE_DISCOUNT_RATE = 0.15;
 
@@ -51,12 +52,8 @@ export function createCartController(dom) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     } catch {
-      // Ignore storage quota errors in restricted contexts
+      // Ignore storage quota errors
     }
-  }
-
-  function formatMoney(amount) {
-    return `$${Math.round(amount).toLocaleString('en-US')}`;
   }
 
   function computeTotals() {
@@ -66,7 +63,7 @@ export function createCartController(dom) {
     const discount = bundleUnlocked ? Math.round(subtotal * BUNDLE_DISCOUNT_RATE) : 0;
     const netAfterDiscount = Math.max(0, subtotal - discount);
     const freeShippingUnlocked = netAfterDiscount >= FREE_SHIPPING_THRESHOLD;
-    const shipping = totalCount === 0 ? 0 : freeShippingUnlocked ? 0 : 15;
+    const shipping = totalCount === 0 ? 0 : freeShippingUnlocked ? 0 : SHIPPING_FEE;
     const total = netAfterDiscount + shipping;
     const shippingRemaining = Math.max(0, FREE_SHIPPING_THRESHOLD - netAfterDiscount);
     const shippingPct = Math.min(100, Math.round((netAfterDiscount / FREE_SHIPPING_THRESHOLD) * 100));
@@ -88,8 +85,10 @@ export function createCartController(dom) {
   function render() {
     const totals = computeTotals();
 
-    countBadge.textContent = String(totals.totalCount);
-    triggerSubtotal.textContent = totals.totalCount > 0 ? formatMoney(totals.total) : 'Bag';
+    if (countBadge) countBadge.textContent = String(totals.totalCount);
+    if (triggerSubtotal) {
+      triggerSubtotal.textContent = totals.totalCount > 0 ? formatINR(totals.total) : 'Bag (₹)';
+    }
 
     if (lastOrder) {
       receiptPanel.classList.add('visible');
@@ -97,48 +96,45 @@ export function createCartController(dom) {
       receiptSummary.innerHTML = '';
       lastOrder.items.forEach((line) => {
         const li = document.createElement('li');
-        li.textContent = `${line.qty}× ${line.title} (${line.size}) — ${formatMoney(line.price * line.qty)}`;
+        li.textContent = `${line.qty}× ${line.title} (${line.size}) — ${formatINR(line.price * line.qty)}`;
         receiptSummary.appendChild(li);
       });
       const totalLi = document.createElement('li');
       totalLi.className = 'receipt-total-line';
-      totalLi.textContent = `Total Charged: ${formatMoney(lastOrder.total)}${
-        lastOrder.discount > 0 ? ` (Saved ${formatMoney(lastOrder.discount)} with 15% Capsule Bundle)` : ''
+      totalLi.textContent = `Total Paid: ${formatINR(lastOrder.total)}${
+        lastOrder.discount > 0 ? ` (Saved ${formatINR(lastOrder.discount)} with 15% Royal Bundle)` : ''
       }`;
       receiptSummary.appendChild(totalLi);
     } else {
       receiptPanel.classList.remove('visible');
     }
 
-    // AOV Progress Bar
     if (totals.totalCount === 0) {
-      aovText.textContent = `Add ${formatMoney(FREE_SHIPPING_THRESHOLD)} for complimentary priority styling delivery`;
+      aovText.textContent = `Add ${formatINR(FREE_SHIPPING_THRESHOLD)} for complimentary royal white-glove delivery`;
       aovFill.style.width = '0%';
     } else if (totals.freeShippingUnlocked) {
-      aovText.textContent = 'Unlocked: Complimentary Priority Styling Delivery';
+      aovText.textContent = 'Unlocked: Complimentary Royal White-Glove Delivery';
       aovFill.style.width = '100%';
     } else {
-      aovText.textContent = `${formatMoney(totals.shippingRemaining)} away from complimentary priority styling delivery`;
+      aovText.textContent = `${formatINR(totals.shippingRemaining)} away from complimentary white-glove delivery`;
       aovFill.style.width = `${totals.shippingPct}%`;
     }
 
-    // 15% Bundle Status Pill
     if (totals.bundleUnlocked) {
-      bundleStatusPill.textContent = `15% Complete-Capsule Bundle Applied (-${formatMoney(totals.discount)})`;
+      bundleStatusPill.textContent = `15% Royal Capsule Bundle Applied (-${formatINR(totals.discount)})`;
       bundleStatusPill.classList.add('unlocked');
     } else {
       const needed = BUNDLE_MIN_ITEMS - totals.totalCount;
-      bundleStatusPill.textContent = `Add ${needed} more capsule ${needed === 1 ? 'item' : 'items'} to unlock 15% Bundle Savings`;
+      bundleStatusPill.textContent = `Add ${needed} more ${needed === 1 ? 'piece' : 'pieces'} to unlock 15% Royal Bundle`;
       bundleStatusPill.classList.remove('unlocked');
     }
 
-    // Line items
     itemsList.innerHTML = '';
     if (items.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'cart-empty-state';
       empty.innerHTML =
-        '<p>Your styling bag is currently empty.</p><span>Run a query or pick a preset, then add individual SKUs or the 1-Click Complete Look.</span>';
+        '<p>Your Royal Styling Bag is empty.</p><span>Explore the Royal Store (₹) to add pre-draped sarees, bandhgalas, or a 1-Click Complete Festive Look.</span>';
       itemsList.appendChild(empty);
     } else {
       items.forEach((item) => {
@@ -166,7 +162,7 @@ export function createCartController(dom) {
 
         const meta = document.createElement('div');
         meta.className = 'cart-item-meta';
-        meta.textContent = `Size ${item.size} · ${formatMoney(item.price)} each`;
+        meta.textContent = `Size ${item.size} · ${formatINR(item.price)} each`;
 
         info.append(brand, title, meta);
 
@@ -208,12 +204,12 @@ export function createCartController(dom) {
       });
     }
 
-    subtotalEl.textContent = formatMoney(totals.subtotal);
+    subtotalEl.textContent = formatINR(totals.subtotal);
     discountRowEl.style.display = totals.bundleUnlocked ? 'flex' : 'none';
-    discountEl.textContent = `-${formatMoney(totals.discount)}`;
+    discountEl.textContent = `-${formatINR(totals.discount)}`;
     shippingEl.textContent =
-      totals.totalCount === 0 ? '$0' : totals.freeShippingUnlocked ? 'Complimentary' : formatMoney(totals.shipping);
-    totalEl.textContent = formatMoney(totals.total);
+      totals.totalCount === 0 ? '₹0' : totals.freeShippingUnlocked ? 'Complimentary' : formatINR(totals.shipping);
+    totalEl.textContent = formatINR(totals.total);
     checkoutBtn.disabled = totals.totalCount === 0;
   }
 
@@ -250,16 +246,19 @@ export function createCartController(dom) {
     }
     persistCart();
     render();
-    triggerBtn.classList.remove('bump');
-    void triggerBtn.offsetWidth;
-    triggerBtn.classList.add('bump');
+    if (triggerBtn) {
+      triggerBtn.classList.remove('bump');
+      void triggerBtn.offsetWidth;
+      triggerBtn.classList.add('bump');
+    }
     if (openAfter) openDrawer();
   }
 
   function addBundle(entries) {
     lastOrder = null;
     entries.forEach(({ skuObj, size }) => {
-      const key = `${skuObj.sku}::${size || 'M'}`;
+      const chosenSize = size || 'M';
+      const key = `${skuObj.sku}::${chosenSize}`;
       const existing = items.find((i) => i.key === key);
       if (existing) {
         existing.qty += 1;
@@ -272,7 +271,7 @@ export function createCartController(dom) {
           price: skuObj.price,
           colorHex: skuObj.colorHex,
           image: skuObj.image,
-          size: skuObj.sizes ? (size || 'M') : (size || 'M'),
+          size: chosenSize,
           qty: 1,
         });
       }
@@ -315,7 +314,7 @@ export function createCartController(dom) {
     render();
   }
 
-  triggerBtn.addEventListener('click', openDrawer);
+  if (triggerBtn) triggerBtn.addEventListener('click', openDrawer);
   closeBtn.addEventListener('click', closeDrawer);
   backdrop.addEventListener('click', closeDrawer);
   checkoutBtn.addEventListener('click', checkout);
@@ -331,6 +330,13 @@ export function createCartController(dom) {
     }
   });
 
+  window.addEventListener('storage', (e) => {
+    if (e.key === STORAGE_KEY) {
+      items = loadInitialCart();
+      render();
+    }
+  });
+
   render();
 
   return {
@@ -339,5 +345,6 @@ export function createCartController(dom) {
     openDrawer,
     closeDrawer,
     getTotals: computeTotals,
+    refresh: render,
   };
 }
