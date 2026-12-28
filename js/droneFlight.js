@@ -125,6 +125,15 @@ export function initDroneFlight(sectionSelector = '#droneFlightSection', { cartC
   let lastNow = performance.now();
   let toastTimer = null;
   let lastStardustMode = '';
+  let scrollDirty = false;
+
+  let cachedViewportH = window.innerHeight || 900;
+  let cachedSectionTop = 0;
+  let cachedScrollable = 1;
+  let cachedBridgeTop = 0;
+
+  const prevPlateOp = new Array(plates.length).fill(-1);
+  const prevOverlayOp = new Array(overlays.length).fill(-1);
 
   let activeDomeItem = null;
   let activePopoverSize = null;
@@ -137,16 +146,20 @@ export function initDroneFlight(sectionSelector = '#droneFlightSection', { cartC
     toastTimer = setTimeout(() => toastEl.classList.remove('visible'), 2600);
   };
 
-  const computeScrollTargets = () => {
-    const rect = section.getBoundingClientRect();
-    const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
-    const p = clamp01(-rect.top / scrollable);
+  const measureGeometry = () => {
+    cachedViewportH = Math.max(1, window.innerHeight || 900);
+    const scrollY = window.scrollY || 0;
+    cachedSectionTop = section.getBoundingClientRect().top + scrollY;
+    cachedScrollable = Math.max(1, section.offsetHeight - cachedViewportH);
+    cachedBridgeTop = bridgeEl ? bridgeEl.getBoundingClientRect().top + scrollY : cachedSectionTop;
+  };
 
-    let bT = 1;
-    if (bridgeEl) {
-      const bRect = bridgeEl.getBoundingClientRect();
-      bT = clamp01(-bRect.top / Math.max(1, window.innerHeight));
-    }
+  const computeScrollTargets = () => {
+    const scrollY = window.scrollY || 0;
+    const p = clamp01((scrollY - cachedSectionTop) / cachedScrollable);
+    const bT = bridgeEl
+      ? clamp01((scrollY - cachedBridgeTop) / cachedViewportH)
+      : 1;
     return { p, bT };
   };
 
@@ -195,7 +208,8 @@ export function initDroneFlight(sectionSelector = '#droneFlightSection', { cartC
 
     const transWindow = 0.036;
 
-    plates.forEach((plate, idx) => {
+    for (let idx = 0; idx < plates.length; idx += 1) {
+      const plate = plates[idx];
       const r = BEAT_RANGES[idx];
       const len = Math.max(0.01, r.end - r.start);
       const norm = clamp01((p - r.start) / len);
@@ -233,6 +247,12 @@ export function initDroneFlight(sectionSelector = '#droneFlightSection', { cartC
         scale = 1.0 + easeInOutQuart(pushPortion) * 0.1;
       }
 
+      // Skip redundant DOM style writes on invisible already-zeroed plates
+      if (opacity === 0 && prevPlateOp[idx] === 0 && idx !== activeIdx) {
+        continue;
+      }
+      prevPlateOp[idx] = opacity;
+
       plate.style.opacity = opacity.toFixed(3);
       plate.style.zIndex = String(idx === activeIdx ? 3 : idx < activeIdx ? 2 : 1);
       // Keep will-change strictly on the currently active beat plate only
@@ -245,7 +265,7 @@ export function initDroneFlight(sectionSelector = '#droneFlightSection', { cartC
       if (idx === 5) {
         plate.classList.toggle('drone-hovering', inViewport && opacity > 0.55);
       }
-    });
+    }
 
     // Suite 03 Hotspots live outside gimbalRig & scale so rings and popover stay razor-sharp
     if (hotspotsLayer) {
@@ -260,7 +280,8 @@ export function initDroneFlight(sectionSelector = '#droneFlightSection', { cartC
       }
     }
 
-    overlays.forEach((card, idx) => {
+    for (let idx = 0; idx < overlays.length; idx += 1) {
+      const card = overlays[idx];
       const r = BEAT_RANGES[idx];
       let op = 0;
 
@@ -276,13 +297,18 @@ export function initDroneFlight(sectionSelector = '#droneFlightSection', { cartC
         op = Math.min(inOp, outOp);
       }
 
+      if (op === 0 && prevOverlayOp[idx] === 0) {
+        continue;
+      }
+      prevOverlayOp[idx] = op;
+
       const dy = (1 - op) * 14;
       card.style.opacity = op.toFixed(3);
       card.style.transform = Math.abs(dy) < 0.2
         ? 'translate3d(-50%, 0, 0)'
         : `translate3d(-50%, ${dy.toFixed(1)}px, 0)`;
       card.classList.toggle('interactive', op > 0.6);
-    });
+    }
 
     railButtons.forEach((btn, idx) => {
       const isActive = idx === activeIdx;
@@ -302,6 +328,13 @@ export function initDroneFlight(sectionSelector = '#droneFlightSection', { cartC
   };
 
   const loop = (now) => {
+    if (scrollDirty) {
+      scrollDirty = false;
+      const { p, bT } = computeScrollTargets();
+      targetProgress = p;
+      targetBridgeT = bT;
+    }
+
     const dt = Math.min(0.05, Math.max(0.004, (now - lastNow) / 1000));
     lastNow = now;
     const frameScale = dt * 60;
@@ -353,9 +386,8 @@ export function initDroneFlight(sectionSelector = '#droneFlightSection', { cartC
   };
 
   const scrollToBeat = (beatProgress) => {
-    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-    const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
-    const destY = sectionTop + clamp01(beatProgress) * scrollable;
+    measureGeometry();
+    const destY = cachedSectionTop + clamp01(beatProgress) * cachedScrollable;
     window.scrollTo({ top: destY, behavior: 'smooth' });
   };
 
@@ -611,17 +643,28 @@ export function initDroneFlight(sectionSelector = '#droneFlightSection', { cartC
 
   const handleScroll = () => {
     if (reducedMotion) return;
-    const { p, bT } = computeScrollTargets();
-    targetProgress = p;
-    targetBridgeT = bT;
+    scrollDirty = true;
     requestTick();
   };
 
+  let resizeTimer = null;
+  const handleResize = () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      measureGeometry();
+      if (!reducedMotion) {
+        scrollDirty = true;
+        requestTick();
+      }
+    }, 120);
+  };
+
   window.addEventListener('scroll', handleScroll, { passive: true });
-  window.addEventListener('resize', handleScroll, { passive: true });
+  window.addEventListener('resize', handleResize, { passive: true });
 
   mountSuite03Hotspots();
   bindSuiteInteractiveControls();
+  measureGeometry();
 
   const initial = computeScrollTargets();
   targetProgress = reducedMotion ? 0.58 : initial.p;

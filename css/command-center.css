@@ -3508,9 +3508,8 @@
   justify-content: space-between;
   align-items: center;
   gap: 1.5rem;
-  background: rgba(10, 10, 14, 0.84);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(201, 162, 39, 0.34);
+  background: rgba(6, 6, 9, 0.94);
+  border: 1px solid rgba(201, 162, 39, 0.28);
   border-radius: 16px;
   padding: 1.85rem 2rem;
   margin-bottom: 1.5rem;
@@ -3862,8 +3861,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
   .as-nav-link,
-  .as-nav-link::after {
+  .as-nav-link::after,
+  .sku-card,
+  .sku-media-wrap img {
     transition: none !important;
+    transform: none !important;
   }
 }

@@ -222,7 +222,7 @@ function renderStoreGrid() {
 
         card.innerHTML = `
             <div class="sku-media-wrap">
-                <img src="${skuObj.image}" alt="${skuObj.title}" loading="lazy">
+                <img src="${skuObj.image}" alt="${skuObj.title}" loading="lazy" decoding="async">
                 <span class="sku-match-float">${skuObj.matchScore}% Match</span>
                 <span class="sku-stock-float ${isLowStock ? 'low' : ''}">
                     ${isLowStock ? `Only ${skuObj.stockCount} Left` : 'In Stock'}

@@ -11,8 +11,16 @@ function initHeroVideoObserver() {
     const bgVideo = document.querySelector('.bg-video');
     if (!siteHeader) return;
 
+    const reducedMotion = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+
+    // Fallback for prefers-reduced-motion: keep video paused and zero scroll parallax
+    if (reducedMotion && bgVideo) {
+        bgVideo.removeAttribute('autoplay');
+        bgVideo.pause();
+    }
+
     // Pause bgvideo.mp4 decoder when hero scrolls offscreen to free GPU cycles for FPV stage
-    if (bgVideo && 'IntersectionObserver' in window) {
+    if (bgVideo && !reducedMotion && 'IntersectionObserver' in window) {
         const videoObserver = new IntersectionObserver(
             (entries) => {
                 const entry = entries[0];
@@ -28,18 +36,32 @@ function initHeroVideoObserver() {
         videoObserver.observe(siteHeader);
     }
 
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
     if (!headerContent || reducedMotion) return;
 
     let heroRaf = null;
+    let cachedHeaderLimit = siteHeader.offsetHeight || window.innerHeight;
+    let settledOutOfHero = false;
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            cachedHeaderLimit = siteHeader.offsetHeight || window.innerHeight;
+        }, 120);
+    }, { passive: true });
+
     const syncHeroParallax = () => {
         heroRaf = null;
         const y = window.scrollY || 0;
-        const limit = siteHeader.offsetHeight || window.innerHeight;
-        if (y <= limit) {
-            const ratio = Math.min(1, y / limit);
-            headerContent.style.transform = `translate3d(0, ${Math.round(y * 0.24)}px, 0)`;
+        if (y <= cachedHeaderLimit) {
+            settledOutOfHero = false;
+            const ratio = Math.min(1, y / cachedHeaderLimit);
+            headerContent.style.willChange = 'transform, opacity';
+            headerContent.style.transform = y === 0 ? 'none' : `translate3d(0, ${Math.round(y * 0.24)}px, 0)`;
             headerContent.style.opacity = String(Math.max(0.18, 1 - ratio * 0.88));
+        } else if (!settledOutOfHero) {
+            settledOutOfHero = true;
+            headerContent.style.willChange = 'auto';
         }
     };
 

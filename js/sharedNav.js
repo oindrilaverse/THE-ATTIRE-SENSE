@@ -52,18 +52,37 @@ export function mountSharedChrome({ activePage = 'home', onWishlistPillClick = n
   document.body.prepend(progressBar);
 
   let scrollRaf = null;
+  let cachedMaxScroll = 1;
+
+  const measureMaxScroll = () => {
+    cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  };
+
   const updateScrollProgress = () => {
     scrollRaf = null;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    const ratio = Math.min(1, Math.max(0, window.scrollY / cachedMaxScroll));
     progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
   };
+
+  let navResizeTimer = null;
+  const scheduleResizeMeasure = () => {
+    clearTimeout(navResizeTimer);
+    navResizeTimer = setTimeout(() => {
+      measureMaxScroll();
+      if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollProgress);
+    }, 120);
+  };
+
+  if ('ResizeObserver' in window) {
+    const bodyResizeObserver = new ResizeObserver(scheduleResizeMeasure);
+    bodyResizeObserver.observe(document.body);
+  }
+
+  measureMaxScroll();
   window.addEventListener('scroll', () => {
     if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollProgress);
   }, { passive: true });
-  window.addEventListener('resize', () => {
-    if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollProgress);
-  }, { passive: true });
+  window.addEventListener('resize', scheduleResizeMeasure, { passive: true });
   updateScrollProgress();
 
   // 2. Shared Slide-Out Cart Drawer Markup
