@@ -44,6 +44,28 @@ export function mountSharedChrome({ activePage = 'home', onWishlistPillClick = n
 
   document.body.prepend(nav);
 
+  // 1b. Subtle 2px Fixed Top Scroll-Progress Hairline
+  const progressBar = document.createElement('div');
+  progressBar.className = 'as-scroll-progress';
+  progressBar.id = 'asScrollProgress';
+  progressBar.setAttribute('aria-hidden', 'true');
+  document.body.prepend(progressBar);
+
+  let scrollRaf = null;
+  const updateScrollProgress = () => {
+    scrollRaf = null;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  };
+  window.addEventListener('scroll', () => {
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollProgress);
+  }, { passive: true });
+  window.addEventListener('resize', () => {
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollProgress);
+  }, { passive: true });
+  updateScrollProgress();
+
   // 2. Shared Slide-Out Cart Drawer Markup
   const cartFragment = document.createElement('div');
   cartFragment.innerHTML = `

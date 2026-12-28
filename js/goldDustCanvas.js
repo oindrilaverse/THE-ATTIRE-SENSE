@@ -42,6 +42,14 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
   let rafId = null;
   let isDestroyed = false;
+  let flowMode = 'drift'; // 'drift' | 'converge' | 'ascend'
+
+  const onStardustMode = (e) => {
+    const next = e.detail?.mode;
+    if (next === 'converge' || next === 'ascend' || next === 'drift') {
+      flowMode = next;
+    }
+  };
 
   const ambientParticles = [];
   const trailSparkles = [];
@@ -225,9 +233,18 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
         }
       }
 
-      // Smoothly damp velocity back to base gentle stardust drift
-      p.vx = p.vx * 0.96 + p.baseVx * 0.04;
-      p.vy = p.vy * 0.96 + p.baseVy * 0.04;
+      // Smoothly damp velocity back to base gentle stardust drift or directional flow
+      let targetVx = p.baseVx;
+      let targetVy = p.baseVy;
+      if (flowMode === 'converge') {
+        targetVx = (width * 0.5 - p.x) * 0.0018 + p.baseVx * 0.5;
+        targetVy = Math.abs(p.baseVy) * 1.4 + 0.22;
+      } else if (flowMode === 'ascend') {
+        targetVx = p.baseVx * 0.7;
+        targetVy = -Math.abs(p.baseVy) * 1.85 - 0.25;
+      }
+      p.vx = p.vx * 0.96 + targetVx * 0.04;
+      p.vy = p.vy * 0.96 + targetVy * 0.04;
       p.glowBoost *= 0.94;
 
       p.x += p.vx;
@@ -282,6 +299,7 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
   window.addEventListener('touchstart', onTouchStart, { passive: true });
   window.addEventListener('touchmove', onTouchMove, { passive: true });
   window.addEventListener('mouseleave', onPointerLeave, { passive: true });
+  window.addEventListener('attire:stardust-mode', onStardustMode);
   document.addEventListener('visibilitychange', onVisibilityChange);
 
   if (prefersReducedMotion) {
@@ -299,6 +317,7 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
     window.removeEventListener('touchstart', onTouchStart);
     window.removeEventListener('touchmove', onTouchMove);
     window.removeEventListener('mouseleave', onPointerLeave);
+    window.removeEventListener('attire:stardust-mode', onStardustMode);
     document.removeEventListener('visibilitychange', onVisibilityChange);
   };
 }
