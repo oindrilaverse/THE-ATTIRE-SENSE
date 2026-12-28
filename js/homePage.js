@@ -106,7 +106,6 @@ document.addEventListener('DOMContentLoaded', () => {
             hydrateHomePreviewSignals();
         }
     });
-    bindVaultPedestals(chrome?.cartController);
     initHeroVideoObserver();
     hydrateHomePreviewSignals();
 });

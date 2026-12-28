@@ -1,7 +1,7 @@
 /* ============================================================================
-   AttireSense — Discrete Architectural Luxury Chapters & Floor Navigator
-   Pure GPU opacity + subtle active scale (1 -> 1.04 max) inside overflow: hidden
-   Zero heavy backdrop-filter over canvas · Black & Champagne Gold palette
+   AttireSense — Strict-Keyframe Sticky Suite Stage & Floor Navigator
+   Palette: Obsidian #050505 · Warm Charcoal #0E0E10 · Champagne Gold #D4AF37
+   Strict non-overlapping opacity/visibility envelopes (enter -> hold -> exit)
    ============================================================================ */
 
 html {
@@ -11,33 +11,52 @@ html {
 .chapters-showcase {
   position: relative;
   width: 100%;
-  background: #000000;
-  color: #FAF8F5;
+  height: 440vh;
+  background: #050505;
+  color: #F5F5F0;
   z-index: 5;
 }
 
-/* ── Individual Discrete Chapter Section ── */
-.chapter-section {
-  position: relative;
-  min-height: clamp(680px, 92vh, 920px);
+.chapters-sticky-stage {
+  position: sticky;
+  top: 0;
   width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #050505;
+}
+
+/* ── Exclusive Stacked Suite Layers (Only 1 visible/interactive at a time) ── */
+.chapter-section {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  background: #000000;
-  border-top: 1px solid rgba(201, 162, 39, 0.14);
+  background: #050505;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: auto;
 }
 
-.chapter-store {
-  min-height: clamp(760px, 96vh, 980px);
+.chapter-section.is-active {
+  visibility: visible;
+  will-change: opacity;
+}
+
+.chapter-section.is-interactive {
+  pointer-events: auto;
 }
 
 .chapter-media-stage {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: #000000;
+  background: #050505;
 }
 
 .chapter-media-frame {
@@ -45,28 +64,20 @@ html {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  opacity: 0.72;
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .chapter-section.is-active .chapter-media-frame {
-  opacity: 1;
+  will-change: transform;
 }
 
 .chapter-media-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 45%;
+  object-position: center 44%;
   display: block;
-  transform: scale(1);
-  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
-  filter: brightness(0.9) contrast(1.06);
-}
-
-.chapter-section.is-active .chapter-media-frame img {
-  will-change: transform;
-  transform: scale(1.04);
+  filter: brightness(0.98) contrast(1.04);
 }
 
 .chapter-finale.is-active .chapter-finale-frame img {
@@ -76,68 +87,65 @@ html {
 
 @keyframes droneHoverFloat {
   0%, 100% {
-    transform: scale(1.02) translate3d(0, 0px, 0) rotate(-0.35deg);
+    transform: translate3d(0, 0px, 0) rotate(-0.35deg);
   }
   50% {
-    transform: scale(1.04) translate3d(0, -6px, 0) rotate(0.35deg);
+    transform: translate3d(0, -6px, 0) rotate(0.35deg);
   }
 }
 
+/* Clean Edge/Bottom Vignette — keeps center crystal & domes razor-sharp */
 .chapter-scrim {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% 38%, transparent 32%, rgba(0, 0, 0, 0.68) 100%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.14) 36%, rgba(0, 0, 0, 0.9) 100%);
+    radial-gradient(ellipse at 50% 42%, transparent 40%, rgba(5, 5, 5, 0.54) 100%),
+    linear-gradient(180deg, rgba(5, 5, 5, 0.36) 0%, transparent 28%, transparent 56%, rgba(5, 5, 5, 0.84) 100%);
 }
 
 .chapter-scrim-store {
   background:
-    radial-gradient(ellipse at 50% 42%, transparent 38%, rgba(0, 0, 0, 0.62) 100%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.08) 45%, rgba(0, 0, 0, 0.92) 100%);
+    radial-gradient(ellipse at 50% 40%, transparent 44%, rgba(5, 5, 5, 0.46) 100%),
+    linear-gradient(180deg, rgba(5, 5, 5, 0.3) 0%, transparent 26%, transparent 60%, rgba(5, 5, 5, 0.84) 100%);
 }
 
-/* ── Editorial Content Container ── */
+.chapter-scrim-finale {
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 42%, rgba(5, 5, 5, 0.5) 100%),
+    linear-gradient(180deg, rgba(5, 5, 5, 0.34) 0%, transparent 28%, transparent 58%, rgba(5, 5, 5, 0.86) 100%);
+}
+
+/* ── Editorial Content Container (Clears top navbar & bottom floor navigator pill) ── */
 .chapter-content-shell {
   position: relative;
   z-index: 6;
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
-  padding: 2.5rem 2rem 5.5rem;
+  padding: 5.5rem 2rem 5.75rem;
   pointer-events: none;
 }
 
 .chapter-content-store {
-  padding-top: 26rem;
+  padding-top: 1.5rem;
 }
 
 .chapter-content-center {
   display: flex;
   justify-content: center;
-  padding-bottom: 6.5rem;
+  padding-bottom: 6.25rem;
 }
 
 .chapter-editorial-card {
   pointer-events: auto;
-  max-width: 580px;
-  padding: 1.5rem 1.7rem;
-  border-radius: 18px;
-  background: rgba(5, 5, 8, 0.9);
-  border: 1px solid rgba(201, 162, 39, 0.24);
+  max-width: 570px;
+  padding: 1.45rem 1.65rem;
+  border-radius: 16px;
+  background: rgba(14, 14, 16, 0.9);
+  border: 1px solid rgba(212, 175, 55, 0.28);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
-  opacity: 0.88;
-  transform: translate3d(0, 12px, 0);
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.35s ease;
-}
-
-.chapter-section.is-active .chapter-editorial-card {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  border-color: rgba(201, 162, 39, 0.36);
+  color: #F5F5F0;
 }
 
 .chapter-card-wide {
@@ -158,7 +166,7 @@ html {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1.15rem;
 }
 
 .chapter-store-head .df-desc {
@@ -170,45 +178,45 @@ html {
   font-size: 0.68rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #c9a227;
+  color: #D4AF37;
   font-weight: 700;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.42rem;
 }
 
 .df-title {
-  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
-  font-size: clamp(1.7rem, 3.1vw, 2.55rem);
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
   font-weight: 500;
   line-height: 1.12;
-  color: #FAF8F5;
-  margin: 0 0 0.6rem;
+  color: #F5F5F0;
+  margin: 0 0 0.55rem;
 }
 
 .df-title i {
   font-style: italic;
-  color: #c9a227;
+  color: #D4AF37;
 }
 
 .df-desc {
   font-size: 0.9rem;
   line-height: 1.55;
-  color: rgba(250, 248, 245, 0.8);
-  margin: 0 0 1rem;
+  color: rgba(245, 245, 240, 0.82);
+  margin: 0 0 0.95rem;
 }
 
 .df-sync-chip {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.38rem 0.85rem;
+  padding: 0.36rem 0.85rem;
   border-radius: 999px;
-  background: rgba(201, 162, 39, 0.08);
-  border: 1px solid rgba(201, 162, 39, 0.32);
-  color: #FAF8F5;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: #F5F5F0;
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.03em;
-  margin-bottom: 1rem;
+  margin-bottom: 0.95rem;
 }
 
 .df-cta-row {
@@ -237,27 +245,27 @@ html {
 }
 
 .df-btn-gold {
-  background: rgba(201, 162, 39, 0.16);
-  color: #FAF8F5;
-  border: 1px solid rgba(201, 162, 39, 0.8);
+  background: rgba(212, 175, 55, 0.18);
+  color: #F5F5F0;
+  border: 1px solid rgba(212, 175, 55, 0.82);
 }
 
 .df-btn-gold:hover {
   transform: translateY(-2px);
-  background: #c9a227;
-  color: #050507;
+  background: #D4AF37;
+  color: #050505;
 }
 
 .df-btn-glass {
-  background: #050508;
-  color: #FAF8F5;
-  border: 1px solid rgba(201, 162, 39, 0.3);
+  background: #050505;
+  color: #F5F5F0;
+  border: 1px solid rgba(212, 175, 55, 0.32);
 }
 
 .df-btn-glass:hover {
   transform: translateY(-2px);
-  border-color: #c9a227;
-  color: #e3c15b;
+  border-color: #D4AF37;
+  color: #E5C76B;
 }
 
 /* ── Suite 03 Collection Batch Pills (90s Batch, 60s Batch, Festive Edit) ── */
@@ -265,19 +273,19 @@ html {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
-  margin-top: 0.9rem;
+  margin-top: 0.85rem;
 }
 
 .batch-pill {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.2rem;
-  padding: 0.72rem 0.95rem;
+  gap: 0.18rem;
+  padding: 0.7rem 0.92rem;
   border-radius: 12px;
-  background: #060609;
-  border: 1px solid rgba(201, 162, 39, 0.2);
-  color: #FAF8F5;
+  background: #050505;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  color: #F5F5F0;
   text-align: left;
   cursor: pointer;
   transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
@@ -285,21 +293,21 @@ html {
 
 .batch-pill:hover,
 .batch-pill.is-active {
-  border-color: rgba(201, 162, 39, 0.75);
-  background: rgba(201, 162, 39, 0.08);
+  border-color: rgba(212, 175, 55, 0.78);
+  background: rgba(212, 175, 55, 0.1);
   transform: translateY(-2px);
 }
 
 .batch-name {
-  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
-  font-size: 1.08rem;
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-size: 1.06rem;
   font-weight: 600;
-  color: #FAF8F5;
+  color: #F5F5F0;
 }
 
 .batch-meta {
   font-size: 0.73rem;
-  color: #c9a227;
+  color: #D4AF37;
   letter-spacing: 0.03em;
 }
 
@@ -308,14 +316,14 @@ html {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.85rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.95rem;
 }
 
 .df-bio-box {
   padding: 0.65rem 0.8rem;
   border-radius: 12px;
-  background: #040407;
-  border: 1px solid rgba(201, 162, 39, 0.2);
+  background: #050505;
+  border: 1px solid rgba(212, 175, 55, 0.22);
 }
 
 .df-bio-head {
@@ -323,18 +331,18 @@ html {
   justify-content: space-between;
   align-items: center;
   font-size: 0.72rem;
-  color: rgba(250, 248, 245, 0.78);
+  color: rgba(245, 245, 240, 0.8);
   margin-bottom: 0.35rem;
 }
 
 .df-bio-head strong {
-  color: #c9a227;
+  color: #D4AF37;
   font-weight: 600;
 }
 
 .df-bio-box input[type='range'] {
   width: 100%;
-  accent-color: #c9a227;
+  accent-color: #D4AF37;
   cursor: pointer;
 }
 
@@ -358,8 +366,8 @@ html {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(201, 162, 39, 0.88);
-  background: rgba(5, 5, 7, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.9);
+  background: rgba(5, 5, 5, 0.74);
   cursor: pointer;
   pointer-events: auto;
   display: flex;
@@ -373,8 +381,8 @@ html {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #c9a227;
-  box-shadow: 0 0 8px rgba(201, 162, 39, 0.9);
+  background: #D4AF37;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.9);
 }
 
 .dome-hotspot-btn::after {
@@ -382,7 +390,7 @@ html {
   position: absolute;
   inset: -6px;
   border-radius: 50%;
-  border: 1px solid rgba(201, 162, 39, 0.45);
+  border: 1px solid rgba(212, 175, 55, 0.45);
   animation: domePulse 2.4s ease-out infinite;
   pointer-events: none;
 }
@@ -395,8 +403,8 @@ html {
 .dome-hotspot-btn:hover,
 .dome-hotspot-btn.active {
   transform: translate(-50%, -50%) scale(1.16);
-  background: rgba(201, 162, 39, 0.24);
-  border-color: #FAF8F5;
+  background: rgba(212, 175, 55, 0.24);
+  border-color: #F5F5F0;
 }
 
 .dome-hotspot-tag {
@@ -407,9 +415,9 @@ html {
   white-space: nowrap;
   padding: 0.22rem 0.56rem;
   border-radius: 999px;
-  background: rgba(5, 5, 7, 0.94);
-  border: 1px solid rgba(201, 162, 39, 0.52);
-  color: #FAF8F5;
+  background: rgba(14, 14, 16, 0.95);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  color: #F5F5F0;
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -429,10 +437,10 @@ html {
   width: min(340px, 88vw);
   padding: 1.15rem 1.2rem;
   border-radius: 16px;
-  background: rgba(5, 5, 8, 0.96);
-  border: 1px solid rgba(201, 162, 39, 0.42);
+  background: rgba(14, 14, 16, 0.96);
+  border: 1px solid rgba(212, 175, 55, 0.44);
   box-shadow: 0 24px 56px rgba(0, 0, 0, 0.9);
-  color: #FAF8F5;
+  color: #F5F5F0;
   pointer-events: none;
   opacity: 0;
   transform: translate3d(0, 8px, 0) scale(0.97);
@@ -459,13 +467,13 @@ html {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #c9a227;
+  color: #D4AF37;
 }
 
 .sp-pop-close {
   background: transparent;
-  border: 1px solid rgba(201, 162, 39, 0.25);
-  color: #FAF8F5;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  color: #F5F5F0;
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -477,28 +485,28 @@ html {
   font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(250, 248, 245, 0.62);
+  color: rgba(245, 245, 240, 0.64);
 }
 
 .sp-pop-title {
-  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
   font-size: 1.24rem;
   font-weight: 600;
   margin: 0.18rem 0 0.25rem;
-  color: #FAF8F5;
+  color: #F5F5F0;
 }
 
 .sp-pop-price {
   font-size: 1.02rem;
   font-weight: 700;
-  color: #c9a227;
+  color: #D4AF37;
   margin-bottom: 0.38rem;
 }
 
 .sp-pop-note {
   font-size: 0.76rem;
   line-height: 1.45;
-  color: rgba(250, 248, 245, 0.76);
+  color: rgba(245, 245, 240, 0.78);
   margin: 0 0 0.75rem;
 }
 
@@ -511,18 +519,18 @@ html {
 .sp-pop-sizes .size-pill {
   padding: 0.3rem 0.58rem;
   border-radius: 999px;
-  border: 1px solid rgba(201, 162, 39, 0.28);
-  background: #040406;
-  color: #FAF8F5;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: #050505;
+  color: #F5F5F0;
   font-size: 0.7rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .sp-pop-sizes .size-pill.selected {
-  background: #c9a227;
-  color: #050507;
-  border-color: #c9a227;
+  background: #D4AF37;
+  color: #050505;
+  border-color: #D4AF37;
 }
 
 .sp-pop-actions {
@@ -535,47 +543,47 @@ html {
 .sp-pop-add {
   padding: 0.6rem 0.9rem;
   border-radius: 999px;
-  background: rgba(201, 162, 39, 0.18);
-  border: 1px solid #c9a227;
-  color: #FAF8F5;
+  background: rgba(212, 175, 55, 0.18);
+  border: 1px solid #D4AF37;
+  color: #F5F5F0;
   font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
 }
 
 .sp-pop-add:hover {
-  background: #c9a227;
-  color: #050507;
+  background: #D4AF37;
+  color: #050505;
 }
 
 .sp-pop-wish {
   padding: 0.6rem 0.75rem;
   border-radius: 999px;
-  background: #040406;
-  border: 1px solid rgba(201, 162, 39, 0.28);
-  color: #FAF8F5;
+  background: #050505;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #F5F5F0;
   font-size: 0.74rem;
   cursor: pointer;
 }
 
 .sp-pop-wish.saved {
-  color: #c9a227;
-  border-color: #c9a227;
+  color: #D4AF37;
+  border-color: #D4AF37;
 }
 
 .sp-pop-store-link {
   display: block;
   text-align: center;
   font-size: 0.72rem;
-  color: rgba(250, 248, 245, 0.74);
+  color: rgba(245, 245, 240, 0.76);
   text-decoration: none;
 }
 
 .sp-pop-store-link:hover {
-  color: #c9a227;
+  color: #D4AF37;
 }
 
-/* ── Sticky Minimal Architectural Floor Navigator ── */
+/* ── Floating Bottom Suite-Switcher Pill (Z-index & bottom margin hygiene) ── */
 .floor-navigator {
   position: fixed;
   bottom: 18px;
@@ -585,17 +593,17 @@ html {
   display: inline-flex;
   align-items: center;
   gap: 0.15rem;
-  padding: 0.35rem 0.45rem;
+  padding: 0.35rem 0.48rem;
   border-radius: 999px;
-  background: rgba(5, 5, 8, 0.94);
-  border: 1px solid rgba(201, 162, 39, 0.34);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.86);
+  background: rgba(14, 14, 16, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.82);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.28s ease, transform 0.28s ease;
   max-width: calc(100vw - 24px);
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 
 .floor-navigator.is-visible {
@@ -608,11 +616,11 @@ html {
   display: inline-flex;
   align-items: center;
   gap: 0.42rem;
-  padding: 0.42rem 0.82rem;
+  padding: 0.4rem 0.8rem;
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
-  color: rgba(250, 248, 245, 0.7);
+  color: rgba(245, 245, 240, 0.72);
   font-family: var(--font-sans, 'Inter', sans-serif);
   font-size: 0.72rem;
   font-weight: 600;
@@ -624,28 +632,28 @@ html {
 
 .floor-num {
   font-size: 0.65rem;
-  color: rgba(201, 162, 39, 0.72);
+  color: rgba(212, 175, 55, 0.75);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .floor-nav-btn:hover {
-  color: #FAF8F5;
+  color: #F5F5F0;
 }
 
 .floor-nav-btn.is-active {
-  background: rgba(201, 162, 39, 0.14);
-  border-color: rgba(201, 162, 39, 0.56);
-  color: #FAF8F5;
+  background: rgba(212, 175, 55, 0.16);
+  border-color: rgba(212, 175, 55, 0.6);
+  color: #F5F5F0;
 }
 
 .floor-nav-btn.is-active .floor-num {
-  color: #c9a227;
+  color: #D4AF37;
 }
 
 .floor-sep {
   width: 1px;
   height: 14px;
-  background: rgba(201, 162, 39, 0.22);
+  background: rgba(212, 175, 55, 0.24);
   flex-shrink: 0;
 }
 
@@ -657,9 +665,9 @@ html {
   z-index: 980;
   padding: 0.68rem 1rem;
   border-radius: 12px;
-  background: rgba(5, 5, 8, 0.96);
-  border: 1px solid rgba(201, 162, 39, 0.45);
-  color: #FAF8F5;
+  background: rgba(14, 14, 16, 0.96);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #F5F5F0;
   font-size: 0.76rem;
   font-weight: 600;
   opacity: 0;
@@ -671,209 +679,6 @@ html {
 .df-toast.show {
   opacity: 1;
   transform: translateY(0);
-}
-
-/* ── Post-Finale Obsidian Glass Vault Pedestals ── */
-.vault-showcase {
-  position: relative;
-  z-index: 4;
-  background: #000000;
-  padding: 4.5rem 1.5rem 5.5rem;
-  border-top: 1px solid rgba(201, 162, 39, 0.14);
-}
-
-.vault-container {
-  max-width: 1180px;
-  margin: 0 auto;
-}
-
-.vault-header {
-  text-align: center;
-  max-width: 640px;
-  margin: 0 auto 2.75rem;
-}
-
-.vault-header h2 {
-  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
-  font-size: clamp(2rem, 3.6vw, 2.75rem);
-  font-weight: 500;
-  color: #FAF8F5;
-  margin: 0.35rem 0 0.6rem;
-}
-
-.vault-header h2 i {
-  font-style: italic;
-  color: #c9a227;
-}
-
-.vault-header p {
-  font-size: 0.9rem;
-  color: rgba(250, 248, 245, 0.72);
-  margin: 0;
-}
-
-.vault-pedestals-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2.5rem;
-}
-
-.vault-pedestal {
-  display: flex;
-  flex-direction: column;
-  padding: 1.15rem 1.15rem 1.3rem;
-  border-radius: 18px;
-  background: #030305;
-  border: 1px solid rgba(201, 162, 39, 0.18);
-  transition: border-color 0.25s ease, transform 0.25s ease;
-}
-
-.vault-pedestal:hover {
-  border-color: rgba(201, 162, 39, 0.52);
-  transform: translateY(-4px);
-}
-
-.vault-vitrine-dome {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: 999px 999px 14px 14px;
-  overflow: hidden;
-  background: #060608;
-  border: 1px solid rgba(201, 162, 39, 0.24);
-}
-
-.vault-vitrine-dome img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.vault-pedestal:hover .vault-vitrine-dome img {
-  transform: scale(1.04);
-}
-
-.vault-match-pill {
-  position: absolute;
-  top: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
-  padding: 0.24rem 0.7rem;
-  border-radius: 999px;
-  background: rgba(5, 5, 7, 0.92);
-  border: 1px solid rgba(201, 162, 39, 0.48);
-  color: #c9a227;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.vault-plinth-base {
-  height: 6px;
-  width: 78%;
-  margin: 0 auto 0.9rem;
-  border-radius: 0 0 8px 8px;
-  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.45), transparent);
-}
-
-.vault-meta h3 {
-  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
-  font-size: 1.24rem;
-  font-weight: 600;
-  color: #FAF8F5;
-  margin: 0 0 0.28rem;
-}
-
-.vault-price {
-  display: block;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #c9a227;
-  margin-bottom: 0.85rem;
-}
-
-.vault-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-}
-
-.vault-add-btn {
-  padding: 0.55rem 1.05rem;
-  border-radius: 999px;
-  background: rgba(201, 162, 39, 0.14);
-  border: 1px solid rgba(201, 162, 39, 0.62);
-  color: #FAF8F5;
-  font-size: 0.74rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.vault-add-btn:hover {
-  background: #c9a227;
-  color: #050507;
-}
-
-.vault-archive-link {
-  font-size: 0.74rem;
-  color: rgba(250, 248, 245, 0.72);
-  text-decoration: none;
-}
-
-.vault-archive-link:hover {
-  color: #c9a227;
-}
-
-.vault-portal-bar {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.vault-portal-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.15rem 1.35rem;
-  border-radius: 14px;
-  background: #040407;
-  border: 1px solid rgba(201, 162, 39, 0.24);
-  text-decoration: none;
-  transition: border-color 0.22s ease, transform 0.22s ease;
-}
-
-.vault-portal-link:hover {
-  border-color: #c9a227;
-  transform: translateY(-2px);
-}
-
-.vault-portal-kicker {
-  display: block;
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #c9a227;
-  margin-bottom: 0.2rem;
-}
-
-.vault-portal-title {
-  display: block;
-  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
-  font-size: 1.25rem;
-  color: #FAF8F5;
-}
-
-.vault-portal-arrow {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #FAF8F5;
-  white-space: nowrap;
 }
 
 /* ── Sparkling Micro-Drone Custom Cursor ── */
@@ -893,7 +698,7 @@ html {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  border: 1px solid rgba(201, 162, 39, 0.65);
+  border: 1px solid rgba(212, 175, 55, 0.68);
   transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
 }
 
@@ -904,42 +709,50 @@ html {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #c9a227;
+  background: #D4AF37;
 }
 
 .drone-cursor-root.hovering .drone-cursor-ring {
   width: 42px;
   height: 42px;
-  border-color: #FAF8F5;
+  border-color: #F5F5F0;
 }
 
-/* ── Responsive Adjustments (Desktop & 390px Mobile) ── */
+/* ── Responsive Adjustments (Desktop & Mobile) ── */
 @media (max-width: 900px) {
-  .vault-pedestals-grid,
-  .vault-portal-bar,
   .batch-pills-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
   }
 }
 
 @media (max-width: 768px) {
-  .chapter-section {
-    min-height: 620px;
-  }
-  .chapter-store {
-    min-height: 760px;
-  }
   .chapter-content-shell {
-    padding: 1.5rem 1rem 5rem;
-  }
-  .chapter-content-store {
-    padding-top: 19rem;
+    padding: 4.75rem 0.9rem 5.2rem;
   }
   .chapter-editorial-card {
-    padding: 1.1rem 1.15rem;
+    padding: 0.95rem 1.05rem;
+  }
+  .batch-pill {
+    padding: 0.48rem 0.58rem;
+  }
+  .batch-name {
+    font-size: 0.86rem;
+  }
+  .batch-meta {
+    font-size: 0.6rem;
+    line-height: 1.25;
+  }
+  .df-title {
+    font-size: 1.42rem;
+  }
+  .df-desc {
+    font-size: 0.8rem;
+    margin-bottom: 0.65rem;
   }
   .df-bio-sliders {
     grid-template-columns: 1fr;
+    gap: 0.55rem;
   }
   .floor-navigator {
     bottom: 12px;
@@ -965,7 +778,7 @@ html {
   .suite03-spatial-popover {
     position: fixed !important;
     left: 50% !important;
-    top: 180px !important;
+    top: 178px !important;
     bottom: auto !important;
     z-index: 960;
     transform: translate3d(-50%, 8px, 0) scale(0.97);
@@ -980,15 +793,11 @@ html {
   html {
     scroll-behavior: auto;
   }
+  .chapter-section,
   .chapter-media-frame,
-  .chapter-media-frame img,
-  .chapter-editorial-card,
   .suite03-spatial-popover,
   .floor-navigator {
     transition: none !important;
     animation: none !important;
-  }
-  .chapter-section.is-active .chapter-media-frame img {
-    transform: none !important;
   }
 }

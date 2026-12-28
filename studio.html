@@ -3,37 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="AttireSense Curated Look &amp; Wellness Studio — Biometric fit, Open-Meteo live climate telemetry, and downloadable White &amp; Ivory lookbook.">
+    <meta name="description" content="AttireSense Curated Look &amp; Wellness Studio — Biometric fit, Open-Meteo live climate telemetry, and downloadable Obsidian Lookbook.">
     <title>Curated Look &amp; Wellness Studio | AttireSense</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #fafafa;
-            --surface-color: #ffffff;
-            --text-dark: #121212;
-            --text-muted: #666666;
-            --border-color: #e2e2e2;
-            --accent-color: #c9a227;
-            --accent-hover: #a6841c;
+            --bg-color: #050505;
+            --surface-color: #0E0E10;
+            --text-dark: #F5F5F0;
+            --text-muted: #9C978E;
+            --border-color: rgba(212, 175, 55, 0.25);
+            --accent-color: #D4AF37;
+            --accent-hover: #E5C76B;
             --font-serif: 'Playfair Display', serif;
             --font-sans: 'Inter', sans-serif;
             --radius-sm: 4px;
             --radius-md: 8px;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
+        html, body {
             font-family: var(--font-sans);
-            background-color: #050507;
-            color: #141414;
+            background-color: #050505;
+            color: #F5F5F0;
             line-height: 1.6;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
     </style>
-    <link rel="stylesheet" href="css/command-center.css">
+    <link rel="stylesheet" href="css/command-center.css?v=2027">
 </head>
 <body class="page-studio">
     <canvas id="goldDustCanvas" aria-hidden="true"></canvas>
@@ -136,8 +136,8 @@
                             <input type="file" id="studioPhotoInput" accept="image/*" hidden>
                         </label>
                         <div class="ivory-photo-preview" id="studioPhotoPreview" hidden>
-                            <img id="studioPhotoThumb" alt="Uploaded garment preview">
-                            <span id="studioPhotoHexTag">#C9A227</span>
+                            <img id="studioPhotoThumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Uploaded garment preview">
+                            <span id="studioPhotoHexTag">#D4AF37</span>
                             <button type="button" id="studioPhotoClearBtn" aria-label="Remove uploaded image">&times;</button>
                         </div>
                     </div>
@@ -227,6 +227,6 @@
         </div>
     </main>
 
-    <script type="module" src="js/studioPage.js"></script>
+    <script type="module" src="js/studioPage.js?v=2027"></script>
 </body>
 </html>

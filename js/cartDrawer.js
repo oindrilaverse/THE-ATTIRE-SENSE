@@ -328,9 +328,13 @@ export function createCartController(dom) {
   backdrop.addEventListener('click', closeDrawer);
   checkoutBtn.addEventListener('click', checkout);
   continueBtn.addEventListener('click', () => {
-    lastOrder = null;
-    render();
     closeDrawer();
+    setTimeout(() => {
+      if (!drawer.classList.contains('open')) {
+        lastOrder = null;
+        render();
+      }
+    }, 340);
   });
 
   document.addEventListener('keydown', (e) => {

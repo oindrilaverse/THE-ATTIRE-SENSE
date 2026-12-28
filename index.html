@@ -12,21 +12,21 @@
 
     <style>
         :root {
-            --bg-color: #fafafa;
-            --surface-color: #ffffff;
-            --text-dark: #121212;
-            --text-muted: #666666;
-            --border-color: #e2e2e2;
-            --accent-color: #c9a227; /* Sophisticated Gold */
-            --accent-hover: #a6841c;
+            --bg-color: #050505;
+            --surface-color: #0E0E10;
+            --text-dark: #F5F5F0;
+            --text-muted: #9C978E;
+            --border-color: rgba(212, 175, 55, 0.25);
+            --accent-color: #D4AF37; /* Champagne Gold */
+            --accent-hover: #E5C76B;
             --error-color: #8b0000;
             --success-color: #1b4d3e;
             --font-serif: 'Playfair Display', serif;
             --font-sans: 'Inter', sans-serif;
             --radius-sm: 4px;
             --radius-md: 8px;
-            --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.03);
-            --shadow-float: 0 10px 40px rgba(0, 0, 0, 0.06);
+            --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.35);
+            --shadow-float: 0 10px 40px rgba(0, 0, 0, 0.65);
         }
 
         * {
@@ -35,10 +35,10 @@
             padding: 0;
         }
 
-        body {
+        html, body {
             font-family: var(--font-sans);
-            background-color: #050507;
-            color: #f5f0e6;
+            background-color: #050505;
+            color: #F5F5F0;
             line-height: 1.6;
             min-height: 100vh;
             display: flex;
@@ -53,7 +53,7 @@
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            background-color: var(--text-dark);
+            background-color: #050505;
         }
 
         .bg-video {
@@ -72,7 +72,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(180deg, rgba(0, 0, 0, 0.54) 0%, rgba(0, 0, 0, 0.68) 72%, #000000 100%);
+            background: radial-gradient(ellipse at 50% 45%, rgba(5, 5, 5, 0.22) 0%, rgba(5, 5, 5, 0.56) 66%, #050505 100%);
             z-index: 1;
         }
 
@@ -80,7 +80,7 @@
             position: relative;
             z-index: 2;
             text-align: center;
-            color: #ffffff;
+            color: #F5F5F0;
             padding: 0 2rem;
             max-width: 780px;
         }
@@ -90,7 +90,7 @@
             font-size: 0.72rem;
             letter-spacing: 0.24em;
             text-transform: uppercase;
-            color: #c9a227;
+            color: #D4AF37;
             margin-bottom: 0.9rem;
             font-weight: 600;
         }
@@ -101,7 +101,7 @@
             font-size: clamp(2.8rem, 6vw, 4.1rem);
             letter-spacing: 0.02em;
             margin-bottom: 0.75rem;
-            color: #FAF8F5;
+            color: #F5F5F0;
             text-shadow: 0 4px 20px rgba(0,0,0,0.65);
         }
 
@@ -112,7 +112,7 @@
 
         .site-header p {
             font-size: 1.05rem;
-            color: rgba(250, 248, 245, 0.84);
+            color: rgba(245, 245, 240, 0.86);
             max-width: 540px;
             margin: 0 auto 2rem;
             letter-spacing: 0.02em;
@@ -143,26 +143,26 @@
         }
 
         .hero-cta-primary {
-            background: rgba(201, 162, 39, 0.16);
-            color: #FAF8F5;
-            border: 1px solid rgba(201, 162, 39, 0.78);
+            background: rgba(212, 175, 55, 0.16);
+            color: #F5F5F0;
+            border: 1px solid rgba(212, 175, 55, 0.82);
         }
 
         .hero-cta-primary:hover {
-            background: #c9a227;
-            color: #050507;
+            background: #D4AF37;
+            color: #050505;
             transform: translateY(-2px);
         }
 
         .hero-cta-secondary {
-            background: rgba(5, 5, 8, 0.78);
-            color: #FAF8F5;
-            border: 1px solid rgba(201, 162, 39, 0.32);
+            background: rgba(14, 14, 16, 0.84);
+            color: #F5F5F0;
+            border: 1px solid rgba(212, 175, 55, 0.34);
         }
 
         .hero-cta-secondary:hover {
-            border-color: #c9a227;
-            color: #e3c15b;
+            border-color: #D4AF37;
+            color: #E5C76B;
             transform: translateY(-2px);
         }
 
@@ -173,13 +173,13 @@
             font-size: 0.72rem;
             letter-spacing: 0.2em;
             text-transform: uppercase;
-            color: rgba(201, 162, 39, 0.8);
+            color: rgba(212, 175, 55, 0.86);
             text-decoration: none;
             transition: color 0.2s ease, transform 0.2s ease;
         }
 
         .hero-scroll-cue:hover {
-            color: #FAF8F5;
+            color: #F5F5F0;
             transform: translateY(2px);
         }
 
@@ -506,8 +506,8 @@
         }
     </style>
 
-    <link rel="stylesheet" href="./css/command-center.css">
-    <link rel="stylesheet" href="./css/drone-flight.css">
+    <link rel="stylesheet" href="./css/command-center.css?v=2027">
+    <link rel="stylesheet" href="./css/drone-flight.css?v=2027">
 </head>
 <body class="page-home">
 
@@ -528,139 +528,141 @@
         </div>
     </header>
 
-    <!-- Page 1: Discrete Luxury Architectural Chapters -->
+    <!-- Page 1: Scroll-Scrubbed Strict-Keyframe Architectural Suites -->
     <main class="home-showcase" id="homeShowcase">
         <div id="droneFlightSection" class="chapters-showcase" aria-label="AttireSense Architectural Flagship Chapters">
-            <div class="df-toast" id="dfToastNotice" role="status" aria-live="polite"></div>
+            <div class="chapters-sticky-stage" id="chaptersStickyStage">
+                <div class="df-toast" id="dfToastNotice" role="status" aria-live="polite"></div>
 
-            <!-- Chapter 01: Lobby / Overview -->
-            <section class="chapter-section is-active" id="chapterLobby" data-chapter="0" data-label="Lobby" data-mode="drift">
-                <div class="chapter-media-stage">
-                    <div class="chapter-media-frame">
-                        <img src="./assets/castle/castle-cutaway.webp" fetchpriority="high" decoding="async" alt="AttireSense Expanded 4-Suite Obsidian and Gold Glass Castle">
-                    </div>
-                    <div class="chapter-scrim" aria-hidden="true"></div>
-                </div>
-                <div class="chapter-content-shell">
-                    <article class="chapter-editorial-card">
-                        <span class="df-kicker">01 · LOBBY / OVERVIEW</span>
-                        <h2 class="df-title">AI Fashion Intelligence Meets <i>Royal Couture.</i></h2>
-                        <p class="df-desc">AttireSense unifies climate-calibrated styling synthesis, live biometric fit prediction, and a curated INR luxury couture vault—crafted in obsidian glass and champagne gold.</p>
-                        <div class="df-sync-chip" id="dfClimateChip">Mumbai: 28°C · Humid (140 GSM Breathable Silk &amp; Organza)</div>
-                        <div class="df-cta-row">
-                            <button type="button" class="df-btn-gold" data-jump-chapter="chapterStore">Enter Suite 03 Store &rarr;</button>
-                            <button type="button" class="df-btn-glass" data-jump-chapter="chapterStudio">Visit Suite 04 Studio &rarr;</button>
+                <!-- Suite 01: Lobby / Overview -->
+                <section class="chapter-section is-active" id="chapterLobby" data-chapter="0" data-label="Lobby" data-mode="drift">
+                    <div class="chapter-media-stage">
+                        <div class="chapter-media-frame">
+                            <img src="./assets/castle/castle-cutaway.webp" fetchpriority="high" decoding="async" alt="AttireSense Expanded 4-Suite Obsidian and Gold Glass Castle">
                         </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Chapter 02: Suite 03 — Royal Couture Store (/store) -->
-            <section class="chapter-section chapter-store" id="chapterStore" data-chapter="1" data-label="Suite 03" data-mode="drift">
-                <div class="chapter-media-stage" id="suite03CoverFrame">
-                    <div class="chapter-media-frame">
-                        <img src="./assets/castle/suite-03-vault.webp" loading="lazy" decoding="async" alt="Suite 03: Royal Saree and Couture Vault glass domes">
+                        <div class="chapter-scrim" aria-hidden="true"></div>
                     </div>
-                    <div class="chapter-scrim chapter-scrim-store" aria-hidden="true"></div>
-                </div>
-
-                <div class="chapter-content-shell chapter-content-store">
-                    <article class="chapter-editorial-card chapter-card-wide">
-                        <div class="chapter-store-head">
-                            <div>
-                                <span class="df-kicker">02 · SUITE 03 — ROYAL COUTURE STORE (/STORE)</span>
-                                <h2 class="df-title">Curated INR Couture <i>&amp; Vault Domes</i></h2>
-                                <p class="df-desc">Tap any illuminated gold dome ring above to inspect AI size match, GSM fabric notes, and add directly to Bag—or filter live signature batches below.</p>
+                    <div class="chapter-content-shell">
+                        <article class="chapter-editorial-card">
+                            <span class="df-kicker">01 · LOBBY / OVERVIEW</span>
+                            <h2 class="df-title">AI Fashion Intelligence Meets <i>Royal Couture.</i></h2>
+                            <p class="df-desc">AttireSense unifies climate-calibrated styling synthesis, live biometric fit prediction, and a curated INR luxury couture vault—crafted in obsidian glass and champagne gold.</p>
+                            <div class="df-sync-chip" id="dfClimateChip">Mumbai: 28°C · Humid (140 GSM Breathable Silk &amp; Organza)</div>
+                            <div class="df-cta-row">
+                                <button type="button" class="df-btn-gold" data-jump-chapter="chapterStore">Enter Suite 03 Store &rarr;</button>
+                                <button type="button" class="df-btn-glass" data-jump-chapter="chapterStudio">Visit Suite 04 Studio &rarr;</button>
                             </div>
-                            <a href="./store.html" class="df-btn-gold" id="dfExploreStoreBtn">Explore Store &rarr;</a>
-                        </div>
-
-                        <div class="batch-pills-row" role="group" aria-label="Suite 03 Curated Batch Highlights">
-                            <button type="button" class="batch-pill is-active" data-batch="90s" data-dome="left-dome">
-                                <span class="batch-name">90s Batch</span>
-                                <span class="batch-meta">Tissue Silk · ₹8,499</span>
-                            </button>
-                            <button type="button" class="batch-pill" data-batch="60s" data-dome="far-right-alcove">
-                                <span class="batch-name">60s Batch</span>
-                                <span class="batch-meta">Ivory Chikankari · ₹6,999</span>
-                            </button>
-                            <button type="button" class="batch-pill" data-batch="festive" data-dome="right-dome">
-                                <span class="batch-name">Festive Edit</span>
-                                <span class="batch-meta">Gold Organza &amp; Velvet · ₹11,999–₹14,500</span>
-                            </button>
-                        </div>
-                    </article>
-                </div>
-
-                <!-- Interactive Spatial Hotspots & Popover (Above content shell so buttons are never occluded) -->
-                <div class="suite03-hotspots-layer" id="suite03HotspotsLayer">
-                    <div class="suite03-hotspots-frame" id="suite03HotspotsFrame">
-                        <div class="suite03-spatial-popover" id="suite03SpatialPopover" role="dialog" aria-label="Glass Dome Quick Shop"></div>
+                        </article>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <!-- Chapter 03: Suite 04 — AI Fashion & Wellness Studio (/studio) -->
-            <section class="chapter-section" id="chapterStudio" data-chapter="2" data-label="Suite 04" data-mode="drift">
-                <div class="chapter-media-stage">
-                    <div class="chapter-media-frame">
-                        <img src="./assets/castle/suite-02-wellness.webp" loading="lazy" decoding="async" alt="Suite 04: AI Fashion and Biometric Wellness Studio">
+                <!-- Suite 02: Suite 03 — Royal Couture Store (/store) -->
+                <section class="chapter-section chapter-store" id="chapterStore" data-chapter="1" data-label="Suite 03" data-mode="drift">
+                    <div class="chapter-media-stage" id="suite03CoverFrame">
+                        <div class="chapter-media-frame">
+                            <img src="./assets/castle/suite-03-vault.webp" loading="lazy" decoding="async" alt="Suite 03: Royal Saree and Couture Vault glass domes">
+                        </div>
+                        <div class="chapter-scrim chapter-scrim-store" aria-hidden="true"></div>
                     </div>
-                    <div class="chapter-scrim" aria-hidden="true"></div>
-                </div>
-                <div class="chapter-content-shell">
-                    <article class="chapter-editorial-card">
-                        <span class="df-kicker">03 · SUITE 04 — AI FASHION &amp; WELLNESS STUDIO (/STUDIO)</span>
-                        <h2 class="df-title">Personalized Styling &amp; <i>Wellness Intelligence</i></h2>
-                        <p class="df-desc">Calibrate your height, weight, local Open-Meteo weather, and color palette in our crisp White &amp; Ivory Studio—then export a downloadable wellness lookbook.</p>
-                        <div class="df-sync-chip" id="dfFitSyncChip">Predicted Fit: Size M · 170 cm / 62 kg</div>
-                        <div class="df-bio-sliders">
-                            <div class="df-bio-box">
-                                <div class="df-bio-head">
-                                    <label for="dfBioHeightSlider">Height</label>
-                                    <strong id="dfBioHeightVal">170 cm (5'7")</strong>
+
+                    <div class="chapter-content-shell chapter-content-store">
+                        <article class="chapter-editorial-card chapter-card-wide">
+                            <div class="chapter-store-head">
+                                <div>
+                                    <span class="df-kicker">02 · SUITE 03 — ROYAL COUTURE STORE (/STORE)</span>
+                                    <h2 class="df-title">Curated INR Couture <i>&amp; Vault Domes</i></h2>
+                                    <p class="df-desc">Tap any illuminated gold dome ring above to inspect AI size match, GSM fabric notes, and add directly to Bag—or select signature drops below.</p>
                                 </div>
-                                <input type="range" id="dfBioHeightSlider" min="145" max="200" value="170">
+                                <a href="./store.html" class="df-btn-gold" id="dfExploreStoreBtn">Explore Store &rarr;</a>
                             </div>
-                            <div class="df-bio-box">
-                                <div class="df-bio-head">
-                                    <label for="dfBioWeightSlider">Weight</label>
-                                    <strong id="dfBioWeightVal">62 kg (137 lbs)</strong>
-                                </div>
-                                <input type="range" id="dfBioWeightSlider" min="42" max="120" value="62">
-                            </div>
-                        </div>
-                        <div class="df-cta-row">
-                            <a href="./studio.html" class="df-btn-gold" id="dfEnterStudioBtn">Open AI Studio &rarr;</a>
-                            <button type="button" class="df-btn-glass" id="dfAddFestiveCapsuleBtn">1-Click Add 3-Piece Capsule (Save 15%)</button>
-                        </div>
-                    </article>
-                </div>
-            </section>
 
-            <!-- Chapter 04: Skylight Finale -->
-            <section class="chapter-section chapter-finale" id="chapterFinale" data-chapter="3" data-label="Skylight" data-mode="ascend">
-                <div class="chapter-media-stage">
-                    <div class="chapter-media-frame chapter-finale-frame">
-                        <img src="./assets/castle/drone-finale.webp" loading="lazy" decoding="async" alt="AttireSense Skylight Finale through golden stardust">
+                            <div class="batch-pills-row" role="group" aria-label="Suite 03 Curated Batch Highlights">
+                                <button type="button" class="batch-pill is-active" data-batch="90s" data-dome="left-dome">
+                                    <span class="batch-name">90s Batch</span>
+                                    <span class="batch-meta">Tissue Silk · ₹8,499</span>
+                                </button>
+                                <button type="button" class="batch-pill" data-batch="60s" data-dome="far-right-alcove">
+                                    <span class="batch-name">60s Batch</span>
+                                    <span class="batch-meta">Ivory Chikankari · ₹6,999</span>
+                                </button>
+                                <button type="button" class="batch-pill" data-batch="festive" data-dome="right-dome">
+                                    <span class="batch-name">Festive Edit</span>
+                                    <span class="batch-meta">Gold Organza &amp; Velvet · ₹11,999–₹14,500</span>
+                                </button>
+                            </div>
+                        </article>
                     </div>
-                    <div class="chapter-scrim" aria-hidden="true"></div>
-                </div>
-                <div class="chapter-content-shell chapter-content-center">
-                    <article class="chapter-editorial-card chapter-card-finale">
-                        <span class="df-kicker">04 · SKYLIGHT FINALE</span>
-                        <h2 class="df-title">Your couture, delivered by <i>intelligence.</i></h2>
-                        <p class="df-desc">Move seamlessly from biometric outfit architecture in the AI Studio to direct INR bag curation in our Royal Couture Store.</p>
-                        <div class="df-sync-chip" id="dfWishCountChip">0 Saved Lookbook Pieces</div>
-                        <div class="df-cta-row">
-                            <a href="./studio.html" class="df-btn-gold" id="dfFinaleStudioBtn">Open AI Fashion Studio &rarr;</a>
-                            <a href="./store.html" class="df-btn-glass" id="dfFinaleStoreBtn">Browse Royal Couture Store &rarr;</a>
-                        </div>
-                    </article>
-                </div>
-            </section>
 
-            <!-- Minimal Sticky Architectural Floor Navigator -->
+                    <!-- Interactive Spatial Hotspots & Popover (Above content shell so buttons are never occluded) -->
+                    <div class="suite03-hotspots-layer" id="suite03HotspotsLayer">
+                        <div class="suite03-hotspots-frame" id="suite03HotspotsFrame">
+                            <div class="suite03-spatial-popover" id="suite03SpatialPopover" role="dialog" aria-label="Glass Dome Quick Shop"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Suite 03: Suite 04 — AI Fashion & Wellness Studio (/studio) -->
+                <section class="chapter-section" id="chapterStudio" data-chapter="2" data-label="Suite 04" data-mode="drift">
+                    <div class="chapter-media-stage">
+                        <div class="chapter-media-frame">
+                            <img src="./assets/castle/suite-02-wellness.webp" loading="lazy" decoding="async" alt="Suite 04: AI Fashion and Biometric Wellness Studio">
+                        </div>
+                        <div class="chapter-scrim" aria-hidden="true"></div>
+                    </div>
+                    <div class="chapter-content-shell">
+                        <article class="chapter-editorial-card">
+                            <span class="df-kicker">03 · SUITE 04 — AI FASHION &amp; WELLNESS STUDIO (/STUDIO)</span>
+                            <h2 class="df-title">Personalized Styling &amp; <i>Wellness Intelligence</i></h2>
+                            <p class="df-desc">Calibrate your height, weight, local Open-Meteo weather, and color palette in our dark obsidian Studio—then export your Wellness Lookbook.</p>
+                            <div class="df-sync-chip" id="dfFitSyncChip">Predicted Fit: Size M · 170 cm / 62 kg</div>
+                            <div class="df-bio-sliders">
+                                <div class="df-bio-box">
+                                    <div class="df-bio-head">
+                                        <label for="dfBioHeightSlider">Height</label>
+                                        <strong id="dfBioHeightVal">170 cm (5'7")</strong>
+                                    </div>
+                                    <input type="range" id="dfBioHeightSlider" min="145" max="200" value="170">
+                                </div>
+                                <div class="df-bio-box">
+                                    <div class="df-bio-head">
+                                        <label for="dfBioWeightSlider">Weight</label>
+                                        <strong id="dfBioWeightVal">62 kg (137 lbs)</strong>
+                                    </div>
+                                    <input type="range" id="dfBioWeightSlider" min="42" max="120" value="62">
+                                </div>
+                            </div>
+                            <div class="df-cta-row">
+                                <a href="./studio.html" class="df-btn-gold" id="dfEnterStudioBtn">Open AI Studio &rarr;</a>
+                                <button type="button" class="df-btn-glass" id="dfAddFestiveCapsuleBtn">1-Click Add 3-Piece Capsule (Save 15%)</button>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Suite 04: Single Unified Skylight Finale -->
+                <section class="chapter-section chapter-finale" id="chapterFinale" data-chapter="3" data-label="Skylight" data-mode="ascend">
+                    <div class="chapter-media-stage">
+                        <div class="chapter-media-frame chapter-finale-frame">
+                            <img src="./assets/castle/drone-finale.webp" loading="lazy" decoding="async" alt="AttireSense Skylight Finale through golden stardust">
+                        </div>
+                        <div class="chapter-scrim chapter-scrim-finale" aria-hidden="true"></div>
+                    </div>
+                    <div class="chapter-content-shell chapter-content-center">
+                        <article class="chapter-editorial-card chapter-card-finale">
+                            <span class="df-kicker">04 · SKYLIGHT FINALE</span>
+                            <h2 class="df-title">Your couture, delivered by <i>intelligence.</i></h2>
+                            <p class="df-desc">Move seamlessly from biometric outfit architecture in the AI Studio to direct INR bag curation in our Royal Couture Store.</p>
+                            <div class="df-sync-chip" id="dfWishCountChip">0 Saved Lookbook Pieces</div>
+                            <div class="df-cta-row">
+                                <a href="./studio.html" class="df-btn-gold" id="dfFinaleStudioBtn">Open AI Fashion Studio &rarr;</a>
+                                <a href="./store.html" class="df-btn-glass" id="dfFinaleStoreBtn">Browse Royal Couture Store &rarr;</a>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Minimal Floating Bottom Suite-Switcher Pill -->
             <nav class="floor-navigator" id="floorNavigator" aria-label="Architectural Floor Navigator">
                 <button type="button" class="floor-nav-btn is-active" data-target="chapterLobby" aria-current="true">
                     <span class="floor-num">01</span>
@@ -683,87 +685,8 @@
                 </button>
             </nav>
         </div>
-
-        <!-- Post-Finale Illuminated Obsidian Glass Vault Pedestals -->
-        <section class="vault-showcase" id="vaultShowcase" aria-label="Obsidian Glass Vault Pedestals">
-            <div class="vault-container">
-                <header class="vault-header">
-                    <span class="df-kicker">SUITE 03 ARCHIVE · ILLUMINATED VITRINES</span>
-                    <h2>The Obsidian <i>Glass Vault</i></h2>
-                    <p>Signature silhouettes suspended in smoked glass—calibrated to your biometric size and ready to add to bag.</p>
-                </header>
-
-                <div class="vault-pedestals-grid" id="vaultPedestalGrid">
-                    <article class="vault-pedestal">
-                        <div class="vault-vitrine-dome">
-                            <span class="vault-match-pill">98% Match</span>
-                            <img src="assets/products/ivory-saree.png" alt="Chandni Off-White Tissue Saree" loading="lazy" decoding="async">
-                        </div>
-                        <div class="vault-plinth-base" aria-hidden="true"></div>
-                        <div class="vault-meta">
-                            <h3>Chandni Off-White Tissue Saree</h3>
-                            <span class="vault-price" data-sku="AS-SR-101">₹8,499</span>
-                            <div class="vault-actions">
-                                <button type="button" class="vault-add-btn" data-sku="AS-SR-101" aria-label="Add Chandni Off-White Tissue Saree to styling bag">Add to Bag</button>
-                                <a href="./store.html" class="vault-archive-link" aria-label="View Chandni Off-White Tissue Saree in Royal Archive">View Archive &rarr;</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="vault-pedestal">
-                        <div class="vault-vitrine-dome">
-                            <span class="vault-match-pill">Low Stock</span>
-                            <img src="assets/products/royal-gold-saree.png" alt="Noor Champagne Gold Organza Saree" loading="lazy" decoding="async">
-                        </div>
-                        <div class="vault-plinth-base" aria-hidden="true"></div>
-                        <div class="vault-meta">
-                            <h3>Noor Champagne Gold Organza Saree</h3>
-                            <span class="vault-price" data-sku="AS-SR-102">₹11,999</span>
-                            <div class="vault-actions">
-                                <button type="button" class="vault-add-btn" data-sku="AS-SR-102" aria-label="Add Noor Champagne Gold Organza Saree to styling bag">Add to Bag</button>
-                                <a href="./store.html" class="vault-archive-link" aria-label="View Noor Champagne Gold Organza Saree in Royal Archive">View Archive &rarr;</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="vault-pedestal">
-                        <div class="vault-vitrine-dome">
-                            <span class="vault-match-pill">Festive Edit</span>
-                            <img src="assets/products/black-cocktail-saree.png" alt="Begum Royal Black Velvet Drape" loading="lazy" decoding="async">
-                        </div>
-                        <div class="vault-plinth-base" aria-hidden="true"></div>
-                        <div class="vault-meta">
-                            <h3>Begum Royal Black Velvet Drape</h3>
-                            <span class="vault-price" data-sku="AS-SR-103">₹14,500</span>
-                            <div class="vault-actions">
-                                <button type="button" class="vault-add-btn" data-sku="AS-SR-103" aria-label="Add Begum Royal Black Velvet Drape to styling bag">Add to Bag</button>
-                                <a href="./store.html" class="vault-archive-link" aria-label="View Begum Royal Black Velvet Drape in Royal Archive">View Archive &rarr;</a>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-
-                <div class="vault-portal-bar">
-                    <a href="./studio.html" class="vault-portal-link" id="portalStudioCard">
-                        <div>
-                            <span class="vault-portal-kicker" id="homeFitSyncPill">Biometric Fit Ready · Size M</span>
-                            <span class="vault-portal-title">AI Curated Studio (White &amp; Ivory)</span>
-                        </div>
-                        <span class="vault-portal-arrow">Enter Studio &rarr;</span>
-                    </a>
-
-                    <a href="./store.html" class="vault-portal-link" id="portalStoreCard">
-                        <div>
-                            <span class="vault-portal-kicker">18 Royal &amp; Fusion Drops · 15% Bundle</span>
-                            <span class="vault-portal-title">Browse Full 18-Piece Archive (₹)</span>
-                        </div>
-                        <span class="vault-portal-arrow">View Archive &rarr;</span>
-                    </a>
-                </div>
-            </div>
-        </section>
     </main>
 
-    <script type="module" src="./js/homePage.js"></script>
+    <script type="module" src="./js/homePage.js?v=2027"></script>
 </body>
 </html>

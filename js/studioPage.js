@@ -307,6 +307,13 @@ function updateDerivedProfileBadges() {
 function renderSynthesisReport(data) {
     currentSynthesis = data;
 
+    const resultCard = document.getElementById('recommendationResult');
+    if (resultCard) {
+        resultCard.classList.remove('report-stagger-in');
+        void resultCard.offsetWidth;
+        resultCard.classList.add('report-stagger-in');
+    }
+
     document.getElementById('outReportTitle').textContent = `Curated Look · Size ${data.predictedSize}`;
     document.getElementById('outParagraph').textContent = data.summaryParagraph;
     document.getElementById('outOutfitType').textContent = data.recommendedOutfit;
@@ -412,27 +419,28 @@ function downloadCuratedPng() {
     canvas.height = 1600;
     const ctx = canvas.getContext('2d');
 
-    ctx.fillStyle = '#FAF8F5';
+    ctx.fillStyle = '#050505';
     ctx.fillRect(0, 0, 1200, 1600);
 
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = '#0B0B0D';
     ctx.fillRect(48, 48, 1104, 1504);
 
-    ctx.strokeStyle = '#C9A227';
+    ctx.strokeStyle = '#D4AF37';
     ctx.lineWidth = 3;
     ctx.strokeRect(48, 48, 1104, 1504);
     ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
     ctx.strokeRect(60, 60, 1080, 1480);
 
-    ctx.fillStyle = '#9C7914';
+    ctx.fillStyle = '#D4AF37';
     ctx.font = '600 18px Inter, Arial, sans-serif';
     ctx.fillText('ATTIRESENSE · CURATED LOOKBOOK & WELLNESS CHART', 96, 118);
 
-    ctx.fillStyle = '#141414';
+    ctx.fillStyle = '#F5F5F0';
     ctx.font = '600 44px Georgia, serif';
-    ctx.fillText(`The Curated Look · Size ${data.predictedSize}`, 96, 174);
+    ctx.fillText(`Curated Look · Size ${data.predictedSize}`, 96, 174);
 
-    ctx.fillStyle = '#5B5347';
+    ctx.fillStyle = '#A8A296';
     ctx.font = '400 21px Inter, Arial, sans-serif';
     ctx.fillText(
         `${data.city} (${data.temp}°C · ${data.humidity}% RH)  |  ${profile.heightCm} cm · ${profile.weightKg} kg · ${data.bodyShape}  |  ${data.undertoneName} Undertone`,
@@ -440,13 +448,13 @@ function downloadCuratedPng() {
         214
     );
 
-    ctx.strokeStyle = '#E6DCC5';
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.25)';
     ctx.beginPath();
     ctx.moveTo(96, 240);
     ctx.lineTo(1104, 240);
     ctx.stroke();
 
-    ctx.fillStyle = '#2B2620';
+    ctx.fillStyle = '#EAE6DC';
     ctx.font = 'italic 22px Georgia, serif';
     let y = wrapCanvasText(ctx, data.summaryParagraph, 96, 286, 1008, 32);
     y += 18;
@@ -459,18 +467,18 @@ function downloadCuratedPng() {
     ];
 
     rows.forEach(([label, val]) => {
-        ctx.fillStyle = '#9C7914';
+        ctx.fillStyle = '#D4AF37';
         ctx.font = '600 15px Inter, Arial, sans-serif';
         ctx.fillText(label, 96, y);
         y += 28;
-        ctx.fillStyle = '#171717';
+        ctx.fillStyle = '#F5F5F0';
         ctx.font = '400 20px Inter, Arial, sans-serif';
         y = wrapCanvasText(ctx, val, 96, y, 1008, 28);
         y += 16;
     });
 
     y += 6;
-    ctx.fillStyle = '#9C7914';
+    ctx.fillStyle = '#D4AF37';
     ctx.font = '600 15px Inter, Arial, sans-serif';
     ctx.fillText('HARMONIZED COLOR PALETTE', 96, y);
     y += 20;
@@ -479,47 +487,47 @@ function downloadCuratedPng() {
         const sx = 96 + idx * 255;
         ctx.fillStyle = swatch.hex;
         ctx.fillRect(sx, y, 232, 64);
-        ctx.strokeStyle = '#D9CEB8';
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
         ctx.strokeRect(sx, y, 232, 64);
-        ctx.fillStyle = '#141414';
+        ctx.fillStyle = '#F5F5F0';
         ctx.font = '600 16px Inter, Arial, sans-serif';
         ctx.fillText(swatch.name, sx, y + 88);
-        ctx.fillStyle = '#6B6257';
+        ctx.fillStyle = '#9C978E';
         ctx.font = '400 14px Inter, Arial, sans-serif';
         ctx.fillText(swatch.hex, sx, y + 108);
     });
 
     y += 146;
 
-    ctx.fillStyle = '#FAF6EC';
+    ctx.fillStyle = '#0E0E10';
     ctx.fillRect(92, y, 1016, 480);
-    ctx.strokeStyle = '#DFC98A';
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.32)';
     ctx.strokeRect(92, y, 1016, 480);
 
-    ctx.fillStyle = '#141414';
+    ctx.fillStyle = '#F5F5F0';
     ctx.font = '600 26px Georgia, serif';
     ctx.fillText(`Fabric & Climate Wellness Chart (${data.wellness.overall}/100)`, 120, y + 48);
 
     let barY = y + 92;
     data.wellness.metrics.forEach((m) => {
-        ctx.fillStyle = '#1E1B16';
+        ctx.fillStyle = '#F5F5F0';
         ctx.font = '600 17px Inter, Arial, sans-serif';
         ctx.fillText(m.label, 120, barY);
-        ctx.fillStyle = '#9C7914';
+        ctx.fillStyle = '#D4AF37';
         ctx.fillText(`${m.score}/100`, 995, barY);
 
-        ctx.fillStyle = '#E8DFCA';
+        ctx.fillStyle = '#1B1B20';
         ctx.fillRect(120, barY + 12, 950, 12);
-        ctx.fillStyle = '#C9A227';
+        ctx.fillStyle = '#D4AF37';
         ctx.fillRect(120, barY + 12, Math.round(950 * (m.score / 100)), 12);
 
-        ctx.fillStyle = '#5D5549';
+        ctx.fillStyle = '#A8A296';
         ctx.font = '400 14px Inter, Arial, sans-serif';
         ctx.fillText(m.note.slice(0, 110), 120, barY + 42);
         barY += 68;
     });
 
-    ctx.fillStyle = '#9C7914';
+    ctx.fillStyle = '#D4AF37';
     ctx.font = '500 15px Inter, Arial, sans-serif';
     ctx.fillText('Generated by AttireSense AI Atelier · https://attiresense.vercel.app', 96, 1515);
 
