@@ -3800,7 +3800,9 @@
 }
 
 .as-navbar {
-  background: rgba(0, 0, 0, 0.86) !important;
+  background: rgba(0, 0, 0, 0.92) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border-bottom: 1px solid rgba(201, 162, 39, 0.16) !important;
 }
 

@@ -100,7 +100,7 @@ flowchart TD
 ## Performance & QA Checklist
 
 - [x] **Zero-Build Clean URL Routing (`vercel.json`):** `"cleanUrls": true` serves `/` (`index.html`), `/studio` (`studio.html`), and `/store` (`store.html`) directly while maintaining relative paths compatible with GitHub Pages.
-- [x] **Native Asset Integrity:** Full-resolution `1344×756` Glass Castle PNGs (`assets/castle/*.png`) and 4:5 dark-studio SKU PNGs (`assets/products/*.png`) verified `HTTP 200` with SVG fallback guards (`PRODUCT_FALLBACK_IMAGE`).
+- [x] **Native Asset Integrity:** Native `1344×756` Glass Castle WebPs (`assets/castle/*.webp`, compressed 88% to ~75–221 KB each for instant decode) and 4:5 dark-studio SKU PNGs (`assets/products/*.png`) verified `HTTP 200` with SVG fallback guards (`PRODUCT_FALLBACK_IMAGE`).
 - [x] **Cross-Page Browser Audit (`1440×900`):** Verified `0` console errors, `0` HTTP 4xx/5xx responses, `0` horizontal overflow (`scrollWidth <= innerWidth`), `#asScrollProgress` (`2px`) rendering, Suite 03 spatial add-to-bag, and Studio `1200×1600` PNG export.
 
 ---

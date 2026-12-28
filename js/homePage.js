@@ -5,22 +5,46 @@ import { mountSharedChrome } from './sharedNav.js';
 import { formatINR } from './catalog.js';
 import { loadFitProfile, predictSizeFromProfile, loadWishlist } from './fitStudio.js';
 
-function initHeroParallax() {
+function initHeroVideoObserver() {
     const headerContent = document.querySelector('.header-content');
     const siteHeader = document.querySelector('.site-header');
-    if (!headerContent || !siteHeader) return;
+    const bgVideo = document.querySelector('.bg-video');
+    if (!siteHeader) return;
+
+    // Pause bgvideo.mp4 decoder when hero scrolls offscreen to free GPU cycles for FPV stage
+    if (bgVideo && 'IntersectionObserver' in window) {
+        const videoObserver = new IntersectionObserver(
+            (entries) => {
+                const entry = entries[0];
+                if (!entry) return;
+                if (entry.isIntersecting) {
+                    bgVideo.play().catch(() => {});
+                } else if (!bgVideo.paused) {
+                    bgVideo.pause();
+                }
+            },
+            { threshold: 0.02 }
+        );
+        videoObserver.observe(siteHeader);
+    }
 
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-    if (reducedMotion) return;
+    if (!headerContent || reducedMotion) return;
 
-    window.addEventListener('scroll', () => {
+    let heroRaf = null;
+    const syncHeroParallax = () => {
+        heroRaf = null;
         const y = window.scrollY || 0;
         const limit = siteHeader.offsetHeight || window.innerHeight;
         if (y <= limit) {
             const ratio = Math.min(1, y / limit);
-            headerContent.style.transform = `translateY(${Math.round(y * 0.24)}px)`;
+            headerContent.style.transform = `translate3d(0, ${Math.round(y * 0.24)}px, 0)`;
             headerContent.style.opacity = String(Math.max(0.18, 1 - ratio * 0.88));
         }
+    };
+
+    window.addEventListener('scroll', () => {
+        if (!heroRaf) heroRaf = requestAnimationFrame(syncHeroParallax);
     }, { passive: true });
 }
 
@@ -77,7 +101,6 @@ function bindVaultPedestals(cartController) {
         });
     });
 
-    // Ensure dynamic INR prices match SUITE_03_DOME_ITEMS
     document.querySelectorAll('.vault-price[data-sku]').forEach((el) => {
         const match = SUITE_03_DOME_ITEMS.find((item) => item.sku === el.dataset.sku);
         if (match) el.textContent = formatINR(match.price);
@@ -96,6 +119,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     bindVaultPedestals(chrome?.cartController);
-    initHeroParallax();
+    initHeroVideoObserver();
     hydrateHomePreviewSignals();
 });

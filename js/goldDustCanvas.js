@@ -1,23 +1,20 @@
 /**
  * AttireSense – Interactive Gold Stardust Canvas Engine
- * 60fps HTML5 Canvas particle field matching bgvideo.mp4 (#c9a227, #f3d98b, #ffffff)
- * with cursor/touch swirl physics and subtle sparkle trails (pointer-events: none).
+ * Optimized 60fps Canvas2D particle field (zero per-frame gradient allocations,
+ * dt clamping, low-core particle scaling, and rAF-throttled pointer physics).
  */
 
 const PALETTE = [
-  { hex: '#c9a227', rgb: '201, 162, 39', weight: 0.52 },
-  { hex: '#f3d98b', rgb: '243, 217, 139', weight: 0.34 },
-  { hex: '#ffffff', rgb: '255, 255, 255', weight: 0.14 },
+  '201, 162, 39',
+  '243, 217, 139',
+  '255, 255, 255',
 ];
 
 function pickStarColor() {
   const r = Math.random();
-  let acc = 0;
-  for (const c of PALETTE) {
-    acc += c.weight;
-    if (r <= acc) return c.rgb;
-  }
-  return PALETTE[0].rgb;
+  if (r <= 0.52) return PALETTE[0];
+  if (r <= 0.86) return PALETTE[1];
+  return PALETTE[2];
 }
 
 export function initGoldDustCanvas(selector = '#goldDustCanvas') {
@@ -43,6 +40,25 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
   let rafId = null;
   let isDestroyed = false;
   let flowMode = 'drift'; // 'drift' | 'converge' | 'ascend'
+  let lastFrameTime = performance.now();
+
+  const ambientParticles = [];
+  const trailSparkles = [];
+  const MAX_TRAIL_SPARKLES = 42;
+  const INTERACTION_RADIUS = 140;
+
+  const pointer = {
+    x: -9999,
+    y: -9999,
+    vx: 0,
+    vy: 0,
+    active: false,
+    dirty: false,
+    nextX: -9999,
+    nextY: -9999,
+    lastSpawnX: -9999,
+    lastSpawnY: -9999,
+  };
 
   const onStardustMode = (e) => {
     const next = e.detail?.mode;
@@ -51,24 +67,9 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
     }
   };
 
-  const ambientParticles = [];
-  const trailSparkles = [];
-  const MAX_TRAIL_SPARKLES = 70;
-  const INTERACTION_RADIUS = 155;
-
-  const pointer = {
-    x: -9999,
-    y: -9999,
-    vx: 0,
-    vy: 0,
-    active: false,
-    lastSpawnX: -9999,
-    lastSpawnY: -9999,
-  };
-
   function createAmbientParticle() {
-    const baseVx = (Math.random() - 0.5) * 0.24;
-    const baseVy = -0.14 - Math.random() * 0.32;
+    const baseVx = (Math.random() - 0.5) * 0.22;
+    const baseVy = -0.14 - Math.random() * 0.28;
     return {
       x: Math.random() * width,
       y: Math.random() * height,
@@ -76,10 +77,10 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
       vy: baseVy,
       baseVx,
       baseVy,
-      radius: 0.75 + Math.random() * 1.65,
-      baseAlpha: 0.2 + Math.random() * 0.55,
+      radius: 0.75 + Math.random() * 1.5,
+      baseAlpha: 0.2 + Math.random() * 0.52,
       twinklePhase: Math.random() * Math.PI * 2,
-      twinkleSpeed: 0.015 + Math.random() * 0.03,
+      twinkleSpeed: 0.015 + Math.random() * 0.025,
       rgb: pickStarColor(),
       glowBoost: 0,
     };
@@ -96,7 +97,11 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
     canvas.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const targetCount = Math.max(48, Math.min(130, Math.round((width * height) / 14000)));
+    const lowCore = (navigator.hardwareConcurrency || 8) <= 4;
+    const targetCount = lowCore
+      ? 35
+      : Math.max(40, Math.min(80, Math.round((width * height) / 18000)));
+
     while (ambientParticles.length < targetCount) {
       ambientParticles.push(createAmbientParticle());
     }
@@ -108,85 +113,75 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
   function spawnSparkleTrail(x, y, vx, vy) {
     if (prefersReducedMotion) return;
     const distMoved = Math.hypot(x - pointer.lastSpawnX, y - pointer.lastSpawnY);
-    if (distMoved < 8 && trailSparkles.length > 0) return;
+    if (distMoved < 12 && trailSparkles.length > 0) return;
 
     pointer.lastSpawnX = x;
     pointer.lastSpawnY = y;
 
-    const count = Math.min(3, 1 + Math.floor(Math.hypot(vx, vy) / 10));
+    const count = Math.min(2, 1 + Math.floor(Math.hypot(vx, vy) / 14));
     for (let i = 0; i < count; i++) {
       if (trailSparkles.length >= MAX_TRAIL_SPARKLES) {
         trailSparkles.shift();
       }
       const angle = Math.random() * Math.PI * 2;
-      const spreadSpeed = 0.25 + Math.random() * 0.85;
+      const spreadSpeed = 0.25 + Math.random() * 0.7;
       trailSparkles.push({
-        x: x + (Math.random() - 0.5) * 10,
-        y: y + (Math.random() - 0.5) * 10,
-        vx: vx * 0.08 + Math.cos(angle) * spreadSpeed,
-        vy: vy * 0.08 + Math.sin(angle) * spreadSpeed - 0.15,
-        radius: 0.9 + Math.random() * 1.8,
+        x: x + (Math.random() - 0.5) * 8,
+        y: y + (Math.random() - 0.5) * 8,
+        vx: vx * 0.06 + Math.cos(angle) * spreadSpeed,
+        vy: vy * 0.06 + Math.sin(angle) * spreadSpeed - 0.12,
+        radius: 0.9 + Math.random() * 1.4,
         life: 1,
-        decay: 0.022 + Math.random() * 0.02,
-        rgb: Math.random() < 0.72 ? '243, 217, 139' : Math.random() < 0.85 ? '201, 162, 39' : '255, 255, 255',
+        decay: 0.028 + Math.random() * 0.022,
+        rgb: pickStarColor(),
       });
     }
   }
 
-  function updatePointer(clientX, clientY) {
-    const prevX = pointer.active ? pointer.x : clientX;
-    const prevY = pointer.active ? pointer.y : clientY;
-    pointer.vx = Math.max(-28, Math.min(28, clientX - prevX));
-    pointer.vy = Math.max(-28, Math.min(28, clientY - prevY));
-    pointer.x = clientX;
-    pointer.y = clientY;
+  function queuePointerPosition(x, y) {
+    pointer.nextX = x;
+    pointer.nextY = y;
     pointer.active = true;
-    spawnSparkleTrail(clientX, clientY, pointer.vx, pointer.vy);
+    pointer.dirty = true;
   }
 
-  const onMouseMove = (e) => updatePointer(e.clientX, e.clientY);
-  const onPointerMove = (e) => {
-    if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
-      updatePointer(e.clientX, e.clientY);
-    }
-  };
+  const onMouseMove = (e) => queuePointerPosition(e.clientX, e.clientY);
+  const onPointerMove = (e) => queuePointerPosition(e.clientX, e.clientY);
   const onTouchStart = (e) => {
-    const touch = e.touches?.[0];
-    if (touch) {
-      pointer.active = false;
-      updatePointer(touch.clientX, touch.clientY);
+    const t = e.touches?.[0];
+    if (t) {
+      pointer.x = t.clientX;
+      pointer.y = t.clientY;
+      queuePointerPosition(t.clientX, t.clientY);
     }
   };
   const onTouchMove = (e) => {
-    const touch = e.touches?.[0];
-    if (touch) updatePointer(touch.clientX, touch.clientY);
+    const t = e.touches?.[0];
+    if (t) queuePointerPosition(t.clientX, t.clientY);
   };
   const onPointerLeave = () => {
     pointer.active = false;
+    pointer.dirty = false;
     pointer.vx = 0;
     pointer.vy = 0;
   };
 
-  function drawParticleGlow(x, y, radius, rgb, alpha, withCrossGlint = false) {
-    const glowRadius = radius * 3.4;
-    const grad = ctx.createRadialGradient(x, y, 0, x, y, glowRadius);
-    grad.addColorStop(0, `rgba(${rgb}, ${Math.min(1, alpha)})`);
-    grad.addColorStop(0.45, `rgba(${rgb}, ${alpha * 0.42})`);
-    grad.addColorStop(1, `rgba(${rgb}, 0)`);
-
-    ctx.fillStyle = grad;
+  // Zero-allocation fast concentric glow draw (avoids per-particle RadialGradient GC churn)
+  function drawParticleFast(x, y, radius, rgb, alpha, withCrossGlint = false) {
+    const haloR = radius * 2.5;
+    ctx.fillStyle = `rgba(${rgb}, ${(alpha * 0.22).toFixed(3)})`;
     ctx.beginPath();
-    ctx.arc(x, y, glowRadius, 0, Math.PI * 2);
+    ctx.arc(x, y, haloR, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = `rgba(${rgb}, ${Math.min(1, alpha * 1.15)})`;
+    ctx.fillStyle = `rgba(${rgb}, ${Math.min(1, alpha).toFixed(3)})`;
     ctx.beginPath();
-    ctx.arc(x, y, radius * 0.72, 0, Math.PI * 2);
+    ctx.arc(x, y, radius * 0.78, 0, Math.PI * 2);
     ctx.fill();
 
-    if (withCrossGlint && alpha > 0.45) {
-      const arm = radius * 3.2;
-      ctx.strokeStyle = `rgba(${rgb}, ${alpha * 0.55})`;
+    if (withCrossGlint && alpha > 0.48) {
+      const arm = radius * 2.8;
+      ctx.strokeStyle = `rgba(${rgb}, ${(alpha * 0.5).toFixed(3)})`;
       ctx.lineWidth = 0.7;
       ctx.beginPath();
       ctx.moveTo(x - arm, y);
@@ -200,81 +195,98 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
   function renderStaticFrame() {
     ctx.clearRect(0, 0, width, height);
     for (const p of ambientParticles) {
-      drawParticleGlow(p.x, p.y, p.radius, p.rgb, p.baseAlpha, p.radius > 1.9);
+      drawParticleFast(p.x, p.y, p.radius, p.rgb, p.baseAlpha, p.radius > 1.85);
     }
   }
 
-  function tick() {
+  function tick(now) {
     if (isDestroyed) return;
+
+    // Clamp dt cleanly so tab-switch or slow frame never causes jump
+    const dt = Math.min(0.05, Math.max(0.004, (now - lastFrameTime) / 1000));
+    lastFrameTime = now;
+    const frameScale = dt * 60;
+
+    if (pointer.dirty) {
+      const rawVx = pointer.x < -1000 ? 0 : pointer.nextX - pointer.x;
+      const rawVy = pointer.y < -1000 ? 0 : pointer.nextY - pointer.y;
+      pointer.vx = Math.max(-24, Math.min(24, rawVx));
+      pointer.vy = Math.max(-24, Math.min(24, rawVy));
+      pointer.x = pointer.nextX;
+      pointer.y = pointer.nextY;
+      pointer.dirty = false;
+      spawnSparkleTrail(pointer.x, pointer.y, pointer.vx, pointer.vy);
+    }
+
     ctx.clearRect(0, 0, width, height);
 
-    pointer.vx *= 0.9;
-    pointer.vy *= 0.9;
+    pointer.vx *= 0.88;
+    pointer.vy *= 0.88;
 
-    // Update & draw ambient stardust
-    for (const p of ambientParticles) {
-      p.twinklePhase += p.twinkleSpeed;
-      const twinkle = 0.65 + 0.35 * Math.sin(p.twinklePhase);
+    const rSq = INTERACTION_RADIUS * INTERACTION_RADIUS;
+
+    for (let i = 0; i < ambientParticles.length; i++) {
+      const p = ambientParticles[i];
+      p.twinklePhase += p.twinkleSpeed * frameScale;
+      const twinkle = 0.68 + 0.32 * Math.sin(p.twinklePhase);
 
       if (pointer.active) {
         const dx = p.x - pointer.x;
         const dy = p.y - pointer.y;
-        const dist = Math.hypot(dx, dy);
+        const distSq = dx * dx + dy * dy;
 
-        if (dist > 0.5 && dist < INTERACTION_RADIUS) {
-          const strength = (1 - dist / INTERACTION_RADIUS);
+        if (distSq > 0.25 && distSq < rSq) {
+          const dist = Math.sqrt(distSq);
+          const strength = 1 - dist / INTERACTION_RADIUS;
           const nx = dx / dist;
           const ny = dy / dist;
-          // Tangential swirl + gentle outward/cursor wake
-          const swirlForce = strength * 0.42;
-          p.vx += -ny * swirlForce + nx * strength * 0.14 + pointer.vx * strength * 0.035;
-          p.vy += nx * swirlForce + ny * strength * 0.14 + pointer.vy * strength * 0.035;
-          p.glowBoost = Math.min(0.45, p.glowBoost + strength * 0.12);
+          const swirlForce = strength * 0.38 * frameScale;
+          p.vx += -ny * swirlForce + nx * strength * 0.12 * frameScale + pointer.vx * strength * 0.03;
+          p.vy += nx * swirlForce + ny * strength * 0.12 * frameScale + pointer.vy * strength * 0.03;
+          p.glowBoost = Math.min(0.4, p.glowBoost + strength * 0.1);
         }
       }
 
-      // Smoothly damp velocity back to base gentle stardust drift or directional flow
       let targetVx = p.baseVx;
       let targetVy = p.baseVy;
       if (flowMode === 'converge') {
         targetVx = (width * 0.5 - p.x) * 0.0018 + p.baseVx * 0.5;
-        targetVy = Math.abs(p.baseVy) * 1.4 + 0.22;
+        targetVy = Math.abs(p.baseVy) * 1.35 + 0.2;
       } else if (flowMode === 'ascend') {
         targetVx = p.baseVx * 0.7;
-        targetVy = -Math.abs(p.baseVy) * 1.85 - 0.25;
+        targetVy = -Math.abs(p.baseVy) * 1.75 - 0.22;
       }
-      p.vx = p.vx * 0.96 + targetVx * 0.04;
-      p.vy = p.vy * 0.96 + targetVy * 0.04;
-      p.glowBoost *= 0.94;
 
-      p.x += p.vx;
-      p.y += p.vy;
+      p.vx = p.vx * 0.95 + targetVx * 0.05;
+      p.vy = p.vy * 0.95 + targetVy * 0.05;
+      p.glowBoost *= 0.93;
 
-      // Wrap seamlessly around viewport edges
+      p.x += p.vx * frameScale;
+      p.y += p.vy * frameScale;
+
       if (p.x < -12) p.x = width + 12;
       else if (p.x > width + 12) p.x = -12;
       if (p.y < -12) p.y = height + 12;
       else if (p.y > height + 12) p.y = -12;
 
-      const alpha = Math.min(0.92, p.baseAlpha * twinkle + p.glowBoost);
-      drawParticleGlow(p.x, p.y, p.radius, p.rgb, alpha, p.radius > 1.95 || p.glowBoost > 0.22);
+      const alpha = Math.min(0.9, p.baseAlpha * twinkle + p.glowBoost);
+      drawParticleFast(p.x, p.y, p.radius, p.rgb, alpha, p.radius > 1.8 || p.glowBoost > 0.22);
     }
 
-    // Update & draw cursor/touch sparkle trails
     for (let i = trailSparkles.length - 1; i >= 0; i--) {
       const s = trailSparkles[i];
-      s.x += s.vx;
-      s.y += s.vy;
-      s.vx *= 0.95;
-      s.vy *= 0.95;
-      s.life -= s.decay;
+      s.x += s.vx * frameScale;
+      s.y += s.vy * frameScale;
+      s.vx *= 0.94;
+      s.vy *= 0.94;
+      s.life -= s.decay * frameScale;
 
       if (s.life <= 0) {
         trailSparkles.splice(i, 1);
         continue;
       }
 
-      drawParticleGlow(s.x, s.y, s.radius * s.life, s.rgb, s.life * 0.85, s.life > 0.65);
+      drawParticleFast(s.x, s.y, s.radius * s.life, s.rgb, s.life * 0.82, s.life > 0.68);
     }
 
     rafId = window.requestAnimationFrame(tick);
@@ -287,6 +299,7 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
         rafId = null;
       }
     } else if (!prefersReducedMotion && rafId === null && !isDestroyed) {
+      lastFrameTime = performance.now();
       rafId = window.requestAnimationFrame(tick);
     }
   }
@@ -305,6 +318,7 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
   if (prefersReducedMotion) {
     renderStaticFrame();
   } else {
+    lastFrameTime = performance.now();
     rafId = window.requestAnimationFrame(tick);
   }
 

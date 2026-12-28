@@ -437,8 +437,8 @@
         }
     </style>
 
-    <link rel="stylesheet" href="css/command-center.css">
-    <link rel="stylesheet" href="css/drone-flight.css">
+    <link rel="stylesheet" href="./css/command-center.css">
+    <link rel="stylesheet" href="./css/drone-flight.css">
 </head>
 <body class="page-home">
 
@@ -474,46 +474,50 @@
                     <div class="drone-plates-stack">
                         <div class="drone-plate-layer" data-beat="0">
                             <div class="drone-cover-frame">
-                                <img src="assets/castle/castle-cutaway.png" alt="AttireSense Expanded 4-Suite Glass Castle Cutaway">
+                                <img src="./assets/castle/castle-cutaway.webp" decoding="async" alt="AttireSense Expanded 4-Suite Glass Castle Cutaway">
                             </div>
                         </div>
 
                         <div class="drone-plate-layer" data-beat="1">
                             <div class="drone-cover-frame">
-                                <img src="assets/castle/suite-01-lobby.png" alt="Suite 01: The Atelier Lobby with curved staircases and chandelier" loading="lazy">
+                                <img src="./assets/castle/suite-01-lobby.webp" decoding="async" alt="Suite 01: The Atelier Lobby with curved staircases and chandelier" loading="lazy">
                             </div>
                         </div>
 
                         <div class="drone-plate-layer" data-beat="2">
                             <div class="drone-cover-frame">
-                                <img src="assets/castle/suite-02-wellness.png" alt="Suite 02: AI Fit and Biometric Wellness Pod" loading="lazy">
+                                <img src="./assets/castle/suite-02-wellness.webp" decoding="async" alt="Suite 02: AI Fit and Biometric Wellness Pod" loading="lazy">
                             </div>
                         </div>
 
                         <div class="drone-plate-layer" data-beat="3">
                             <div class="drone-cover-frame" id="suite03CoverFrame">
-                                <img src="assets/castle/suite-03-vault.png" alt="Suite 03: Royal Saree and Couture Vault glass domes" loading="lazy">
-                                <!-- Interactive Spatial Glass Dome Hotspots + Floating Popover -->
-                                <div class="suite03-hotspots-layer" id="suite03HotspotsLayer">
-                                    <div class="suite03-spatial-popover" id="suite03SpatialPopover" role="dialog" aria-label="Glass Dome Quick Shop"></div>
-                                </div>
+                                <img src="./assets/castle/suite-03-vault.webp" decoding="async" alt="Suite 03: Royal Saree and Couture Vault glass domes" loading="lazy">
                             </div>
                         </div>
 
                         <div class="drone-plate-layer" data-beat="4">
                             <div class="drone-cover-frame">
-                                <img src="assets/castle/suite-04-penthouse.png" alt="Suite 04: Penthouse Concierge and Capsules Conservatory" loading="lazy">
+                                <img src="./assets/castle/suite-04-penthouse.webp" decoding="async" alt="Suite 04: Penthouse Concierge and Capsules Conservatory" loading="lazy">
                             </div>
                         </div>
 
                         <div class="drone-plate-layer" data-beat="5">
                             <div class="drone-cover-frame">
-                                <img src="assets/castle/drone-finale.png" alt="AttireSense drone ascending above glass skylight through golden stardust">
+                                <img src="./assets/castle/drone-finale.webp" decoding="async" alt="AttireSense drone ascending above glass skylight through golden stardust">
                             </div>
                         </div>
                     </div>
 
                     <div class="drone-vignette-overlay" aria-hidden="true"></div>
+                </div>
+
+                
+                <!-- Suite 03 Spatial Hotspots & Popover (Decoupled from Gimbal Tilt/Scale for Zero Jitter) -->
+                <div class="suite03-hotspots-layer" id="suite03HotspotsLayer">
+                    <div class="suite03-hotspots-frame" id="suite03HotspotsFrame">
+                        <div class="suite03-spatial-popover" id="suite03SpatialPopover" role="dialog" aria-label="Glass Dome Quick Shop"></div>
+                    </div>
                 </div>
 
                 <!-- Precision Optical Viewfinder Corners -->
@@ -568,7 +572,7 @@
                             </div>
                         </div>
                         <div class="df-cta-row">
-                            <a href="studio.html" class="df-btn-gold" id="dfEnterStudioBtn">Open Full White/Ivory Studio &amp; Download Chart &rarr;</a>
+                            <a href="./studio.html" class="df-btn-gold" id="dfEnterStudioBtn">Open Full White/Ivory Studio &amp; Download Chart &rarr;</a>
                         </div>
                     </article>
 
@@ -578,7 +582,7 @@
                         <h2 class="df-title">Royal Saree &amp; <i>Couture Vault</i></h2>
                         <p class="df-desc">Tap any glowing gold ring inside the domes above to inspect AI fit, pick your size, or add straight to Bag.</p>
                         <div class="df-cta-row">
-                            <a href="store.html" class="df-btn-gold" id="dfExploreStoreBtn">Browse Full 18-Piece Archive &rarr;</a>
+                            <a href="./store.html" class="df-btn-gold" id="dfExploreStoreBtn">Browse Full 18-Piece Archive &rarr;</a>
                         </div>
                     </article>
 
@@ -589,7 +593,7 @@
                         <div class="df-sync-chip" id="dfWishCountChip">0 Saved Lookbook Pieces</div>
                         <div class="df-cta-row">
                             <button type="button" class="df-btn-gold" id="dfAddFestiveCapsuleBtn">1-Click Add 3-Piece Festive Capsule (Save 15%)</button>
-                            <a href="store.html" class="df-btn-glass" id="dfPenthouseStoreBtn">View Saved Wishlist &rarr;</a>
+                            <a href="./store.html" class="df-btn-glass" id="dfPenthouseStoreBtn">View Saved Wishlist &rarr;</a>
                         </div>
                     </article>
 
@@ -598,8 +602,8 @@
                         <span class="df-kicker">BEAT 05 · SKYLIGHT ASCENT</span>
                         <h2 class="df-title">Your couture, delivered by <i>intelligence.</i></h2>
                         <div class="df-cta-row">
-                            <a href="studio.html" class="df-btn-gold" id="dfFinaleStudioBtn">Open AI Studio &rarr;</a>
-                            <a href="store.html" class="df-btn-glass" id="dfFinaleStoreBtn">Browse Full 18-Piece Archive &rarr;</a>
+                            <a href="./studio.html" class="df-btn-gold" id="dfFinaleStudioBtn">Open AI Studio &rarr;</a>
+                            <a href="./store.html" class="df-btn-glass" id="dfFinaleStoreBtn">Browse Full 18-Piece Archive &rarr;</a>
                         </div>
                     </article>
                 </div>
@@ -661,7 +665,7 @@
                             <span class="vault-price" data-sku="AS-SR-101">₹8,499</span>
                             <div class="vault-actions">
                                 <button type="button" class="vault-add-btn" data-sku="AS-SR-101" aria-label="Add Chandni Off-White Tissue Saree to styling bag">Add to Bag</button>
-                                <a href="store.html" class="vault-archive-link" aria-label="View Chandni Off-White Tissue Saree in Royal Archive">View Archive &rarr;</a>
+                                <a href="./store.html" class="vault-archive-link" aria-label="View Chandni Off-White Tissue Saree in Royal Archive">View Archive &rarr;</a>
                             </div>
                         </div>
                     </article>
@@ -677,7 +681,7 @@
                             <span class="vault-price" data-sku="AS-SR-102">₹11,999</span>
                             <div class="vault-actions">
                                 <button type="button" class="vault-add-btn" data-sku="AS-SR-102" aria-label="Add Noor Champagne Gold Organza Saree to styling bag">Add to Bag</button>
-                                <a href="store.html" class="vault-archive-link" aria-label="View Noor Champagne Gold Organza Saree in Royal Archive">View Archive &rarr;</a>
+                                <a href="./store.html" class="vault-archive-link" aria-label="View Noor Champagne Gold Organza Saree in Royal Archive">View Archive &rarr;</a>
                             </div>
                         </div>
                     </article>
@@ -693,14 +697,14 @@
                             <span class="vault-price" data-sku="AS-SR-103">₹14,500</span>
                             <div class="vault-actions">
                                 <button type="button" class="vault-add-btn" data-sku="AS-SR-103" aria-label="Add Begum Royal Black Velvet Drape to styling bag">Add to Bag</button>
-                                <a href="store.html" class="vault-archive-link" aria-label="View Begum Royal Black Velvet Drape in Royal Archive">View Archive &rarr;</a>
+                                <a href="./store.html" class="vault-archive-link" aria-label="View Begum Royal Black Velvet Drape in Royal Archive">View Archive &rarr;</a>
                             </div>
                         </div>
                     </article>
                 </div>
 
                 <div class="vault-portal-bar">
-                    <a href="studio.html" class="vault-portal-link" id="portalStudioCard">
+                    <a href="./studio.html" class="vault-portal-link" id="portalStudioCard">
                         <div>
                             <span class="vault-portal-kicker" id="homeFitSyncPill">Biometric Fit Ready · Size M</span>
                             <span class="vault-portal-title">AI Curated Studio (White &amp; Ivory)</span>
@@ -708,7 +712,7 @@
                         <span class="vault-portal-arrow">Enter Studio &rarr;</span>
                     </a>
 
-                    <a href="store.html" class="vault-portal-link" id="portalStoreCard">
+                    <a href="./store.html" class="vault-portal-link" id="portalStoreCard">
                         <div>
                             <span class="vault-portal-kicker">18 Royal &amp; Fusion Drops · 15% Bundle</span>
                             <span class="vault-portal-title">Browse Full 18-Piece Archive (₹)</span>
@@ -720,6 +724,6 @@
         </section>
     </main>
 
-    <script type="module" src="js/homePage.js"></script>
+    <script type="module" src="./js/homePage.js"></script>
 </body>
 </html>
