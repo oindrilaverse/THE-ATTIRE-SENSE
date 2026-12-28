@@ -123,6 +123,22 @@ export function toggleWishlistCode(skuCode) {
   return { saved, wishlistSet: set };
 }
 
+// ── Timeout-Safe Fetch Helper ──
+async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } catch (err) {
+    if (err?.name === 'AbortError') {
+      throw new Error('Request timed out');
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 // ── Live Weather via Open-Meteo (Free, No API Key Required) ──
 function classifyWeatherTelemetry(tempC, humidityPct, weatherCode = 0) {
   let conditionLabel = 'Clear & Temperate';
@@ -157,7 +173,7 @@ export async function fetchLiveWeatherByCoords(latitude, longitude, label = 'Cur
     longitude
   )}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code`;
 
-  const res = await fetch(url);
+  const res = await fetchWithTimeout(url, {}, 8000);
   if (!res.ok) throw new Error(`Weather service returned HTTP ${res.status}`);
   const data = await res.json();
   const current = data?.current;
@@ -191,7 +207,7 @@ export async function fetchLiveWeatherByCity(cityName) {
   const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(
     trimmed
   )}&count=1&language=en&format=json`;
-  const geoRes = await fetch(geoUrl);
+  const geoRes = await fetchWithTimeout(geoUrl, {}, 8000);
   if (!geoRes.ok) throw new Error('Could not resolve city coordinates.');
   const geoData = await geoRes.json();
   const hit = geoData?.results?.[0];
@@ -230,27 +246,32 @@ export async function callGeminiIntentEnrichment({ apiKey, query, parsedIntent }
     '{"refined_style": string, "refined_occasion": string, "editorial_summary": string (2 concise sentences)}. ' +
     'Keep output strictly valid JSON with no markdown fences.';
 
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [
-        {
-          role: 'user',
-          parts: [{ text: `${systemPrompt}\n\nQuery: ${query}\nBaseline JSON: ${JSON.stringify(parsedIntent)}` }],
+  const res = await fetchWithTimeout(
+    endpoint,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [
+          {
+            role: 'user',
+            parts: [{ text: `${systemPrompt}\n\nQuery: ${query}\nBaseline JSON: ${JSON.stringify(parsedIntent)}` }],
+          },
+        ],
+        generationConfig: {
+          temperature: 0.4,
+          maxOutputTokens: 320,
+          responseMimeType: 'application/json',
         },
-      ],
-      generationConfig: {
-        temperature: 0.4,
-        maxOutputTokens: 320,
-        responseMimeType: 'application/json',
-      },
-    }),
-  });
+      }),
+    },
+    10000
+  );
 
   if (!res.ok) throw new Error(`Gemini API returned HTTP ${res.status}`);
   const data = await res.json();
   const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
   if (!rawText) throw new Error('Empty Gemini response');
-  return JSON.parse(rawText);
+  const cleaned = rawText.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
+  return JSON.parse(cleaned);
 }

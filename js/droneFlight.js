@@ -384,15 +384,15 @@ export function initDroneFlight(sectionSelector = '#droneFlightSection', { cartC
       <div class="sp-pop-price">${formatINR(item.price)}</div>
       <p class="sp-pop-note">${item.fitNote}</p>
       <div class="sp-pop-sizes" id="spPopSizes">
-        ${sizes.map((s) => `<button type="button" class="size-pill ${s === activePopoverSize ? 'selected' : ''}" data-size="${s}">${s}</button>`).join('')}
+        ${sizes.map((s) => `<button type="button" class="size-pill ${s === activePopoverSize ? 'selected' : ''}" data-size="${s}" aria-label="Select size ${s}">${s}</button>`).join('')}
       </div>
       <div class="sp-pop-actions">
-        <button type="button" class="sp-pop-add" id="spPopAddBtn">Add to Bag — ${formatINR(item.price)}</button>
-        <button type="button" class="sp-pop-wish ${isSaved ? 'saved' : ''}" id="spPopWishBtn" aria-label="Save to Wishlist">
+        <button type="button" class="sp-pop-add" id="spPopAddBtn" aria-label="Add ${item.title} to Royal Bag">Add to Bag — ${formatINR(item.price)}</button>
+        <button type="button" class="sp-pop-wish ${isSaved ? 'saved' : ''}" id="spPopWishBtn" aria-label="Save ${item.title} to Wishlist">
           ${isSaved ? '♥ Saved' : '♥ Wishlist'}
         </button>
       </div>
-      <a href="store.html" class="sp-pop-store-link">Browse Full 18-Piece Archive &rarr;</a>
+      <a href="store.html" class="sp-pop-store-link" aria-label="Browse all 18 silhouettes in the Royal Store archive">Browse Full 18-Piece Archive &rarr;</a>
     `;
 
     popoverEl.classList.add('open');

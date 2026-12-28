@@ -42,7 +42,15 @@ export function createCartController(dom) {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(
+        (item) =>
+          item &&
+          typeof item.sku === 'string' &&
+          Number.isFinite(Number(item.price)) &&
+          Number.isFinite(Number(item.qty)) &&
+          Number(item.qty) > 0
+      );
     } catch {
       return [];
     }
@@ -83,6 +91,7 @@ export function createCartController(dom) {
   }
 
   function render() {
+    if (!itemsList || !subtotalEl || !totalEl) return;
     const totals = computeTotals();
 
     if (countBadge) countBadge.textContent = String(totals.totalCount);

@@ -190,6 +190,7 @@ function buildCuratedLookData(activeProfile, weather, promptText, parsedIntent, 
     const occasionAdvice = `Live ${city} telemetry (${temp}°C, ${humidity}% RH) favors ${temp >= 27 ? 'high-ventilation pre-pleated silhouettes that prevent fabric cling' : temp <= 17 ? 'structured raw silk layering with lightweight warmth' : 'effortless drape retention for indoor-to-terrace evenings'}.`;
 
     const summaryParagraph = geminiEnrichment?.editorialSummary
+        || geminiEnrichment?.editorial_summary
         || `Curated for ${occasionLabel} in ${city} (${temp}°C · ${humidity}% RH) tailored to your ${activeProfile.heightCm} cm, ${activeProfile.weightKg} kg ${bodyShape} profile (Predicted Size ${predictedSize}) and ${undertoneName} undertone.${promptText ? ` Prompt focus incorporated: "${promptText}".` : ''}`;
 
     const wellness = computeWellnessMetrics(activeProfile, weather);
@@ -645,12 +646,16 @@ function initPhotoUpload() {
 
     const handleFile = async (file) => {
         if (!file) return;
-        const result = await analyzeImageFile(file);
-        visualContext = result.visualContext;
-        if (thumb) thumb.src = result.previewUrl;
-        if (hexTag) hexTag.textContent = visualContext.dominantHex;
-        if (previewWrap) previewWrap.hidden = false;
-        runSynthesis();
+        try {
+            const result = await analyzeImageFile(file);
+            visualContext = result.visualContext;
+            if (thumb) thumb.src = result.previewUrl;
+            if (hexTag) hexTag.textContent = visualContext.dominantHex;
+            if (previewWrap) previewWrap.hidden = false;
+            runSynthesis();
+        } catch (err) {
+            console.warn('Could not inspect uploaded image:', err?.message || err);
+        }
     };
 
     input?.addEventListener('change', (e) => {
