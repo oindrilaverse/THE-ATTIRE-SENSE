@@ -36,9 +36,12 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
 
   let width = window.innerWidth;
   let height = window.innerHeight;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let dpr = Math.min(window.devicePixelRatio || 1, 1.25);
   let rafId = null;
   let isDestroyed = false;
+  let isVisibleInViewport = true;
+  let isScrollPaused = false;
+  let scrollResumeTimer = null;
   let flowMode = 'drift'; // 'drift' | 'converge' | 'ascend'
   let lastFrameTime = performance.now();
 
@@ -89,7 +92,7 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
   function resizeCanvas() {
     width = window.innerWidth;
     height = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.25);
 
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
@@ -99,8 +102,8 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
 
     const lowCore = (navigator.hardwareConcurrency || 8) <= 4;
     const targetCount = lowCore
-      ? 35
-      : Math.max(40, Math.min(80, Math.round((width * height) / 18000)));
+      ? 26
+      : Math.max(30, Math.min(55, Math.round((width * height) / 24000)));
 
     while (ambientParticles.length < targetCount) {
       ambientParticles.push(createAmbientParticle());
@@ -145,7 +148,6 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
     pointer.dirty = true;
   }
 
-  const onMouseMove = (e) => queuePointerPosition(e.clientX, e.clientY);
   const onPointerMove = (e) => queuePointerPosition(e.clientX, e.clientY);
   const onTouchStart = (e) => {
     const t = e.touches?.[0];
@@ -199,8 +201,33 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
     }
   }
 
+  function stopLoop() {
+    if (rafId !== null) {
+      window.cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  function startLoop() {
+    if (
+      isDestroyed ||
+      prefersReducedMotion ||
+      document.hidden ||
+      !isVisibleInViewport ||
+      isScrollPaused ||
+      rafId !== null
+    ) {
+      return;
+    }
+    lastFrameTime = performance.now();
+    rafId = window.requestAnimationFrame(tick);
+  }
+
   function tick(now) {
-    if (isDestroyed) return;
+    if (isDestroyed || document.hidden || !isVisibleInViewport || isScrollPaused) {
+      rafId = null;
+      return;
+    }
 
     // Clamp dt cleanly so tab-switch or slow frame never causes jump
     const dt = Math.min(0.05, Math.max(0.004, (now - lastFrameTime) / 1000));
@@ -292,22 +319,58 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
     rafId = window.requestAnimationFrame(tick);
   }
 
+  let lastScrollY = window.scrollY || 0;
+  let lastScrollStamp = performance.now();
+
+  function onScrollThrottle() {
+    const now = performance.now();
+    const y = window.scrollY || 0;
+    const dtScroll = Math.max(1, now - lastScrollStamp);
+    const speedPxPerMs = Math.abs(y - lastScrollY) / dtScroll;
+    lastScrollY = y;
+    lastScrollStamp = now;
+
+    // Pause particle drawing briefly during rapid scroll bursts to keep scroll at 60fps
+    if (speedPxPerMs > 0.65 || dtScroll < 60) {
+      isScrollPaused = true;
+      stopLoop();
+      if (scrollResumeTimer) clearTimeout(scrollResumeTimer);
+      scrollResumeTimer = setTimeout(() => {
+        isScrollPaused = false;
+        startLoop();
+      }, 140);
+    }
+  }
+
+  let viewportObserver = null;
+  if ('IntersectionObserver' in window) {
+    viewportObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isVisibleInViewport = Boolean(entry?.isIntersecting);
+        if (isVisibleInViewport) {
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { threshold: 0.01 }
+    );
+    viewportObserver.observe(canvas);
+  }
+
   function onVisibilityChange() {
     if (document.hidden) {
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    } else if (!prefersReducedMotion && rafId === null && !isDestroyed) {
-      lastFrameTime = performance.now();
-      rafId = window.requestAnimationFrame(tick);
+      stopLoop();
+    } else {
+      startLoop();
     }
   }
 
   resizeCanvas();
 
   window.addEventListener('resize', resizeCanvas, { passive: true });
-  window.addEventListener('mousemove', onMouseMove, { passive: true });
+  window.addEventListener('scroll', onScrollThrottle, { passive: true });
   window.addEventListener('pointermove', onPointerMove, { passive: true });
   window.addEventListener('touchstart', onTouchStart, { passive: true });
   window.addEventListener('touchmove', onTouchMove, { passive: true });
@@ -318,15 +381,16 @@ export function initGoldDustCanvas(selector = '#goldDustCanvas') {
   if (prefersReducedMotion) {
     renderStaticFrame();
   } else {
-    lastFrameTime = performance.now();
-    rafId = window.requestAnimationFrame(tick);
+    startLoop();
   }
 
   return function destroy() {
     isDestroyed = true;
-    if (rafId !== null) window.cancelAnimationFrame(rafId);
+    stopLoop();
+    if (scrollResumeTimer) clearTimeout(scrollResumeTimer);
+    if (viewportObserver) viewportObserver.disconnect();
     window.removeEventListener('resize', resizeCanvas);
-    window.removeEventListener('mousemove', onMouseMove);
+    window.removeEventListener('scroll', onScrollThrottle);
     window.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('touchstart', onTouchStart);
     window.removeEventListener('touchmove', onTouchMove);

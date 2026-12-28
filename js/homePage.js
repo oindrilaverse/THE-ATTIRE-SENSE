@@ -6,7 +6,6 @@ import { formatINR } from './catalog.js';
 import { loadFitProfile, predictSizeFromProfile, loadWishlist } from './fitStudio.js';
 
 function initHeroVideoObserver() {
-    const headerContent = document.querySelector('.header-content');
     const siteHeader = document.querySelector('.site-header');
     const bgVideo = document.querySelector('.bg-video');
     if (!siteHeader) return;
@@ -35,39 +34,6 @@ function initHeroVideoObserver() {
         );
         videoObserver.observe(siteHeader);
     }
-
-    if (!headerContent || reducedMotion) return;
-
-    let heroRaf = null;
-    let cachedHeaderLimit = siteHeader.offsetHeight || window.innerHeight;
-    let settledOutOfHero = false;
-
-    let resizeTimer = null;
-    window.addEventListener('resize', () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-            cachedHeaderLimit = siteHeader.offsetHeight || window.innerHeight;
-        }, 120);
-    }, { passive: true });
-
-    const syncHeroParallax = () => {
-        heroRaf = null;
-        const y = window.scrollY || 0;
-        if (y <= cachedHeaderLimit) {
-            settledOutOfHero = false;
-            const ratio = Math.min(1, y / cachedHeaderLimit);
-            headerContent.style.willChange = 'transform, opacity';
-            headerContent.style.transform = y === 0 ? 'none' : `translate3d(0, ${Math.round(y * 0.24)}px, 0)`;
-            headerContent.style.opacity = String(Math.max(0.18, 1 - ratio * 0.88));
-        } else if (!settledOutOfHero) {
-            settledOutOfHero = true;
-            headerContent.style.willChange = 'auto';
-        }
-    };
-
-    window.addEventListener('scroll', () => {
-        if (!heroRaf) heroRaf = requestAnimationFrame(syncHeroParallax);
-    }, { passive: true });
 }
 
 function hydrateHomePreviewSignals() {
